@@ -73,6 +73,10 @@ for p in HTML:
 
     md = p[:-5] + ".md"
     standalone_html = {
+        "soar/seeds-of-curiosity.html",
+        "soar/seeds-of-curiosity-en.html",
+        "soar/seeds-of-curiosity-editorial.html",
+        "soar/seeds-of-curiosity-editorial-en.html",
         "soar/let-children-ask-why.html",
         "soar/let-children-ask-why-editorial.html",
     }
