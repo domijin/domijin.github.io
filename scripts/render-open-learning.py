@@ -23,10 +23,10 @@ PAGES = [
         'md_url': '/articles/blog/open-learning.md',
         'prefix': 'ol',
         'date_created': '2026-11-17',
-        'date_modified': '2026-11-18',
+        'date_modified': '2026-12-06',
         'description': (
             'A working hypothesis for open learning (with English and Chinese editions): four human capabilities '
-            'and three independent experience principles, connecting individual mastery with voluntary collective discovery.'
+            'and three independent experience principles, connecting early exploration and individual mastery with voluntary collective discovery.'
         ),
     },
     {

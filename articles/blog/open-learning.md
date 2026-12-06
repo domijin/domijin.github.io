@@ -10,6 +10,16 @@ The internet made information accessible. AI might make the path to expertise ea
 
 Our education system provides essential foundations and breadth. My hypothesis is that standardised pacing and limited personal guidance leave too much human potential unexplored. I want to explore a learning environment that respects both what cognitive science tells us about learning and what technology now makes possible.
 
+## How does an interest begin?
+
+I believe a good teacher in the early years is the most important influence on a child’s growth. When a child has yet to meet the right teacher, an interest of their own can be their best teacher. That leaves me with an earlier question. How does a child find something they want to keep learning about?
+
+When I was small, I spotted a science kit in a magazine. My parents helped me pay for it by bank transfer, about twenty yuan as I remember it. I have forgotten the name of the kit. I remember being taken seriously when I said I wanted to try it. An adult can do that even when they can’t quite see what a child finds so interesting.
+
+My hunch is that children who feel loved, trusted and understood, and who know they can count on some help, feel safer venturing beyond home. They might join in a new activity or get talking to someone who sees things differently. After trying something for themselves, they have something to think over. What happened? What did someone else notice? Given room to decide what to try again, a child may come to care about a question and develop their own judgement about how to pursue it. One sign I’d look for over time is whether the child comes back to that question of their own accord.
+
+A teacher who listens, a book within reach and somewhere to try an idea can each make another step possible. I want the learning environment below to make room for all three.
+
 ## Two dimensions, not a hierarchy
 
 ### Four pillars — human capabilities
@@ -85,7 +95,7 @@ I am cautious about treating growth mindset as a proven intervention for resilie
 
 One potential starting point is ages 12–14—an age at which young people may begin to ask who they are and what they want to become. That developmental “blink of self-realisation” is a hypothesis, not an established universal stage.
 
-Learners in a small trial could pursue their own questions, alone or together. Both groups would have the same materials and guidance. One would use a knowledge map and the other a plain index. I would test:
+The trial would address a narrower question about the map. Learners could pursue their own questions, alone or together. Both groups would have the same materials and guidance. One would use a knowledge map and the other a plain index. I would test:
 
 - Learning: delayed recall, independent reconstruction and transfer to unfamiliar problems—not just satisfaction.
 - Agency: after a few weeks, can learners explain unaided what they want to find out, what they still need and what they would try next? I would also ask them about the questions they set aside. Which did they choose to leave for later? Which slipped from view as they worked through the smaller tasks the system suggested?
