@@ -175,6 +175,21 @@ def main():
                 if old in text:
                     failures.append(f"{route}: stale phrase {old!r} still present")
 
+    if any("/analytics.js" in page_bodies[r] for r in article_pages):
+        try:
+            status, a_body, _ = get(f"{BASE}/analytics.js")
+            a_text = a_body.decode("utf-8", "replace")
+            if status != 200:
+                failures.append(f"/analytics.js: status {status}")
+            elif "article_read" not in a_text:
+                failures.append("/analytics.js: missing article_read")
+            else:
+                checks["analytics.js ok"] += 1
+        except urllib.error.HTTPError as e:
+            failures.append(f"/analytics.js: HTTP {e.code}")
+        except Exception as e:
+            failures.append(f"/analytics.js: {type(e).__name__} {e}")
+
     # --- 3. the agent-facing surfaces agree ---------------------------
     if "/agent-context.json" in page_bodies:
         try:

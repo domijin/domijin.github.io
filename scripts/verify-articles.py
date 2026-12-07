@@ -8,10 +8,14 @@ import io, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTICLES = os.path.join(ROOT, "articles")
+ANALYTICS_JS = os.path.join(ROOT, "analytics.js")
 
 HTML = sorted(os.path.join(r, f) for r, d, fs in os.walk(ARTICLES) for f in fs if f.endswith(".html"))
 problems = []
 figs = svgs = 0
+
+if not os.path.isfile(ANALYTICS_JS):
+    problems.append("missing root analytics.js")
 
 RAW_MD = re.compile(r'(?m)^\s*(#{2,6}\s|\|.*\||>\s)|\*\*[^*]+\*\*')
 TAGS = ["figure", "svg", "blockquote", "ul", "ol", "li", "p", "div", "article",
@@ -57,9 +61,13 @@ for p in HTML:
     for req in ['<link rel="canonical"', 'class="essay-eyebrow article-kicker"',
                 'class="publication-badge"', 'aria-label="Site navigation"',
                 'footer class="colophon"', '"PingFang SC"', '<meta name="description"',
-                'katex.min.css', 'auto-render.min.js']:
+                'katex.min.css', 'auto-render.min.js', 'G-MWRTXBB8DD']:
         if req not in s:
             problems.append(f"{p}: missing {req}")
+
+    analytics_count = s.count('src="/analytics.js"')
+    if analytics_count != 1:
+        problems.append(f'{p}: expected 1 src="/analytics.js" tag, found {analytics_count}')
 
     m = DOLLAR_MATH.search(body)
     if m:
