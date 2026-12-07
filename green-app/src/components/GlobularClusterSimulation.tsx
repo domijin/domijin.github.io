@@ -4,6 +4,7 @@ import React, { useRef, useMemo, useState, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Billboard, OrbitControls, Stars } from "@react-three/drei";
 import * as THREE from "three";
+import { trackOnce } from "@/lib/analytics";
 import { GC_RESEARCH_FINDINGS } from "@/data/contextMapData";
 import {
   TAU_RH_GYR,
@@ -1177,7 +1178,15 @@ export default function GlobularClusterSimulation({
         {/* Playback Controls */}
         <div className="flex flex-wrap items-center gap-2">
           <button
-            onClick={() => setIsPlaying(!isPlaying)}
+            onClick={() => {
+              const nextPlaying = !isPlaying;
+              setIsPlaying(nextPlaying);
+              const control = nextPlaying ? "play" : "pause";
+              trackOnce("cluster:" + control, "cluster_figure_interact", {
+                control,
+                speed: speedMultiplier,
+              });
+            }}
             className="px-2.5 py-1 rounded-lg bg-[#2980b9] hover:bg-[#1DAEDF] text-white text-[11px] font-mono font-medium transition cursor-pointer"
           >
             {isPlaying ? "Pause ❚❚" : "Play ▶"}
@@ -1186,7 +1195,13 @@ export default function GlobularClusterSimulation({
           {[0.25, 1, 4].map((spd) => (
             <button
               key={spd}
-              onClick={() => setSpeedMultiplier(spd)}
+              onClick={() => {
+                setSpeedMultiplier(spd);
+                trackOnce("cluster:speed:" + spd, "cluster_figure_interact", {
+                  control: "speed",
+                  speed: spd,
+                });
+              }}
               className={`px-2 py-1 rounded text-[10px] font-mono transition cursor-pointer border ${
                 speedMultiplier === spd
                   ? "bg-sky-500/30 border-[#1DAEDF] text-white font-semibold"

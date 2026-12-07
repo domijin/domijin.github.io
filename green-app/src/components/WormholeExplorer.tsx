@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackOnce } from "@/lib/analytics";
 import {
   cardyBTZ,
   ensembleExample,
@@ -70,8 +71,16 @@ export default function WormholeExplorer() {
   const joint = fixed ? selected.product : ensemble.meanProduct;
   const covariance = fixed ? 0 : ensemble.covariance;
 
-  const focusRegime = (next: ObserverRegime) => {
+  const handleRegimeChange = (next: ObserverRegime) => {
     setRegime(next);
+    trackOnce("wormhole:regime", "wormhole_figure_interact", {
+      control: "regime",
+      regime: next,
+    });
+  };
+
+  const focusRegime = (next: ObserverRegime) => {
+    handleRegimeChange(next);
     document.getElementById("observer")?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -94,7 +103,7 @@ export default function WormholeExplorer() {
         </p>
         <WormholeObserver
           regime={regime}
-          onRegimeChange={setRegime}
+          onRegimeChange={handleRegimeChange}
           action={action}
           centralCharge={centralCharge}
           energyRatio={energyRatio}
@@ -128,20 +137,57 @@ export default function WormholeExplorer() {
         <div className="wh-lab">
           <div className="wh-geometry-panel">
             <div className="wh-toolbar" role="group" aria-label="Topology connection state">
-              <button aria-pressed={connected} onClick={() => setConnected(true)}>
+              <button
+                aria-pressed={connected}
+                onClick={() => {
+                  setConnected(true);
+                  trackOnce("wormhole:connect", "wormhole_figure_interact", {
+                    control: "connect",
+                    regime,
+                  });
+                }}
+              >
                 Connected geometry
               </button>
-              <button aria-pressed={!connected} onClick={() => setConnected(false)}>
+              <button
+                aria-pressed={!connected}
+                onClick={() => {
+                  setConnected(false);
+                  trackOnce("wormhole:connect", "wormhole_figure_interact", {
+                    control: "connect",
+                    regime,
+                  });
+                }}
+              >
                 Disconnected geometry
               </button>
               <span className="wh-tag">Conceptual illustration</span>
             </div>
             <Topology connected={connected} rotating={rotating} resetKey={resetKey} />
             <div className="wh-view-controls">
-              <button aria-pressed={rotating} onClick={() => setRotating(!rotating)}>
+              <button
+                aria-pressed={rotating}
+                onClick={() => {
+                  setRotating(!rotating);
+                  trackOnce("wormhole:rotate", "wormhole_figure_interact", {
+                    control: "rotate",
+                    regime,
+                  });
+                }}
+              >
                 {rotating ? "Stop automatic rotation" : "Rotate automatically"}
               </button>
-              <button onClick={() => setResetKey(resetKey + 1)}>Reset view</button>
+              <button
+                onClick={() => {
+                  setResetKey(resetKey + 1);
+                  trackOnce("wormhole:reset", "wormhole_figure_interact", {
+                    control: "reset",
+                    regime,
+                  });
+                }}
+              >
+                Reset view
+              </button>
               <button onClick={() => focusRegime("euclidean")}>View pinch-off in observer ↑</button>
             </div>
             <p className="wh-caption" aria-live="polite">
@@ -430,7 +476,13 @@ export default function WormholeExplorer() {
                   key={i}
                   disabled={!fixed}
                   aria-pressed={fixed && sector === i}
-                  onClick={() => setSector(i)}
+                  onClick={() => {
+                    setSector(i);
+                    trackOnce("wormhole:sector", "wormhole_figure_interact", {
+                      control: "sector",
+                      regime,
+                    });
+                  }}
                 >
                   α = {row.alpha.toFixed(2)}
                   <small>Energy gap {row.gap.toFixed(2)}</small>

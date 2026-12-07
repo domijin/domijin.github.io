@@ -8,6 +8,7 @@ import { KNOWLEDGE_PRESETS, formulateApproach } from "@/lib/knowledgeApproach";
 import { loadEmbedder, deviceName, EMBEDDING_DOWNLOAD_MB } from "@/components/semanticMatcher";
 import { WEBLLM_MODELS, proposeConcepts, type WebLLMStatus } from "@/components/webllmGenerator";
 import type { GeneratedNode } from "@/components/KnowledgeGrowth3D";
+import { trackOnce } from "@/lib/analytics";
 
 const KnowledgeGrowth3D = dynamic(() => import("@/components/KnowledgeGrowth3D"), {
   ssr: false,
@@ -100,6 +101,7 @@ export default function KnowledgeSandboxPage() {
     if (!generationRunning.current) setWebllmStatus({ phase: "idle" });
     setModelBusy(true);
     setModelNote(`Showing keyword matches; loading the ${EMBEDDING_DOWNLOAD_MB} MB embedding model…`);
+    trackOnce("knowledge:embedding:started", "knowledge_model_mode", { mode: "embedding", outcome: "started" });
     try {
       const embed = await loadEmbedder((p) => {
         if (current() && p.status === "download" && typeof p.progress === "number") {
@@ -111,8 +113,13 @@ export default function KnowledgeSandboxPage() {
       if (!current()) return;
       setEmbedding(vec instanceof Float32Array ? vec : Float32Array.from(vec));
       setModelNote(`Semantic + keyword matching · runs locally on ${deviceName()}.`);
+      trackOnce("knowledge:embedding:ready", "knowledge_model_mode", { mode: "embedding", outcome: "ready" });
     } catch {
-      if (current()) setModelNote("The embedding model could not load. Keyword matching is still active; Ask retries the download.");
+      if (current()) {
+        setModelNote("The embedding model could not load. Keyword matching is still active; Ask retries the download.");
+        trackOnce("knowledge:embedding:failed", "knowledge_model_mode", { mode: "embedding", outcome: "failed" });
+        trackOnce("knowledge:lexical:ready", "knowledge_model_mode", { mode: "lexical", outcome: "ready" });
+      }
     } finally {
       if (current()) setModelBusy(false);
     }
@@ -121,6 +128,7 @@ export default function KnowledgeSandboxPage() {
   const askTheModel = useCallback(async () => {
     if (generationRunning.current) return;
     generationRunning.current = true;
+    trackOnce("knowledge:generated:started", "knowledge_model_mode", { mode: "generated", outcome: "started" });
     const id = requestId.current;
     const current = () => mounted.current && requestId.current === id;
     setWebllmStatus({ phase: "checking", text: "Checking WebGPU support…" });
@@ -144,9 +152,13 @@ export default function KnowledgeSandboxPage() {
       if (current()) {
         setGenerated(placed);
         setWebllmStatus({ phase: "done", text: `Proposed ${placed.length} concepts for this prompt.` });
+        trackOnce("knowledge:generated:ready", "knowledge_model_mode", { mode: "generated", outcome: "ready" });
       }
     } catch (err) {
-      if (current()) setWebllmStatus({ phase: "error", text: err instanceof Error ? err.message : String(err) });
+      if (current()) {
+        setWebllmStatus({ phase: "error", text: err instanceof Error ? err.message : String(err) });
+        trackOnce("knowledge:generated:failed", "knowledge_model_mode", { mode: "generated", outcome: "failed" });
+      }
     } finally {
       generationRunning.current = false;
       if (mounted.current && !current()) setWebllmStatus({ phase: "idle" });

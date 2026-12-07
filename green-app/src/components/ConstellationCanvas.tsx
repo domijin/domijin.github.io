@@ -11,6 +11,16 @@ import {
   IntellectualPillar,
   WritingNode,
 } from "@/data/contextMapData";
+import { track, slugFromUrl, SAFE_VALUE } from "@/lib/analytics";
+
+function projectSlug(idOrName: string): string | undefined {
+  const slug = idOrName
+    .toLowerCase()
+    .replace(/[^a-z0-9._+-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 100);
+  return slug && SAFE_VALUE.test(slug) ? slug : undefined;
+}
 
 interface ConstellationProps {
   selectedPillar: string | null;
@@ -249,12 +259,18 @@ function SiteMapGraph({
         const pillarId =
           PROJECT_PILLAR_MAP[proj.id] || "human-ai-collaboration";
         const isPillarMatch = !selectedPillar || selectedPillar === pillarId;
+        const projSlug = projectSlug(proj.id || proj.name);
 
         return (
           <group key={proj.id} position={pos}>
             <mesh
               onClick={(e) => {
                 e.stopPropagation();
+                track("knowledge_map_interact", {
+                  action: "select_node",
+                  node_type: "project",
+                  node_slug: projSlug,
+                });
                 onSelectPillar(pillarId);
                 const matchingWriting = WRITINGS_DATA.find(
                   (w) => w.url === proj.url || w.pillar === pillarId
@@ -273,7 +289,14 @@ function SiteMapGraph({
               <Html distanceFactor={10} position={[0, -0.22, 0]} center>
                 {proj.localMirrorUrl && onOpenEssay ? (
                   <button
-                    onClick={() => onOpenEssay(proj.localMirrorUrl!)}
+                    onClick={() => {
+                      track("knowledge_map_interact", {
+                        action: "open_essay",
+                        node_type: "project",
+                        node_slug: projSlug,
+                      });
+                      onOpenEssay(proj.localMirrorUrl!);
+                    }}
                     className="px-1.5 py-0.5 rounded bg-[#0c2138]/90 border border-sky-500/40 text-[8.5px] font-mono text-sky-200 whitespace-nowrap hover:border-white transition cursor-pointer"
                   >
                     Build: {proj.name.split(" (")[0]}
@@ -281,6 +304,22 @@ function SiteMapGraph({
                 ) : (
                   <a
                     href={proj.localMirrorUrl || proj.url}
+                    onClick={() => {
+                      track("knowledge_map_interact", {
+                        action: proj.localMirrorUrl ? "open_essay" : "open_repository",
+                        node_type: "project",
+                        node_slug: projSlug,
+                      });
+                    }}
+                    onAuxClick={(e) => {
+                      if (e.button === 1) {
+                        track("knowledge_map_interact", {
+                          action: proj.localMirrorUrl ? "open_essay" : "open_repository",
+                          node_type: "project",
+                          node_slug: projSlug,
+                        });
+                      }
+                    }}
                     className="px-1.5 py-0.5 rounded bg-[#0c2138]/90 border border-sky-500/40 text-[8.5px] font-mono text-sky-200 whitespace-nowrap hover:border-white transition"
                   >
                     Build: {proj.name.split(" (")[0]}
@@ -301,12 +340,20 @@ function SiteMapGraph({
           w.pillar === selectedPillar ||
           w.secondaryPillars.includes(selectedPillar);
         const isSelected = selectedWriting?.id === w.id;
+        const writingSlug = slugFromUrl(w.localUrl) ?? slugFromUrl(w.url);
 
         return (
           <group key={w.id} position={w.position}>
             <mesh
               onClick={(e) => {
                 e.stopPropagation();
+                if (!isSelected) {
+                  track("knowledge_map_interact", {
+                    action: "select_node",
+                    node_type: "writing",
+                    node_slug: writingSlug,
+                  });
+                }
                 onSelectWriting(isSelected ? null : w);
                 if (!selectedPillar) {
                   onSelectPillar(w.pillar);
@@ -324,7 +371,16 @@ function SiteMapGraph({
             {(isSelected || (selectedPillar === w.pillar && w.featured)) && (
               <Html distanceFactor={10} position={[0, 0.2, 0]} center>
                 <button
-                  onClick={() => onSelectWriting(w)}
+                  onClick={() => {
+                    if (!isSelected) {
+                      track("knowledge_map_interact", {
+                        action: "select_node",
+                        node_type: "writing",
+                        node_slug: writingSlug,
+                      });
+                    }
+                    onSelectWriting(w);
+                  }}
                   className="px-2 py-0.5 rounded bg-[#102a45]/95 border border-[#1DAEDF]/50 text-[9px] text-[#e0f2fe] max-w-[165px] truncate shadow-md cursor-pointer"
                 >
                   {w.title}

@@ -16,6 +16,21 @@ import {
   stripBasePath,
   withBasePath,
 } from "@/data/readerPathsData";
+import { track, trackOnce, slugFromUrl } from "@/lib/analytics";
+
+const ALLOWED_READER_COLLECTIONS = new Set(["substack", "medium", "blog", "research", "soar", "github"]);
+
+function collectionFromUrl(url: string): string | undefined {
+  const match = url.match(/^\/articles\/([^/?#]+)\//);
+  if (!match) return undefined;
+  return ALLOWED_READER_COLLECTIONS.has(match[1]) ? match[1] : undefined;
+}
+
+function engagedBucket(seconds: number): "45-120" | "120-300" | "300+" {
+  if (seconds >= 300) return "300+";
+  if (seconds >= 120) return "120-300";
+  return "45-120";
+}
 
 const GlobularClusterSimulation = dynamic(
   () => import("@/components/GlobularClusterSimulation"),
@@ -359,6 +374,7 @@ export default function GreenExperience() {
   const [readerLang, setReaderLang] = useState<"en" | "zh">("en");
   const readerDialogRef = useRef<HTMLDialogElement | null>(null);
   const readerScrollRef = useRef<HTMLDivElement | null>(null);
+  const readerArticleRef = useRef<HTMLElement | null>(null);
 
   // Ephemeral visitor reading-path choice and engagement for this session
   const [selectedPathId, setSelectedPathId] = useState<ReaderPathId | null>(null);
@@ -463,6 +479,135 @@ export default function GreenExperience() {
     readerDialogRef.current?.querySelector<HTMLElement>("#essay-reader-title")?.focus({ preventScroll: true });
   }, [activeReaderUrl]);
 
+  const effectiveReaderLang: "en" | "zh" = activeReaderIsZh ? "zh" : "en";
+  useEffect(() => {
+    if (!activeReaderUrl) return;
+    const container = readerScrollRef.current;
+    if (!container) return;
+
+    let scrolled75 = false;
+    let fired = false;
+    let visibleMs = 0;
+    let lastVisibleStart: number | null =
+      document.visibilityState === "visible" ? Date.now() : null;
+    let timerId: number | null = null;
+    let rafId: number | null = null;
+
+    const checkScroll = () => {
+      if (scrolled75) return;
+      const article = readerArticleRef.current;
+      if (article) {
+        const cRect = container.getBoundingClientRect();
+        const aRect = article.getBoundingClientRect();
+        if (cRect.height > 0 && aRect.height > 0) {
+          if ((cRect.bottom - aRect.top) / aRect.height >= 0.75) {
+            scrolled75 = true;
+          }
+          return;
+        }
+      }
+      if (container.clientHeight > 0) {
+        const maxScroll = container.scrollHeight - container.clientHeight;
+        if (maxScroll <= 0 || container.scrollTop / maxScroll >= 0.75) {
+          scrolled75 = true;
+        }
+      }
+    };
+
+    const currentVisibleMs = () =>
+      visibleMs +
+      (lastVisibleStart !== null ? Math.max(0, Date.now() - lastVisibleStart) : 0);
+
+    const scheduleTimer = () => {
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+      if (fired || lastVisibleStart === null) return;
+      const remainingMs = Math.max(0, 45_000 - currentVisibleMs());
+      timerId = window.setTimeout(() => {
+        timerId = null;
+        maybeFire();
+      }, remainingMs);
+    };
+
+    const maybeFire = () => {
+      if (fired || document.visibilityState !== "visible") return;
+      checkScroll();
+      const elapsedMs = currentVisibleMs();
+      if (elapsedMs < 45_000) {
+        scheduleTimer();
+        return;
+      }
+      if (!scrolled75) return;
+      fired = true;
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      // engaged_bucket is the visible time when both thresholds were first met (not total dwell).
+      const secs = Math.floor(elapsedMs / 1000);
+      trackOnce(`read:${activeReaderUrl}${effectiveReaderLang}`, "article_read", {
+        article_slug: slugFromUrl(activeReaderUrl),
+        collection: collectionFromUrl(activeReaderUrl),
+        lang: effectiveReaderLang,
+        engaged_bucket: engagedBucket(secs),
+      });
+    };
+
+    const onScroll = () => {
+      if (fired || rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        checkScroll();
+        maybeFire();
+      });
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        if (lastVisibleStart === null) lastVisibleStart = Date.now();
+        scheduleTimer();
+        maybeFire();
+      } else {
+        if (lastVisibleStart !== null) {
+          visibleMs += Math.max(0, Date.now() - lastVisibleStart);
+          lastVisibleStart = null;
+        }
+        if (timerId !== null) {
+          window.clearTimeout(timerId);
+          timerId = null;
+        }
+      }
+    };
+
+    container.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    rafId = window.requestAnimationFrame(() => {
+      rafId = null;
+      checkScroll();
+      maybeFire();
+    });
+    scheduleTimer();
+
+    return () => {
+      container.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+  }, [activeReaderUrl, effectiveReaderLang]);
+
   const activePillarObj = useMemo(
     () => INTELLECTUAL_PILLARS.find((p) => p.id === selectedPillar) || null,
     [selectedPillar]
@@ -517,6 +662,14 @@ export default function GreenExperience() {
   const handleResetReaderPaths = () => {
     setSelectedPathId(null);
     setEngagedEssayUrls([]);
+  };
+
+  const trackReaderRecommendationFollow = () => {
+    if (!activeReaderEssay || !readerRecommendation) return;
+    track("reader_path_next", {
+      from_slug: slugFromUrl(activeReaderEssay.url),
+      to_slug: slugFromUrl(readerRecommendation.recommended.url),
+    });
   };
 
   const handleCardKeyDown = (e: React.KeyboardEvent, url: string) => {
@@ -1070,7 +1223,7 @@ export default function GreenExperience() {
                 )}
               </header>
 
-              <article className="max-w-none" lang={activeReaderIsZh ? "zh-CN" : undefined}>
+              <article ref={readerArticleRef} className="max-w-none" lang={activeReaderIsZh ? "zh-CN" : undefined}>
                 {activeReaderLocale.blocks.map((block, idx) =>
                   renderFormattedBlock(block, idx)
                 )}
@@ -1082,6 +1235,7 @@ export default function GreenExperience() {
                 {activeReaderEssay.originalUrl ? <>Originally published on{" "}
                 <a
                   href={activeReaderEssay.originalUrl}
+                  data-ga-attribution={slugFromUrl(activeReaderEssay.url) ?? ""}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#2980b9] underline underline-offset-4"
@@ -1107,9 +1261,13 @@ export default function GreenExperience() {
                   <a
                     href={withBasePath(readerRecommendation.recommended.url, BASE_PATH)}
                     onClick={(e) => {
+                      trackReaderRecommendationFollow();
                       if (isModifiedClick(e)) return;
                       e.preventDefault();
                       openEssayReader(readerRecommendation.recommended.url);
+                    }}
+                    onAuxClick={(e) => {
+                      if (e.button === 1) trackReaderRecommendationFollow();
                     }}
                     className="block text-sm sm:text-base font-bold text-slate-900 hover:text-[#2980b9] font-serif underline-offset-4 hover:underline"
                   >
@@ -2640,7 +2798,14 @@ export default function GreenExperience() {
                       {getThemeLabelForUrl(selectedWriting.localUrl)} · {selectedWriting.date}
                     </span>
                     <button
-                      onClick={() => openEssayReader(selectedWriting.localUrl)}
+                      onClick={() => {
+                        track("knowledge_map_interact", {
+                          action: "open_essay",
+                          node_type: "writing",
+                          node_slug: slugFromUrl(selectedWriting.localUrl) ?? slugFromUrl(selectedWriting.url),
+                        });
+                        openEssayReader(selectedWriting.localUrl);
+                      }}
                       className="px-3 py-1 rounded-lg bg-[#2980b9] hover:bg-[#20638f] text-white text-xs font-medium transition cursor-pointer"
                     >
                       Read essay &rarr;
@@ -2666,13 +2831,36 @@ export default function GreenExperience() {
 
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <button
-                      onClick={() => openEssayReader(selectedWriting.localUrl)}
+                      onClick={() => {
+                        track("knowledge_map_interact", {
+                          action: "open_essay",
+                          node_type: "writing",
+                          node_slug: slugFromUrl(selectedWriting.localUrl) ?? slugFromUrl(selectedWriting.url),
+                        });
+                        openEssayReader(selectedWriting.localUrl);
+                      }}
                       className="text-[#2980b9] font-medium hover:underline cursor-pointer"
                     >
                       Open in reader &rarr;
                     </button>
                     <a
                       href={selectedWriting.localUrl}
+                      onClick={() => {
+                        track("knowledge_map_interact", {
+                          action: "open_essay",
+                          node_type: "writing",
+                          node_slug: slugFromUrl(selectedWriting.localUrl) ?? slugFromUrl(selectedWriting.url),
+                        });
+                      }}
+                      onAuxClick={(e) => {
+                        if (e.button === 1) {
+                          track("knowledge_map_interact", {
+                            action: "open_essay",
+                            node_type: "writing",
+                            node_slug: slugFromUrl(selectedWriting.localUrl) ?? slugFromUrl(selectedWriting.url),
+                          });
+                        }
+                      }}
                       className="text-slate-500 hover:text-[#2980b9] font-mono"
                     >
                       Standalone page ↗

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { READER_PATHS, ReaderPathId, ResolvedRecommendation, getCuratedEssay, withBasePath } from "@/data/readerPathsData";
+import { track, slugFromUrl } from "@/lib/analytics";
 
 interface ReaderPathsProps {
   basePath?: string;
@@ -33,6 +34,22 @@ export default function ReaderPaths({
     if (isModifiedClick(e)) return;
     e.preventDefault();
     onOpenEssay(url);
+  };
+
+  const trackRecommendationFollow = () => {
+    if (!recommendation) return;
+    const fromSlug =
+      recommendation.mode === "essay"
+        ? engagedEssayUrls.length > 0
+          ? slugFromUrl(engagedEssayUrls[engagedEssayUrls.length - 1])
+          : undefined
+        : selectedPathId
+          ? `path.${selectedPathId}`
+          : undefined;
+    track("reader_path_next", {
+      from_slug: fromSlug,
+      to_slug: slugFromUrl(recommendation.recommended.url),
+    });
   };
 
   const hasActiveState = selectedPathId !== null || engagedEssayUrls.length > 0;
@@ -91,7 +108,13 @@ export default function ReaderPaths({
               </div>
               <a
                 href={withBasePath(recommendation.recommended.url, basePath)}
-                onClick={(e) => handleEssayClick(e, recommendation.recommended.url)}
+                onClick={(e) => {
+                  trackRecommendationFollow();
+                  handleEssayClick(e, recommendation.recommended.url);
+                }}
+                onAuxClick={(e) => {
+                  if (e.button === 1) trackRecommendationFollow();
+                }}
                 className="block text-base font-bold text-slate-900 hover:text-[#2980b9] font-serif leading-snug hover:underline"
               >
                 {recommendation.recommended.title} &rarr;

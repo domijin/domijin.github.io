@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AnalyticsLinkTracker from "@/components/AnalyticsLinkTracker";
 import MathRenderer from "@/components/MathRenderer";
 import "./globals.css";
 
@@ -153,6 +154,7 @@ export default function RootLayout({
       <body className="antialiased bg-[#f8fafc] text-slate-800 selection:bg-[#1DAEDF]/20 selection:text-[#0c4a6e]">
         {children}
         <MathRenderer />
+        <AnalyticsLinkTracker />
       </body>
     </html>
   );
