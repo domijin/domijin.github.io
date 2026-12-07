@@ -3,7 +3,9 @@
 
 Static HTML pages under articles/ are not built by Next.js. Pages lacking the
 measurement ID (G-MWRTXBB8DD) receive both the gtag.js snippet and
-`<script defer src="/analytics.js"></script>` before </head>. Pages that already
+`<script defer src="/analytics.js"></script>` before </head>, except pages under a
+prefix listed in scripts/data/analytics-excluded.txt (unlisted pages stay
+untracked). Pages that already
 carry the gtag snippet but lack `src="/analytics.js"` receive only the
 analytics script tag before </head>. Pages that already have both are left
 untouched.
@@ -36,16 +38,31 @@ ANALYTICS_TAG = '  <script defer src="/analytics.js"></script>\n'
 SKIP_DIRS = {"_next", "next", "node_modules", ".git", "classic", "out"}
 
 
-def target_pages(root: pathlib.Path):
+def excluded_prefixes(root: pathlib.Path):
+    """Path prefixes (relative to root) that must never be tagged."""
+    listing = root / "scripts" / "data" / "analytics-excluded.txt"
+    if not listing.is_file():
+        return ()
+    return tuple(
+        line.strip()
+        for line in listing.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    )
+
+
+def target_pages(root: pathlib.Path, excluded=()):
     articles = root / "articles"
     if articles.is_dir():
-        yield from sorted(articles.rglob("*.html"))
+        for path in sorted(articles.rglob("*.html")):
+            if not path.relative_to(root).as_posix().startswith(excluded):
+                yield path
 
 
 def main():
     root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     full_added, analytics_added, already_complete = [], [], []
-    for path in target_pages(root):
+    excluded = excluded_prefixes(root)
+    for path in target_pages(root, excluded):
         text = path.read_text(encoding="utf-8")
         has_gtag = MEASUREMENT_ID in text
         has_analytics = ANALYTICS_MARKER in text
@@ -79,6 +96,7 @@ def main():
     for path in analytics_added:
         print(f"  ~ {path.relative_to(root)}")
     print(f"already complete      : {len(already_complete)}")
+    print(f"excluded prefixes     : {', '.join(excluded) or 'none'}")
 
 
 if __name__ == "__main__":

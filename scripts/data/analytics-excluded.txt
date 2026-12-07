@@ -1,0 +1,10 @@
+# Pages that must NOT carry the GA4 tag or analytics.js.
+# One path prefix per line, relative to the repo root. Read by
+# scripts/add-ga4.py (never adds tags here) and scripts/verify-articles.py
+# (fails if a tag is found here).
+#
+# articles/soar/ - the SOAR pages were unlisted on purpose (commits 0059338
+# and 8f79f07 removed them from articles/index.html, llms.txt and
+# sitemap.xml). They are reachable by direct link only, so they stay
+# untracked. Remove this line only if the pages are deliberately listed.
+articles/soar/

@@ -9,6 +9,12 @@ import io, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTICLES = os.path.join(ROOT, "articles")
 ANALYTICS_JS = os.path.join(ROOT, "analytics.js")
+EXCLUDED_LIST = os.path.join(ROOT, "scripts", "data", "analytics-excluded.txt")
+# Unlisted pages (see the list's header) must stay untracked.
+EXCLUDED = tuple(
+    line.strip() for line in io.open(EXCLUDED_LIST, encoding="utf-8").read().splitlines()
+    if line.strip() and not line.lstrip().startswith("#")
+) if os.path.isfile(EXCLUDED_LIST) else ()
 
 HTML = sorted(os.path.join(r, f) for r, d, fs in os.walk(ARTICLES) for f in fs if f.endswith(".html"))
 problems = []
@@ -61,13 +67,19 @@ for p in HTML:
     for req in ['<link rel="canonical"', 'class="essay-eyebrow article-kicker"',
                 'class="publication-badge"', 'aria-label="Site navigation"',
                 'footer class="colophon"', '"PingFang SC"', '<meta name="description"',
-                'katex.min.css', 'auto-render.min.js', 'G-MWRTXBB8DD']:
+                'katex.min.css', 'auto-render.min.js']:
         if req not in s:
             problems.append(f"{p}: missing {req}")
 
-    analytics_count = s.count('src="/analytics.js"')
-    if analytics_count != 1:
-        problems.append(f'{p}: expected 1 src="/analytics.js" tag, found {analytics_count}')
+    if os.path.relpath(p, ROOT).replace(os.sep, "/").startswith(EXCLUDED):
+        if "G-MWRTXBB8DD" in s or "analytics.js" in s:
+            problems.append(f"{p}: unlisted page must not carry the GA4 tag or analytics.js")
+    else:
+        if "G-MWRTXBB8DD" not in s:
+            problems.append(f"{p}: missing G-MWRTXBB8DD")
+        analytics_count = s.count('src="/analytics.js"')
+        if analytics_count != 1:
+            problems.append(f'{p}: expected 1 src="/analytics.js" tag, found {analytics_count}')
 
     m = DOLLAR_MATH.search(body)
     if m:

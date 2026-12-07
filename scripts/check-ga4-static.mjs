@@ -4,7 +4,7 @@
 // DoubleClick network requests, and asserts on window.dataLayer events.
 import { createRequire } from "node:module";
 import http from "node:http";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -212,6 +212,28 @@ async function openArticlePage(browser, pathWithQuery) {
   }
 
   return { page, pageErrors, blockedUrls, readEvents };
+}
+
+async function testExcludedPages(browser) {
+  const prefixes = readFileSync(join(root, "scripts/data/analytics-excluded.txt"), "utf8")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"));
+  for (const prefix of prefixes) {
+    const dir = join(root, prefix);
+    if (!existsSync(dir)) continue;
+    for (const name of readdirSync(dir).filter((n) => n.endsWith(".html")).sort()) {
+      const path = "/" + prefix + name;
+      console.log(`\nTesting excluded page (${path})`);
+      const { page, blockedUrls, readEvents } = await openArticlePage(browser, path);
+      const html = await page.content();
+      assert(blockedUrls.length === 0, `${path}: no Google tag requests attempted`, `blocked=${JSON.stringify(blockedUrls)}`);
+      assert(!html.includes("/analytics.js"), `${path}: no analytics.js script tag`);
+      assert(!html.includes("G-MWRTXBB8DD"), `${path}: no GA4 measurement ID`);
+      assert((await readEvents()).length === 0, `${path}: no dataLayer events`);
+      await page.close();
+    }
+  }
 }
 
 async function testArticleSuite(browser, { label, path, expectedSlug, expectedCollection, expectedLang, expectedColophonDomain }) {
@@ -516,14 +538,18 @@ try {
     expectedColophonDomain: "domijin.substack.com",
   });
 
+  // A listed article whose colophon has only internal links and a zh/en toggle.
   await testArticleSuite(browser, {
-    label: "soar",
-    path: "/articles/soar/seeds-of-curiosity.html",
-    expectedSlug: "seeds-of-curiosity",
-    expectedCollection: "soar",
-    expectedLang: "zh",
+    label: "blog",
+    path: "/articles/blog/open-learning.html",
+    expectedSlug: "open-learning",
+    expectedCollection: "blog",
+    expectedLang: "en",
     expectedColophonDomain: null,
   });
+
+  // Unlisted pages (scripts/data/analytics-excluded.txt) must stay untracked.
+  await testExcludedPages(browser);
 
   await testExtras(browser);
 } finally {
