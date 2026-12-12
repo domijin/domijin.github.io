@@ -39,18 +39,21 @@ Ten custom events are permitted. The Next.js helper ([`analytics.ts`](../green-a
 
 Code in this repository cannot modify GA4 Admin settings. Complete these steps manually in the GA4 property owning stream `G-MWRTXBB8DD`:
 
-1. **Register custom dimensions (and metric):** Under *Admin → Data display → Custom definitions*, create event-scoped custom dimensions for each parameter:
+1. **Register custom dimensions (done 2026-12-11, via the Admin API):** all 17 event-scoped dimensions below now exist, verified by listing them back. `speed` is registered as a dimension, not a metric. Under *Admin → Data display → Custom definitions*, the event-scoped custom dimensions for each parameter are:
    - `article_slug`, `collection`, `lang`, `engaged_bucket`
    - `destination`, `placement` (`link_domain` needs no registration: GA4 maps it to the built-in *Link domain* dimension, `linkDomain` in the Data API)
    - `from_slug`, `to_slug`
    - `control`, `regime`, `speed` *(decide whether to register `speed` as an event-scoped custom dimension for discrete `0.25` / `1` / `4` breakdowns or as an event-scoped custom metric)*
    - `action`, `node_type`, `node_slug`
    - `mode`, `outcome`, `file`
-2. **Mark key events:** Under *Admin → Data display → Events* (or *Key events*), mark `article_read`, `profile_click`, and `contact_click` as key events.
-3. **Filter internal traffic:** Under *Admin → Data streams → Web stream → Configure tag settings → Define internal traffic*, add a rule for the owner’s IP address(es), then test and activate the *Internal Traffic* filter under *Admin → Data collection and modification → Data filters* (the menu was previously called *Data settings*). Activate the *Developer traffic* filter as well, so `?ga_debug=1` test sessions are excluded from standard reports and key events.
-4. **Unwanted referrals:** Review *Configure tag settings → List unwanted referrals* if self-referrals or preview domains appear in acquisition reports.
+2. **Mark key events (done 2026-12-11, via the Admin API):** `article_read`, `profile_click` and `contact_click` are key events, each counted once per event. `purchase` is a GA4 default key event that the API reports as not deletable; it was left alone because the stock app shares this stream.
+3. **Filter internal traffic (done by hand 2026-12-11; not readable through the API, so not independently verified):** Under *Admin → Data streams → Web stream → Configure tag settings → Define internal traffic*, add a rule for the owner’s IP address(es), then test and activate the *Internal Traffic* filter under *Admin → Data collection and modification → Data filters* (the menu was previously called *Data settings*). Activate the *Developer traffic* filter as well, so `?ga_debug=1` test sessions are excluded from standard reports and key events.
+4. **Unwanted referrals (`checkout.stripe.com` added by hand 2026-12-11; not independently verified):** Review *Configure tag settings → List unwanted referrals* if self-referrals or preview domains appear in acquisition reports.
 5. **Separate `stock.domij.info` traffic:** The subdomain `stock.domij.info` (maintained outside this repository) shares measurement ID `G-MWRTXBB8DD`. Filter or segment reports on `hostName` equal to `domij.info` or `www.domij.info`, and consider adding a hostname-based comparison or Exploration segment in the GA4 UI.
 6. **Review Enhanced Measurement:** GA4’s automatic Enhanced Measurement events (outbound `click`, `file_download`, `scroll`, `page_view`) and automatic `page_location` parameters can still record full URLs including query strings. The no-query-string rule applies only to the ten custom events above. Decide under *Data streams → Enhanced measurement* whether to keep or disable the automatic outbound-click and file-download events.
+
+> **Google Signals:** it was `DISABLED` when read on 2026-12-11 and `ENABLED` later the same day, after the by-hand Admin work. The privacy plan keeps it off (*Admin → Data collection and modification → Data collection → Google signals*); re-check it.
+> **Token scopes:** the Admin API steps above used a one-off `analytics.edit` consent that was revoked afterwards. Reading reports needs only the read-only sign-in, which Google expires after 7 days while the OAuth app is in Testing mode.
 
 ## Consent (owner decision, not implemented)
 
