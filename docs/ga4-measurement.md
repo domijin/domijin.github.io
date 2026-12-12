@@ -52,7 +52,7 @@ Code in this repository cannot modify GA4 Admin settings. Complete these steps m
 5. **Separate `stock.domij.info` traffic:** The subdomain `stock.domij.info` (maintained outside this repository) shares measurement ID `G-MWRTXBB8DD`. Filter or segment reports on `hostName` equal to `domij.info` or `www.domij.info`, and consider adding a hostname-based comparison or Exploration segment in the GA4 UI.
 6. **Review Enhanced Measurement:** GA4’s automatic Enhanced Measurement events (outbound `click`, `file_download`, `scroll`, `page_view`) and automatic `page_location` parameters can still record full URLs including query strings. The no-query-string rule applies only to the ten custom events above. Decide under *Data streams → Enhanced measurement* whether to keep or disable the automatic outbound-click and file-download events.
 
-> **Google Signals:** it was `DISABLED` when read on 2026-12-11 and `ENABLED` later the same day, after the by-hand Admin work. The privacy plan keeps it off (*Admin → Data collection and modification → Data collection → Google signals*); re-check it.
+> **Google Signals:** it was `DISABLED` when read on 2026-12-11, `ENABLED` later that day after the by-hand Admin work, and was turned off again by the owner the same day; the Admin API read `GOOGLE_SIGNALS_DISABLED` afterwards. The privacy plan keeps it off (*Admin → Data collection and modification → Data collection → Google signals*).
 > **Token scopes:** the Admin API steps above used a one-off `analytics.edit` consent that was revoked afterwards. Reading reports needs only the read-only sign-in, which Google expires after 7 days while the OAuth app is in Testing mode.
 
 ## Consent (owner decision, not implemented)
