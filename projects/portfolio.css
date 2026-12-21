@@ -1,0 +1,149 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f7f2;
+  --ink: #101e2c;
+  --muted: #4c5a67;
+  --rule: #cbd1d0;
+  --blue: #144c78;
+  --navy: #102b46;
+  --light-blue: #b9e0fa;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+p { line-height: 1.6; }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.container {
+  width: min(75rem, calc(100% - 2 * clamp(1.25rem, 5vw, 4.5rem)));
+  margin-inline: auto;
+}
+
+.sr-only, .skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  padding: .5rem 1rem;
+  background: var(--paper);
+}
+
+.site-header, .site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.5rem;
+}
+
+.site-header { border-bottom: 1px solid var(--rule); }
+.site-header nav { display: flex; gap: clamp(.9rem, 3vw, 2rem); }
+.site-header a, .site-footer a { text-decoration: none; }
+.site-header a:hover, .site-footer a:hover { text-decoration: underline; }
+.wordmark { font-weight: 680; white-space: nowrap; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 5rem);
+  padding-block: clamp(2.75rem, 7vw, 6.25rem);
+}
+
+h1, h2, h3, blockquote { font-family: Georgia, serif; font-weight: normal; }
+h1, h2, h3 { margin: 0; }
+
+h1 {
+  font-size: clamp(3.2rem, 7.6vw, 7.4rem);
+  line-height: .91;
+  letter-spacing: -.068em;
+}
+
+.hero-copy p {
+  max-width: 34ch;
+  margin: 1.65rem 0 1.35rem;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 1.6vw, 1.25rem);
+}
+
+.index-link, .project-links a { font-weight: 650; }
+.index-link { display: inline-block; color: var(--blue); padding-block: .35rem; }
+.index-link span { margin-inline-start: .25rem; }
+.hero-art { display: block; width: 100%; height: auto; background: var(--navy); }
+
+.collection {
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(1.3rem, 3.5vw, 2.55rem);
+  margin-bottom: clamp(2.4rem, 6vw, 5rem);
+}
+
+.section-heading { margin-bottom: 1.5rem; }
+.section-heading h2 { font-size: clamp(1.85rem, 3.4vw, 3rem); letter-spacing: -.035em; }
+.section-heading p { margin: .55rem 0 0; color: var(--muted); }
+.project-grid { display: grid; gap: 1px; }
+.event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); background: #6b8194; }
+.personal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--rule); }
+
+.project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 3.7vw, 2.55rem);
+  background: #fff;
+}
+
+.project .category {
+  margin: 0 0 .65rem;
+  color: var(--blue);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.project h3 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); letter-spacing: -.035em; }
+.project > p:not(.category) { margin: .65rem 0 1.4rem; max-width: 43ch; color: var(--muted); }
+.project blockquote { margin: -.3rem 0 1.3rem; color: var(--blue); font-style: italic; }
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  row-gap: .2rem;
+  margin-top: auto;
+  color: var(--blue);
+  font-size: .92rem;
+}
+
+.project-links a { padding-block: .3rem; }
+.project-links .secondary-link { font-weight: 460; }
+.event-grid .project { background: var(--navy); color: var(--paper); }
+.event-grid .category, .event-grid .project-links { color: var(--light-blue); }
+.event-grid .project > p:not(.category) { color: #e0e8ed; }
+
+.site-footer { border-top: 1px solid var(--rule); }
+.site-footer a:last-child { color: var(--blue); }
+
+@media (max-width: 760px) {
+  .hero, .personal-grid { grid-template-columns: 1fr; }
+  .hero h1 br { display: none; }
+  .hero h1 { letter-spacing: -.055em; }
+  .hero-copy p { margin-top: 1.1rem; }
+}
+
+@media (max-width: 520px) {
+  .event-grid { grid-template-columns: 1fr; }
+  .site-header, .site-footer { gap: .75rem; font-size: .88rem; }
+}
