@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://domij.info/projects/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f7f7f2">
+  <meta name="theme-color" content="#f8fafc">
   <title>Product portfolio | Domi Jin</title>
   <link rel="canonical" href="https://domij.info/projects/">
   <link rel="icon" href="https://domij.info/images/favicon.ico">
@@ -20,91 +20,294 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header container">
-    <a class="wordmark" href="https://domij.info/">Domi Jin</a>
-    <nav aria-label="Site">
-      <a href="#projects">Projects</a>
-      <a href="mailto:contact@domij.info">Contact<span aria-hidden="true"> ↗</span></a>
-    </nav>
+
+  <div class="pub-bar">
+    <div class="container pub-bar-inner">
+      <div class="pub-bar-left">
+        <span class="pub-pill">
+          <span class="pub-dot" aria-hidden="true"></span>
+          DOMI’S MIND WAVES
+        </span>
+        <span class="pub-tagline">Product portfolio · Five live tools</span>
+      </div>
+      <a class="pub-back-link" href="https://domij.info/">domij.info <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://domij.info/">
+        <img class="brand-avatar" src="/images/Photo.JPG" alt="Domi Jin" width="36" height="36">
+        <span class="brand-text">
+          <span class="brand-name">Domi Jin</span>
+          <span class="brand-role">Scientist · Builder · Writer</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#events">Agents for events</a>
+        <a href="#personal">Markets, study &amp; travel</a>
+        <a href="https://domij.info/">Main site</a>
+      </nav>
+
+      <a class="header-cta" href="mailto:contact@domij.info">Say Hello</a>
+    </div>
   </header>
 
-  <main class="container" id="main">
+  <main class="container page-main" id="main">
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
-        <h1 id="page-title">Product <br>portfolio</h1>
-        <p>I build tools that help people act on what they know. These five projects explore that idea through events, markets, study and travel.</p>
-        <a class="index-link" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a>
+        <p class="hero-kicker">Product Portfolio · Five Live Builds</p>
+        <h1 id="page-title">Product portfolio</h1>
+        <p class="hero-lead">
+          I build tools that help people act on what they know. These five live projects explore that idea across events, daily market briefings, study and travel.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#events">Explore the projects <span aria-hidden="true">↓</span></a>
+          <a class="btn-secondary" href="https://domij.info/">Back to domij.info</a>
+        </div>
       </div>
-      <img class="hero-art" src="cover.webp" srcset="cover-small.webp 720w, cover.webp 1440w" sizes="(max-width: 760px) 95vw, (max-width: 1200px) 54vw, 650px" width="1440" height="960" alt="" fetchpriority="high">
+
+      <aside class="hero-card" aria-label="Visual index of the five projects">
+        <div class="hero-card-header">
+          <span class="hero-card-kicker">Visual Index · 5 Projects · EN Demos</span>
+          <span class="sky-badge">9:16 Mobile</span>
+        </div>
+        <div class="hero-art-stage">
+          <img
+            class="hero-art"
+            src="cover.webp"
+            srcset="cover-small.webp 720w, cover.webp 1440w"
+            sizes="(max-width: 960px) 92vw, 440px"
+            width="1440"
+            height="960"
+            alt="Five luminous arcs crossing on deep blue cyanotype paper"
+            fetchpriority="high"
+          >
+        </div>
+        <nav class="jump-pills" aria-label="Jump to project">
+          <a href="#hackwing">HackWing</a>
+          <a href="#meetwing">MeetWing</a>
+          <a href="#market-desk">Market Desk</a>
+          <a href="#second-try">Second Try</a>
+          <a href="#tasteswipe">TasteSwipe</a>
+        </nav>
+      </aside>
     </section>
 
-    <section class="collection" id="projects" aria-labelledby="event-tools">
-      <div class="section-heading">
-        <h2 id="event-tools">Agents for events</h2>
-        <p>HackWing and MeetWing connect to AI agents through the Model Context Protocol (MCP).</p>
-      </div>
-      <div class="project-grid event-grid">
-        <article class="project">
-          <p class="category">Hackathons</p>
-          <h3>HackWing</h3>
-          <p>Find a hackathon, get ready to compete and turn your build into a narrated demo.</p>
-          <div class="project-links">
-            <a href="https://hackwing.domij.info/">Open HackWing <span aria-hidden="true">↗</span></a>
-            <a class="secondary-link" href="https://hack.meetwing.app/connect">Connect an agent <span class="sr-only">to HackWing</span><span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
+    <div id="projects" class="collections">
+      <section class="collection" id="events" aria-labelledby="event-tools">
+        <div class="section-heading">
+          <p class="section-kicker">01 · Agents &amp; Protocol</p>
+          <h2 id="event-tools">Agents for events</h2>
+          <p>HackWing and MeetWing connect to AI agents through the Model Context Protocol (MCP).</p>
+        </div>
 
-        <article class="project">
-          <p class="category">Meetups</p>
-          <h3>MeetWing</h3>
-          <p>Ask your agent to find meetups, check your calendar, RSVP or help you host an event.</p>
-          <div class="project-links">
-            <a href="https://meetwing.app/">Open MeetWing <span aria-hidden="true">↗</span></a>
-            <a class="secondary-link" href="https://meetwing.app/connect">Connect an agent <span class="sr-only">to MeetWing</span><span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
+        <div class="project-list">
+          <article class="project-card" id="hackwing">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="sky-badge">Hackathons</span>
+                <span class="mono-badge">MCP-enabled</span>
+              </div>
+              <h3>HackWing</h3>
+              <p class="project-summary">
+                Find a hackathon, get ready to compete and turn your build into a narrated demo.
+              </p>
+              <div class="project-links">
+                <a class="btn-primary" href="https://hackwing.domij.info/" target="_blank" rel="noopener noreferrer">
+                  Open HackWing <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn-secondary" href="https://hack.meetwing.app/connect" target="_blank" rel="noopener noreferrer">
+                  Connect an agent <span class="sr-only">to HackWing</span><span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
 
-    <section class="collection" aria-labelledby="personal-tools">
-      <div class="section-heading">
-        <h2 id="personal-tools">Markets, study and travel</h2>
-      </div>
-      <div class="project-grid personal-grid">
-        <article class="project">
-          <p class="category">Markets</p>
-          <h3>Domi Market Desk</h3>
-          <p>Listen to a short morning briefing focused on the stocks you hold, with source links for each episode.</p>
-          <div class="project-links">
-            <a href="https://stock.domij.info/">Open Market Desk <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
+            <div class="project-media">
+              <div class="video-stage">
+                <div class="video-stage-bar">
+                  <span>DEMO · EN · 9:16</span>
+                  <span class="stage-status">Live UI</span>
+                </div>
+                <video controls playsinline preload="metadata" poster="demos/hackwing-poster.jpg" aria-label="HackWing English mobile demo video">
+                  <source src="demos/hackwing-en-mobile720.mp4" type="video/mp4">
+                  <p>Your browser cannot play inline MP4 video. <a href="demos/hackwing-en-mobile720.mp4">Download the HackWing demo (MP4)</a>.</p>
+                </video>
+                <div class="video-stage-footer">
+                  <a href="demos/hackwing-script.md">Read narration script <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-        <article class="project">
-          <p class="category">Learning</p>
-          <h3>Second Try</h3>
-          <p>Photograph a wrong answer, work out where you got stuck and practise it again. The notebook is currently in Chinese.</p>
-          <blockquote>“Repetition is the mother of learning.”</blockquote>
-          <div class="project-links">
-            <a href="https://notebook.domij.info/">Open <span lang="zh-Hans">AI 错题本</span> <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
+          <article class="project-card" id="meetwing">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="sky-badge">Meetups</span>
+                <span class="mono-badge">MCP-enabled</span>
+              </div>
+              <h3>MeetWing</h3>
+              <p class="project-summary">
+                Ask your agent to find meetups, check your calendar, RSVP or help you host an event.
+              </p>
+              <div class="project-links">
+                <a class="btn-primary" href="https://meetwing.app/" target="_blank" rel="noopener noreferrer">
+                  Open MeetWing <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn-secondary" href="https://meetwing.app/connect" target="_blank" rel="noopener noreferrer">
+                  Connect an agent <span class="sr-only">to MeetWing</span><span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
 
-        <article class="project">
-          <p class="category">Food discovery</p>
-          <h3>TasteSwipe</h3>
-          <p>Swipe on dishes to build a taste profile, then discover local food that fits it when you travel. Agents can use it through MCP too.</p>
-          <div class="project-links">
-            <a href="https://taste-swipe.domij.info/">Open TasteSwipe <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
+            <div class="project-media">
+              <div class="video-stage">
+                <div class="video-stage-bar">
+                  <span>DEMO · EN · 9:16</span>
+                  <span class="stage-status">Live UI</span>
+                </div>
+                <video controls playsinline preload="metadata" poster="demos/meetwing-poster.jpg" aria-label="MeetWing English mobile demo video">
+                  <source src="demos/meetwing-en-mobile720.mp4" type="video/mp4">
+                  <p>Your browser cannot play inline MP4 video. <a href="demos/meetwing-en-mobile720.mp4">Download the MeetWing demo (MP4)</a>.</p>
+                </video>
+                <div class="video-stage-footer">
+                  <a href="demos/meetwing-script.md">Read narration script <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="collection" id="personal" aria-labelledby="personal-tools">
+        <div class="section-heading">
+          <p class="section-kicker">02 · Daily Tools</p>
+          <h2 id="personal-tools">Markets, study and travel</h2>
+          <p>Focused utilities for daily market listening, deliberate study practice and food discovery.</p>
+        </div>
+
+        <div class="project-list">
+          <article class="project-card" id="market-desk">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="sky-badge">Markets</span>
+                <span class="mono-badge">Audio briefing</span>
+              </div>
+              <h3>Domi Market Desk</h3>
+              <p class="project-summary">
+                Listen to a short morning briefing focused on the stocks you hold, with source links for each episode.
+              </p>
+              <div class="project-links">
+                <a class="btn-primary" href="https://stock.domij.info/" target="_blank" rel="noopener noreferrer">
+                  Open Market Desk <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-media">
+              <div class="video-stage">
+                <div class="video-stage-bar">
+                  <span>DEMO · EN · 9:16</span>
+                  <span class="stage-status">Live UI</span>
+                </div>
+                <video controls playsinline preload="metadata" poster="demos/market-desk-poster.jpg" aria-label="Domi Market Desk English mobile demo video">
+                  <source src="demos/market-desk-en-mobile720.mp4" type="video/mp4">
+                  <p>Your browser cannot play inline MP4 video. <a href="demos/market-desk-en-mobile720.mp4">Download the Domi Market Desk demo (MP4)</a>.</p>
+                </video>
+                <div class="video-stage-footer">
+                  <a href="demos/market-desk-script.md">Read narration script <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" id="second-try">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="sky-badge">Learning</span>
+                <span class="mono-badge">EN · 中文 · ES</span>
+              </div>
+              <h3>Second Try</h3>
+              <p class="project-summary">
+                Photograph a wrong answer, work out where you got stuck and practise it again. Available in English, Chinese and Spanish (the app is labelled Study Note in English and <span lang="zh-Hans">AI 错题本</span> in Chinese).
+              </p>
+              <blockquote class="project-quote">“Repetition is the mother of learning.”</blockquote>
+              <div class="project-links">
+                <a class="btn-primary" href="https://notebook.domij.info/" target="_blank" rel="noopener noreferrer">
+                  Open Second Try <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-media">
+              <div class="video-stage">
+                <div class="video-stage-bar">
+                  <span>DEMO · EN · 9:16</span>
+                  <span class="stage-status">Live preview</span>
+                </div>
+                <video controls playsinline preload="metadata" poster="demos/second-try-poster.jpg" aria-label="Second Try English mobile demo video">
+                  <source src="demos/second-try-en-mobile720.mp4" type="video/mp4">
+                  <p>Your browser cannot play inline MP4 video. <a href="demos/second-try-en-mobile720.mp4">Download the Second Try demo (MP4)</a>.</p>
+                </video>
+                <div class="video-stage-footer">
+                  <a href="demos/second-try-script.md">Read narration script <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" id="tasteswipe">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="sky-badge">Food discovery</span>
+                <span class="mono-badge">MCP-enabled</span>
+              </div>
+              <h3>TasteSwipe</h3>
+              <p class="project-summary">
+                Swipe on dishes to build a taste profile, then discover local food that fits it when you travel. Agents can use it through MCP too.
+              </p>
+              <div class="project-links">
+                <a class="btn-primary" href="https://taste-swipe.domij.info/" target="_blank" rel="noopener noreferrer">
+                  Open TasteSwipe <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-media">
+              <div class="video-stage">
+                <div class="video-stage-bar">
+                  <span>DEMO · EN · 9:16</span>
+                  <span class="stage-status">Live overview</span>
+                </div>
+                <video controls playsinline preload="metadata" poster="demos/tasteswipe-poster.jpg" aria-label="TasteSwipe English mobile demo video">
+                  <source src="demos/tasteswipe-en-mobile720.mp4" type="video/mp4">
+                  <p>Your browser cannot play inline MP4 video. <a href="demos/tasteswipe-en-mobile720.mp4">Download the TasteSwipe demo (MP4)</a>.</p>
+                </video>
+                <div class="video-stage-footer">
+                  <a href="demos/tasteswipe-script.md">Read narration script <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer container">
-    <a class="wordmark" href="https://domij.info/">Domi Jin</a>
-    <a href="mailto:contact@domij.info">contact@domij.info</a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        &copy; 2026 Domi Jin (Dongming Jin) · <em>Domi’s Mind Waves</em>
+      </p>
+      <div class="footer-links">
+        <a href="https://domij.info/">https://domij.info/</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://domij.info/articles/">Essays &amp; Notes</a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:contact@domij.info">contact@domij.info</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
