@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>公益影像档案馆 PSA Archive | Domi Jin</title>
+  <meta name="description" content="公益广告与公共服务短片索引：可按国家、年代、主题与版权状态检索和观看。">
+  <link rel="canonical" href="https://domij.info/psa-videos/">
+  <link rel="icon" href="/images/favicon.ico">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a href="/">← Domi Jin</a>
+    <a href="https://psa-archive.pages.dev/" target="_blank" rel="noopener">公益影像档案馆原站 ↗</a>
+  </header>
+  <main>
+    <h1>公益影像档案馆 <span lang="en">PSA Archive</span></h1>
+    <p class="lede">公益广告与公共服务短片索引。视频、缩略图与字幕由公益影像档案馆原站提供。</p>
+    <form class="controls" id="controls" role="search">
+      <input type="search" id="q" placeholder="搜索片名、英文名、台词、机构、字幕…" aria-label="搜索">
+      <select id="country" aria-label="国家/地区"><option value="">全部国家/地区</option></select>
+      <select id="decade" aria-label="年代"><option value="">全部年代</option></select>
+      <select id="category" aria-label="主题"><option value="">全部主题</option></select>
+      <select id="subtitle" aria-label="字幕"><option value="">全部字幕状态</option><option value="file">有中文字幕文件</option><option value="burned">画面内嵌字幕</option></select>
+      <select id="rights" aria-label="版权状态"><option value="">全部版权状态</option></select>
+    </form>
+    <p class="stats" id="stats" aria-live="polite">正在载入目录…</p>
+    <div class="grid" id="grid"></div>
+  </main>
+  <footer>
+    <p>每部影片的版权状态与署名见卡片与详情。标注“权利未核验”的影片，其授权情况尚未确认。</p>
+    <p>权利人如需署名更正或下架，请联系 <a href="mailto:contact@domij.info">contact@domij.info</a>。</p>
+  </footer>
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="dialog-head"><h2 id="player-title"></h2><button type="button" id="close">关闭</button></div>
+    <div class="dialog-body" id="player-body"></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
