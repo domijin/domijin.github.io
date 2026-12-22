@@ -1,5 +1,6 @@
 "use client";
 
+import Opening from "./Opening";
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import {
@@ -899,6 +900,7 @@ export default function GreenExperience() {
 
   return (
     <div className="min-h-screen bg-[#fcfcfd] text-slate-800 selection:bg-[#1DAEDF]/20 selection:text-[#0c4a6e] font-sans antialiased">
+      <Opening />
       {/* Subtle Top Reading Progress Bar (Implicit narrative flow) */}
       <div className="fixed top-0 left-0 right-0 h-0.5 bg-slate-200/50 z-50 pointer-events-none">
         <div
@@ -995,7 +997,7 @@ export default function GreenExperience() {
       {/* Primary Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a href="#top" className="flex items-center gap-3 group">
+          <a href="#letter" className="flex items-center gap-3 group">
             <img
               src="/images/Photo.JPG"
               alt="Domi Jin"
@@ -1362,9 +1364,9 @@ export default function GreenExperience() {
               </div>
 
               <div className="space-y-3">
-                <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-slate-900 leading-[1.12] font-serif">
+                <h2 className="text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-slate-900 leading-[1.12] font-serif">
                   From a Million Orbiting Stars to the Human Sitting Next to You
-                </h1>
+                </h2>
                 <p className="text-lg sm:text-xl text-[#2980b9] font-serif italic leading-snug">
                   What makes a piece of work worth doing, and what does it ask of the people who take part?
                 </p>

@@ -3,6 +3,7 @@
 > Scientist. Builder. Founder.
 > A sci-fi mind. An engineer’s hands.
 
+- **Hello, new world.** Opening letter by Domi Jin on expression, AI and finding people who share his questions. [English](https://domij.info/letter/) · [中文](https://domij.info/letter/zh/) · [Interactive map](https://domij.info/#map)
 - **Website**: https://domij.info/
 - **04 · Civic Scale — Civilization: It Takes All Kinds**: https://domij.info/#working-together — shared values, distinct perspectives and learning together; includes the shared-knowledge interactive essay.
 - **Euclidean wormhole learning page (English)**: `https://domij.info/wormholes/`. An interactive note adapted from the supplied summary of https://www.youtube.com/watch?v=MmfEEqiUrfo (captions unavailable). Includes a real-time GPU 4th-order Runge–Kutta null-geodesic ray-tracer and paired 2D ray cross-section covering the smooth Lorentzian DNEG throat (James et al. 2015, arXiv:1502.03809), a schematic WKB Euclidean pinch-off bounce, static BTZ null rays inside a reflective AdS₃ boundary box, and an illustrative ensemble/de Sitter contrast, alongside schematic topology, leading Cardy–BTZ entropy, and an exact three-member two-level ensemble. Euclidean saddles do not support Lorentzian travel. Primary references: arXiv:2002.08950, hep-th/9712251, 1405.5137, 1903.11115, 1912.00222, 2203.06511 and 1502.03809. General ensemble measures and de Sitter extension remain open questions.

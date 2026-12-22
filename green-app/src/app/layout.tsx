@@ -4,7 +4,7 @@ import MathRenderer from "@/components/MathRenderer";
 import "./globals.css";
 
 const profileDescription =
-  "Domi Jin’s essays and projects span astrophysics, machine learning and building for older adults. Explore the work as a backer, collaborator or fellow learner.";
+  "An opening letter from Domi Jin on finding the words and finding his people, followed by a map of his writing, projects and interactive studies.";
 
 // Canonical static export serves from the site root (/).
 const basePath = process.env.NEXT_BASE_PATH ?? "";
@@ -99,8 +99,7 @@ const jsonLdGraph = {
       "@id": `${siteUrl}#webpage`,
       "url": siteUrl,
       "name": "Domi Jin — Research, projects and notes",
-      "description":
-        "A single account of Domi Jin's work across four scales—from computational astrophysics and real-time decision systems to human agency and collective learning. Starting from a 2023 question on which work can sustain itself, this current reflection also asks what winning costs and who bears it, treating competition as an incentive and compliance as a minimum. Three open paths—back an idea, build together, and learn and teach—introduce the essays, specifications and interactive models.",
+      "description": profileDescription,
       "mainEntity": {
         "@id": "https://domij.info/#domi-jin"
       }

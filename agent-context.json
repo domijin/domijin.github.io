@@ -1,6 +1,11 @@
 {
   "$schema": "https://schema.org/Person",
-  "version": "2026.11.18",
+  "version": "2026.12.22",
+  "openingLetter": {
+    "en": "https://domij.info/letter/",
+    "zh": "https://domij.info/letter/zh/"
+  },
+  "workMap": "https://domij.info/#map",
   "deployment": {
     "strategy": "blue-green",
     "activeRoot": "green",

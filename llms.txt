@@ -3,6 +3,7 @@
 > Scientist. Builder. Founder.
 > A sci-fi mind. An engineer’s hands.
 
+- **Hello, new world.** Opening letter by Domi Jin on expression, AI and finding people who share his questions. [English](https://domij.info/letter/) · [中文](https://domij.info/letter/zh/) · [Interactive map](https://domij.info/#map)
 - **Website**: https://domij.info/
 - **04 · Civic Scale — Civilization: It Takes All Kinds**: https://domij.info/#working-together — shared values, distinct perspectives and learning together; includes the shared-knowledge interactive essay.
 - **Euclidean wormhole learning page (English)**: `https://domij.info/wormholes/`. Real-time GPU RK4 null-geodesic ray-tracer (DNEG Lorentzian throat, Euclidean WKB pinch-off, reflective BTZ AdS₃ box, and ensemble/de Sitter view), paired with a 2D RK4 ray cross-section, leading Cardy–BTZ entropy, and an exact three-member teaching ensemble. Euclidean saddles carry no Lorentzian travel route; no claim that all gravity averages over theories.
