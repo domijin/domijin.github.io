@@ -259,6 +259,9 @@
   color: #486577;
   max-width: 42ch;
 }
+.workLede {
+  margin-bottom: 18px;
+}
 .workIndex label {
   margin-top: 28px;
   gap: 12px;

@@ -10,6 +10,7 @@ import {
   WritingNode,
 } from "@/data/contextMapData";
 import { BOOK_ESSAYS_BY_URL, BookEssayEntry } from "@/data/bookContentData";
+import { CATALOGUE, TERRITORIES, TerritoryId } from "@/data/catalogue";
 import ReaderPaths, { isModifiedClick } from "@/components/ReaderPaths";
 import {
   ReaderPathId,
@@ -63,7 +64,7 @@ const ConstellationCanvas = dynamic(
 );
 
 interface NarrativeThemeSpec {
-  id: string;
+  id: TerritoryId;
   num: string;
   shortLabel: string;
   kicker: string;
@@ -71,91 +72,28 @@ interface NarrativeThemeSpec {
   subtitle: string;
   period: string;
   essayUrls: string[];
-  projectIds: string[];
 }
 
-const NARRATIVE_THEMES: NarrativeThemeSpec[] = [
-  {
-    id: "stars-and-gravity",
-    num: "01",
-    shortLabel: "01 · Stars & Gravity",
-    kicker: "01 · Cosmic Scale · 2013 – 2018",
-    title: "The Story of a Million Stars: a Complex Adaptive System",
-    subtitle:
-      "Simulating 662,772 globular clusters and 17.88 million binary black holes at UT Arlington, watching a million stars rearrange themselves, and finding that the same feedback rules traffic, auctions and teams.",
-    period: "2013 – 2018 · UT Arlington Astrophysics & LSST",
-    essayUrls: ["/articles/research/astrophysics-bbh-dissertation.html"],
-    projectIds: ["astrophysics-lisa-gw"],
-  },
-  {
-    id: "realtime-decisions",
-    num: "02",
-    shortLabel: "02 · 50ms Decisions",
-    kicker: "02 · System Scale · 2018 – 2026",
-    title: "Making Sense in 50 Milliseconds—From Red Lights to Ad Auctions",
-    subtitle:
-      "Reverse-engineering a traffic-light countdown, writing down an ad-serving path that keeps its tail latency down without shrinking the model, and asking what the Growth Trap does to the people on the other side of the screen.",
-    period: "2018 – 2026 · Recommendation Systems, Marketplace Pricing & Ad Infrastructure",
-    essayUrls: [
-      "/articles/medium/from-traffic-lights-to-lifes-direction-57176d5d7a06.html",
-      "/articles/github/observations-in-advertising.html",
-      "/articles/medium/rethinking-digital-advertising-from-guesswork-to-user-engagement-6e1916a2aced.html",
-      "/articles/medium/the-future-of-advertising-moving-beyond-relevance-to-demand-profiling-and-dynamic-personalization-5f4ccc03697c.html",
-      "/articles/medium/trace-of-applovins-7x-annual-hypergrowth-39dcb154f5d0.html",
-      "/articles/medium/is-dark-mode-doing-more-harm-than-good-a-deeper-look-at-our-choices-a9685daad170.html",
-      "/articles/medium/why-is-some-professional-handwriting-illegible-d07bd8acb818.html",
-    ],
-    projectIds: ["agent-ad-systems"],
-  },
-  {
-    id: "human-agency",
-    num: "03",
-    shortLabel: "03 · Human Agency",
-    kicker: "03 · Human Scale · 2024 – 2026",
-    title: "Designing AI That Keeps Us in the Driver’s Seat",
-    subtitle:
-      "Riding in self-driving Teslas with Palo Alto seniors, reclaiming play as lifelong curiosity, and building local tools that sharpen human judgment instead of replacing it.",
-    period: "2024 – 2026 · Kin Domi, Open Learning Lab & Household AI",
-    essayUrls: [
-      "/articles/substack/starting-a-new-venture.html",
-      "/articles/substack/tesla-seniors-love-your-self-drivingnow.html",
-      "/articles/substack/reclaiming-play-as-a-life-skill.html",
-      "/articles/substack/building-the-context-for-reading.html",
-      "/articles/blog/open-learning.html",
-      "/articles/blog/learning-about-learning.html",
-      "/articles/github/open-learning-lab.html",
-      "/articles/github/baby-ai.html",
-      "/articles/blog/imessage-ai-router.html",
-      "/articles/medium/another-team-building-skynet-in-the-name-of-jarvis-ama-163389dc5285.html",
-      "/articles/substack/reflections-from-coach-seeking-impulse.html",
-    ],
-    projectIds: ["open-learning-lab", "baby-ai", "imessage-router", "kin-domi"],
-  },
-  {
-    id: "working-together",
-    num: "04",
-    shortLabel: "04 · Working Together",
-    kicker: "04 · Civic Scale · 2018 – Present",
-    title: "Civilization: It Takes All Kinds",
-    subtitle:
-      "From human capital in an ‘organized farm’ to organizing intelligence with empowered individuals — and a proposed measure of a resilient, capable team: collective competence with mission alignment, holding diversity and individuality at once.",
-    period: "2018 – Present · Domi’s Mind Waves & Civic Notes",
-    essayUrls: [
-      "/articles/substack/hello-world.html",
-      "/articles/substack/overachievers-responsibility-reflection.html",
-      "/articles/substack/serendipity-where-it-sparks.html",
-      "/articles/substack/momentum-momentum-momentum.html",
-      "/articles/substack/a-colorful-year-ahead.html",
-      "/articles/github/libertyearth-and-future.html",
-      "/articles/blog/free-market-in-a-possibility-universe.html",
-      "/articles/blog/all-about-chatgpt.html",
-      "/articles/medium/boeings-future-at-stake-the-growing-challenge-from-spacex-177b63b10882.html",
-      "/articles/medium/observation-the-dilemma-and-cultural-difference-behind-the-evtol-field-df42e91af109.html",
-      "/articles/medium/why-tiktok-is-so-popular-6fcc7b678bc7.html",
-    ],
-    projectIds: ["libertyearth-future"],
-  },
-];
+// The six territories are an editorial connection between bodies of work,
+// not a claim that one model explains all of them. Which pieces belong to
+// which is decided in the shared catalogue, so a page added there lands in
+// the right section without a second edit.
+function themeEssayUrls(id: TerritoryId): string[] {
+  return CATALOGUE.filter(
+    (e) => e.territory === id && Boolean(BOOK_ESSAYS_BY_URL[e.url]),
+  ).map((e) => e.url);
+}
+
+const NARRATIVE_THEMES: NarrativeThemeSpec[] = TERRITORIES.map((t) => ({
+  id: t.id,
+  num: t.num,
+  shortLabel: `${t.num} · ${t.title.en}`,
+  kicker: t.narrative.kicker,
+  title: t.narrative.title,
+  subtitle: t.narrative.subtitle,
+  period: t.narrative.period,
+  essayUrls: themeEssayUrls(t.id),
+}));
 
 const ORDERED_ESSAY_URLS = NARRATIVE_THEMES.flatMap((t) => t.essayUrls);
 
@@ -355,6 +293,94 @@ function renderFormattedBlock(block: string, idx: number) {
     >
       {renderInlineMarkdown(block)}
     </p>
+  );
+}
+
+function EssayCard({
+  url,
+  onOpen,
+}: {
+  url: string;
+  onOpen: (url: string, lang?: "en" | "zh") => void;
+}) {
+  const entry = BOOK_ESSAYS_BY_URL[url];
+  const writing = WRITINGS_DATA.find((w) => w.localUrl === url);
+  if (!entry) return null;
+  return (
+    <article
+      role="button"
+      tabIndex={0}
+      onClick={() => onOpen(url)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen(url);
+        }
+      }}
+      className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#1DAEDF] focus:outline-none focus:ring-2 focus:ring-[#1DAEDF] transition flex flex-col justify-between space-y-4 cursor-pointer shadow-xs hover:shadow-md group"
+    >
+      <div className="space-y-2">
+        <div className="flex items-center justify-between text-[11px] font-mono text-slate-500">
+          <span>{entry.date}</span>
+          <span className="text-[#2980b9] group-hover:translate-x-0.5 transition">
+            Read essay &rarr;
+          </span>
+        </div>
+        <h4 className="text-base font-bold text-slate-900 group-hover:text-[#2980b9] font-serif leading-snug transition">
+          {entry.title}
+        </h4>
+        <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+          {writing?.summary || entry.blocks[0]}
+        </p>
+      </div>
+      <div
+        className="pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between gap-2"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <span className="truncate">{entry.venue}</span>
+        <div className="flex items-center gap-2 shrink-0">
+          {entry.zh && (
+            <button
+              type="button"
+              onClick={() => onOpen(url, "zh")}
+              className="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 font-mono text-[10px] text-[#0369a1] hover:bg-sky-100 cursor-pointer transition"
+              aria-label={`Read ${entry.title} in Chinese`}
+            >
+              EN / 中文
+            </button>
+          )}
+          <a
+            href={entry.url}
+            className="font-mono text-[#0369a1] hover:underline shrink-0"
+          >
+            Full page ↗
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function EssayShelf({
+  urls,
+  heading,
+  onOpen,
+}: {
+  urls: string[];
+  heading: string;
+  onOpen: (url: string, lang?: "en" | "zh") => void;
+}) {
+  return (
+    <div className="space-y-3">
+      <h3 className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold">
+        {heading}
+      </h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {urls.map((url) => (
+          <EssayCard key={url} url={url} onOpen={onOpen} />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -624,7 +650,7 @@ export default function GreenExperience() {
         t.essayUrls.includes(w.localUrl)
       );
       const themeLabel =
-        themeIdx >= 0 ? NARRATIVE_THEMES[themeIdx].shortLabel : "04 · Working Together";
+        themeIdx >= 0 ? NARRATIVE_THEMES[themeIdx].shortLabel : "—";
       const matchesTheme =
         themeFilter === "All" || themeFilter === themeLabel;
       const q = searchQuery.trim().toLowerCase();
@@ -637,13 +663,7 @@ export default function GreenExperience() {
     });
   }, [selectedPillar, themeFilter, searchQuery]);
 
-  const themeTabs = [
-    "All",
-    "01 · Stars & Gravity",
-    "02 · 50ms Decisions",
-    "03 · Human Agency",
-    "04 · Working Together",
-  ];
+  const themeTabs = ["All", ...NARRATIVE_THEMES.map((t) => t.shortLabel)];
 
   const openEssayReader = (url: string, initialLang: "en" | "zh" = "en") => {
     const canonicalUrl = stripBasePath(url, BASE_PATH);
@@ -922,18 +942,15 @@ export default function GreenExperience() {
             <a href="#map" className="hover:text-[#2980b9] transition">
               Map
             </a>
-            <a href="#stars-and-gravity" className="hover:text-[#2980b9] transition">
-              01 · Stars &amp; Gravity
-            </a>
-            <a href="#realtime-decisions" className="hover:text-[#2980b9] transition">
-              02 · 50ms Decisions
-            </a>
-            <a href="#human-agency" className="hover:text-[#2980b9] transition">
-              03 · Human Agency
-            </a>
-            <a href="#working-together" className="hover:text-[#2980b9] transition">
-              04 · Working Together
-            </a>
+            {TERRITORIES.map((t) => (
+              <a
+                key={t.id}
+                href={`#${t.id}`}
+                className="hover:text-[#2980b9] transition"
+              >
+                {t.num} · {t.title.en}
+              </a>
+            ))}
             <a href="#constellation" className="hover:text-[#2980b9] transition">
               Connections
             </a>
@@ -980,34 +997,16 @@ export default function GreenExperience() {
               >
                 About me
               </a>
-              <a
-                href="#stars-and-gravity"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-lg hover:bg-sky-50 hover:text-[#2980b9] transition"
-              >
-                01 · Stars &amp; Gravity (Astrophysics &amp; LISA)
-              </a>
-              <a
-                href="#realtime-decisions"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-lg hover:bg-sky-50 hover:text-[#2980b9] transition"
-              >
-                02 · 50ms Decisions (Traffic &amp; Ad Systems)
-              </a>
-              <a
-                href="#human-agency"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-lg hover:bg-sky-50 hover:text-[#2980b9] transition"
-              >
-                03 · Human Agency (Palo Alto Seniors &amp; AI)
-              </a>
-              <a
-                href="#working-together"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-lg hover:bg-sky-50 hover:text-[#2980b9] transition"
-              >
-                04 · Working Together (Collective Competence)
-              </a>
+              {TERRITORIES.map((t) => (
+                <a
+                  key={t.id}
+                  href={`#${t.id}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2 rounded-lg hover:bg-sky-50 hover:text-[#2980b9] transition"
+                >
+                  {t.num} · {t.title.en}
+                </a>
+              ))}
               <a
                 href="#constellation"
                 onClick={() => setMobileMenuOpen(false)}
@@ -1310,7 +1309,7 @@ export default function GreenExperience() {
                       Visual Overview · Click Any Scale to Jump
                     </span>
                     <h2 className="text-base sm:text-lg font-bold text-slate-900 font-serif">
-                      One Thread Across Four Scales of Work
+                      One Thread Across Six Territories
                     </h2>
                   </div>
                   <span className="px-2.5 py-1 rounded-md bg-sky-50 border border-sky-100 text-[11px] font-mono text-[#0369a1] font-medium">
@@ -1320,84 +1319,116 @@ export default function GreenExperience() {
 
                 {/* Self-Explanatory 4-Scale SVG Diagram */}
                 <svg
-                  viewBox="0 0 420 210"
+                  viewBox="0 0 620 210"
                   className="w-full h-auto rounded-xl bg-gradient-to-br from-[#0b2034] via-[#102a45] to-[#081827] p-2 border border-sky-900/60"
                   role="img"
-                  aria-label="Four scales of work: Cosmic N-body gravity, 50ms real-time systems, 1-on-1 human agency, and GCD by LCM civic cooperation"
+                  aria-label="Six territories: the universe, making decisions, learning, human agency, working together, and things worth preserving"
                 >
                   {/* Connecting flow line */}
-                  <line x1="58" y1="92" x2="362" y2="92" stroke="#1DAEDF" strokeWidth="1.5" strokeDasharray="4,3" opacity="0.55" />
+                  <line x1="55" y1="92" x2="585" y2="92" stroke="#1DAEDF" strokeWidth="1.5" strokeDasharray="4,3" opacity="0.55" />
 
-                  {/* Node 1: Cosmic */}
+                  {/* 01 · The universe */}
                   <g transform="translate(55, 92)">
-                    <circle r="34" fill="#0d2642" stroke="#38bdf8" strokeWidth="1.5" />
-                    <circle r="18" fill="none" stroke="#7dd3fc" strokeWidth="0.9" strokeDasharray="2,2" />
+                    <circle r="32" fill="#0d2642" stroke="#38bdf8" strokeWidth="1.5" />
+                    <circle r="17" fill="none" stroke="#7dd3fc" strokeWidth="0.9" strokeDasharray="2,2" />
                     <circle cx="-6" cy="-3" r="4" fill="#f59e0b" />
                     <circle cx="7" cy="4" r="3.2" fill="#38bdf8" />
-                    <text x="0" y="-44" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
-                      01 · COSMIC
+                    <text x="0" y="-42" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
+                      01
                     </text>
-                    <text x="0" y="50" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="bold">
-                      10⁶ Stars
+                    <text x="0" y="48" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">
+                      Universe
                     </text>
-                    <text x="0" y="63" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-                      13.5 Gyr · LISA
+                    <text x="0" y="61" textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">
+                      10⁶ stars
                     </text>
                   </g>
 
-                  {/* Node 2: System */}
-                  <g transform="translate(158, 92)">
-                    <circle r="34" fill="#0d2642" stroke="#1DAEDF" strokeWidth="1.5" />
-                    <path d="M -18 -8 L 18 -8 M -18 8 L 18 8" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
-                    <circle cx="-8" cy="-8" r="3.5" fill="#10b981" />
-                    <circle cx="8" cy="8" r="3.5" fill="#f59e0b" />
-                    <text x="0" y="-44" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
-                      02 · SYSTEM
+                  {/* 02 · Making decisions */}
+                  <g transform="translate(161, 92)">
+                    <circle r="32" fill="#0d2642" stroke="#1DAEDF" strokeWidth="1.5" />
+                    <path d="M -17 -7 L 17 -7 M -17 7 L 17 7" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+                    <circle cx="-7" cy="-7" r="3.2" fill="#10b981" />
+                    <circle cx="7" cy="7" r="3.2" fill="#f59e0b" />
+                    <text x="0" y="-42" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
+                      02
                     </text>
-                    <text x="0" y="50" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="bold">
+                    <text x="0" y="48" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">
+                      Decisions
+                    </text>
+                    <text x="0" y="61" textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">
                       &lt; 50 ms
                     </text>
-                    <text x="0" y="63" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-                      Real-time systems
+                  </g>
+
+                  {/* 03 · Learning */}
+                  <g transform="translate(267, 92)">
+                    <circle r="32" fill="#0d2642" stroke="#38bdf8" strokeWidth="1.5" />
+                    <path d="M -13 -8 L 0 -3 L 13 -8 M -13 0 L 0 5 L 13 0 M -13 8 L 0 13 L 13 8" fill="none" stroke="#7dd3fc" strokeWidth="1.3" strokeLinejoin="round" />
+                    <text x="0" y="-42" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
+                      03
+                    </text>
+                    <text x="0" y="48" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">
+                      Learning
+                    </text>
+                    <text x="0" y="61" textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">
+                      what stays
                     </text>
                   </g>
 
-                  {/* Node 3: Human */}
-                  <g transform="translate(262, 92)">
-                    <circle r="34" fill="#0d2642" stroke="#38bdf8" strokeWidth="1.5" />
-                    <circle cx="-9" cy="-4" r="6" fill="none" stroke="#f59e0b" strokeWidth="1.6" />
-                    <circle cx="9" cy="-4" r="6" fill="none" stroke="#38bdf8" strokeWidth="1.6" />
-                    <path d="M -4 8 Q 0 14 4 8" fill="none" stroke="#7dd3fc" strokeWidth="1.5" />
-                    <text x="0" y="-44" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
-                      03 · HUMAN
+                  {/* 04 · Human agency */}
+                  <g transform="translate(373, 92)">
+                    <circle r="32" fill="#0d2642" stroke="#38bdf8" strokeWidth="1.5" />
+                    <circle cx="-8" cy="-4" r="5.4" fill="none" stroke="#f59e0b" strokeWidth="1.6" />
+                    <circle cx="8" cy="-4" r="5.4" fill="none" stroke="#38bdf8" strokeWidth="1.6" />
+                    <path d="M -4 7 Q 0 12 4 7" fill="none" stroke="#7dd3fc" strokeWidth="1.5" />
+                    <text x="0" y="-42" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
+                      04
                     </text>
-                    <text x="0" y="50" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="bold">
-                      1-on-1 Agency
+                    <text x="0" y="48" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">
+                      Agency
                     </text>
-                    <text x="0" y="63" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-                      Seniors &amp; Play
+                    <text x="0" y="61" textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">
+                      1-on-1
                     </text>
                   </g>
 
-                  {/* Node 4: Civic */}
-                  <g transform="translate(365, 92)">
-                    <polygon points="0,-34 30,-17 30,17 0,34 -30,17 -30,-17" fill="#0d2642" stroke="#f59e0b" strokeWidth="1.5" />
-                    <circle r="13" fill="#1DAEDF" fillOpacity="0.35" stroke="#7dd3fc" strokeWidth="1.4" />
+                  {/* 05 · Working together */}
+                  <g transform="translate(479, 92)">
+                    <polygon points="0,-32 28,-16 28,16 0,32 -28,16 -28,-16" fill="#0d2642" stroke="#f59e0b" strokeWidth="1.5" />
+                    <circle r="12" fill="#1DAEDF" fillOpacity="0.35" stroke="#7dd3fc" strokeWidth="1.4" />
                     <text x="0" y="3" textAnchor="middle" fill="#ffffff" fontSize="7.5" fontFamily="monospace" fontWeight="bold">
                       GCD
                     </text>
-                    <text x="0" y="-44" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
-                      04 · CIVIC
+                    <text x="0" y="-42" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
+                      05
                     </text>
-                    <text x="0" y="50" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="bold">
+                    <text x="0" y="48" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">
+                      Together
+                    </text>
+                    <text x="0" y="61" textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">
                       GCD × LCM
-                    </text>
-                    <text x="0" y="63" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-                      Trust &amp; Rhythm
                     </text>
                   </g>
 
-                  <text x="210" y="194" textAnchor="middle" fill="#cbd5e1" fontSize="9" fontFamily="sans-serif">
+                  {/* 06 · Things worth preserving */}
+                  <g transform="translate(585, 92)">
+                    <circle r="32" fill="#0d2642" stroke="#38bdf8" strokeWidth="1.5" />
+                    <rect x="-14" y="-11" width="28" height="8" rx="1.5" fill="none" stroke="#7dd3fc" strokeWidth="1.2" />
+                    <rect x="-14" y="0" width="28" height="8" rx="1.5" fill="none" stroke="#7dd3fc" strokeWidth="1.2" />
+                    <rect x="-14" y="11" width="28" height="6" rx="1.5" fill="none" stroke="#f59e0b" strokeWidth="1.2" />
+                    <text x="0" y="-42" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
+                      06
+                    </text>
+                    <text x="0" y="48" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">
+                      Preserved
+                    </text>
+                    <text x="0" y="61" textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">
+                      archive
+                    </text>
+                  </g>
+
+                  <text x="310" y="196" textAnchor="middle" fill="#cbd5e1" fontSize="9" fontFamily="sans-serif">
                     Same first-principles loop: Observe → Model → Test → Empower People
                   </text>
                 </svg>
@@ -1440,9 +1471,11 @@ export default function GreenExperience() {
             01 · STARS & GRAVITY (COMPUTATIONAL ASTROPHYSICS & LISA)
            ===================================================================== */}
         <section
-          id="stars-and-gravity"
+          id="the-universe"
           className="space-y-10 scroll-mt-24 pt-8 border-t border-slate-200"
         >
+          {/* The old anchor is kept so that links to it still land here. */}
+          <span id="stars-and-gravity" className="block" aria-hidden="true" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <span className="text-xs font-mono uppercase tracking-widest text-[#2980b9] font-semibold block">
@@ -1569,9 +1602,11 @@ export default function GreenExperience() {
             02 · 50ms DECISIONS (TRAFFIC LIGHTS, MARKETPLACES & AD SYSTEMS)
            ===================================================================== */}
         <section
-          id="realtime-decisions"
+          id="making-decisions"
           className="space-y-10 scroll-mt-24 pt-8 border-t border-slate-200"
         >
+          {/* The old anchor is kept so that links to it still land here. */}
+          <span id="realtime-decisions" className="block" aria-hidden="true" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <span className="text-xs font-mono uppercase tracking-widest text-[#2980b9] font-semibold block">
@@ -1865,56 +1900,135 @@ export default function GreenExperience() {
             </div>
           </figure>
 
-          {/* Act 02 Essays Shelf */}
-          <div className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold">
-              Essays &amp; Architecture Notes in This Section
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {NARRATIVE_THEMES[1].essayUrls.map((url) => {
-                const entry = BOOK_ESSAYS_BY_URL[url];
-                const writing = WRITINGS_DATA.find((w) => w.localUrl === url);
-                if (!entry) return null;
-                return (
-                  <article
-                    key={url}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => openEssayReader(url)}
-                    onKeyDown={(e) => handleCardKeyDown(e, url)}
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#1DAEDF] focus:outline-none focus:ring-2 focus:ring-[#1DAEDF] transition flex flex-col justify-between space-y-4 cursor-pointer shadow-xs hover:shadow-md group"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-[11px] font-mono text-slate-500">
-                        <span>{entry.date}</span>
-                        <span className="text-[#2980b9] group-hover:translate-x-0.5 transition">
-                          Read essay &rarr;
-                        </span>
-                      </div>
-                      <h4 className="text-base font-bold text-slate-900 group-hover:text-[#2980b9] font-serif leading-snug transition">
-                        {entry.title}
-                      </h4>
-                      <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
-                        {writing?.summary || entry.blocks[0]}
-                      </p>
-                    </div>
-                    <div
-                      className="pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between gap-2"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <span className="truncate">{entry.venue}</span>
+          <EssayShelf
+            urls={NARRATIVE_THEMES[1].essayUrls}
+            heading="Essays &amp; Architecture Notes in This Section"
+            onOpen={openEssayReader}
+          />
+        </section>
+
+        {/* =====================================================================
+            03 · LEARNING
+           ===================================================================== */}
+        <section
+          id="learning"
+          className="space-y-10 scroll-mt-24 pt-8 border-t border-slate-200"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#2980b9] font-semibold block">
+                {NARRATIVE_THEMES[2].kicker}
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-serif tracking-tight">
+                {NARRATIVE_THEMES[2].title}
+              </h2>
+              <p className="text-base sm:text-lg text-slate-600 font-serif italic">
+                {NARRATIVE_THEMES[2].subtitle}
+              </p>
+
+              <div className="space-y-3.5 text-slate-700 font-serif text-[17px] leading-[1.78]">
+                <p>
+                  The first thing I wrote down about learning was not a theory. It was
+                  a mind map I put together in March 2023, in front of a class, and
+                  then lost the original of. Recovering it meant reading the exported
+                  PDF page by page and putting back every branch, every boundary
+                  annotation and every reference. What came back was not a tidy
+                  account of how people learn; it was a record of what I was still
+                  unsure about, with the question marks left in.
+                </p>
+                <p>
+                  The working draft that grew out of it asks a narrower question than
+                  the one a learning product usually asks. Not <em>did the learner
+                  understand</em>, but <em>what can they still do afterwards</em> — and
+                  whether that depends on the effort they spent, or on how fluent the
+                  explanation was. Open Learning Lab is the protocol I wrote to test
+                  that, with delayed recall and independent transfer as the measures
+                  rather than a score at the end of a session. It is a proposed
+                  experiment. Nothing has been run, and I would rather say so here
+                  than let the format imply otherwise.
+                </p>
+                <p>
+                  What I cannot claim is that any of it works. The honest summary is
+                  that I have a map, a draft and a protocol, and that the part I
+                  cannot write from my own armchair is the part where a learner
+                  tries it and tells me it did not land.
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 space-y-3">
+              <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-3">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-[#2980b9] font-semibold block">
+                  Where this sits
+                </span>
+                <ul className="space-y-2.5 text-sm">
+                  {[
+                    {
+                      href: "/articles/blog/open-learning.html",
+                      label: "Open Learning — the working draft",
+                      note: "Bilingual, EN / 中文 on the same URL",
+                    },
+                    {
+                      href: "/articles/blog/learning-about-learning.html",
+                      label: "Learning about Learning — the recovered mind map",
+                      note: "Decoded from the 2023 XMind export",
+                    },
+                    {
+                      href: "/articles/github/open-learning-lab.html",
+                      label: "Open Learning Lab — the proposed protocol",
+                      note: "A design to be tested, not a result",
+                    },
+                    {
+                      href: "/shared-knowledge/",
+                      label: "Two people, a wider horizon",
+                      note: "An interactive essay on shared knowledge",
+                    },
+                    {
+                      href: "/future-of-education/",
+                      label: "我对未来教育的期待",
+                      note: "The Chinese brief behind the longer draft",
+                    },
+                  ].map((item) => (
+                    <li key={item.href}>
                       <a
-                        href={entry.url}
-                        className="font-mono text-[#0369a1] hover:underline shrink-0"
+                        href={item.href}
+                        className="text-[#0369a1] underline underline-offset-4 font-medium"
                       >
-                        Full page ↗
+                        {item.label}
                       </a>
-                    </div>
-                  </article>
-                );
-              })}
+                      <span className="block text-xs text-slate-500">
+                        {item.note}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <figure className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-2">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-[#2980b9] font-semibold block">
+                  The knowledge boundary, in one picture
+                </span>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Collective human knowledge as a spiky ball, a language model growing
+                  as a smoother and slightly lagged copy inside it, and the concepts a
+                  prompt lights up. A conceptual model of reach, not an inventory of
+                  what anyone knows.
+                </p>
+                <a
+                  href={`${BASE_PATH === "" ? "" : BASE_PATH}/knowledge/`}
+                  className="inline-block font-mono text-xs text-[#0369a1] underline underline-offset-4"
+                >
+                  Open the 3D model &rarr;
+                </a>
+              </figure>
             </div>
           </div>
+
+          <EssayShelf
+            urls={NARRATIVE_THEMES[2].essayUrls}
+            heading="Drafts, Proposals and Notes on Learning"
+            onOpen={openEssayReader}
+          />
         </section>
 
         {/* =====================================================================
@@ -2034,13 +2148,13 @@ export default function GreenExperience() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <span className="text-xs font-mono uppercase tracking-widest text-[#2980b9] font-semibold block">
-                {NARRATIVE_THEMES[2].kicker}
+                {NARRATIVE_THEMES[3].kicker}
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-serif tracking-tight">
-                {NARRATIVE_THEMES[2].title}
+                {NARRATIVE_THEMES[3].title}
               </h2>
               <p className="text-base sm:text-lg text-slate-600 font-serif italic">
-                {NARRATIVE_THEMES[2].subtitle}
+                {NARRATIVE_THEMES[3].subtitle}
               </p>
               <a href={`${BASE_PATH}/shared-knowledge/`} className="inline-flex items-center gap-2 text-sm font-medium text-[#0369a1] underline underline-offset-4">
                 Explore how two people learn from their different knowledge maps →
@@ -2203,68 +2317,11 @@ export default function GreenExperience() {
             </div>
           </figure>
 
-          {/* Act 03 Essays Shelf */}
-          <div className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold">
-              Essays, Field Notes &amp; Local AI Designs
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {NARRATIVE_THEMES[2].essayUrls.map((url) => {
-                const entry = BOOK_ESSAYS_BY_URL[url];
-                const writing = WRITINGS_DATA.find((w) => w.localUrl === url);
-                if (!entry) return null;
-                return (
-                  <article
-                    key={url}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => openEssayReader(url)}
-                    onKeyDown={(e) => handleCardKeyDown(e, url)}
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#1DAEDF] focus:outline-none focus:ring-2 focus:ring-[#1DAEDF] transition flex flex-col justify-between space-y-4 cursor-pointer shadow-xs hover:shadow-md group"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-[11px] font-mono text-slate-500">
-                        <span>{entry.date}</span>
-                        <span className="text-[#2980b9] group-hover:translate-x-0.5 transition">
-                          Read essay &rarr;
-                        </span>
-                      </div>
-                      <h4 className="text-base font-bold text-slate-900 group-hover:text-[#2980b9] font-serif leading-snug transition">
-                        {entry.title}
-                      </h4>
-                      <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
-                        {writing?.summary || entry.blocks[0]}
-                      </p>
-                    </div>
-                    <div
-                      className="pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between gap-2"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <span className="truncate">{entry.venue}</span>
-                      <div className="flex items-center gap-2 shrink-0">
-                        {entry.zh && (
-                          <button
-                            type="button"
-                            onClick={() => openEssayReader(url, "zh")}
-                            className="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 font-mono text-[10px] text-[#0369a1] hover:bg-sky-100 cursor-pointer transition"
-                            aria-label={`Read ${entry.title} in Chinese`}
-                          >
-                            EN / 中文
-                          </button>
-                        )}
-                        <a
-                          href={entry.url}
-                          className="font-mono text-[#0369a1] hover:underline shrink-0"
-                        >
-                          Full page ↗
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
+          <EssayShelf
+            urls={NARRATIVE_THEMES[3].essayUrls}
+            heading="Essays, Field Notes &amp; Local AI Designs"
+            onOpen={openEssayReader}
+          />
         </section>
 
         {/* =====================================================================
@@ -2277,13 +2334,13 @@ export default function GreenExperience() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <span className="text-xs font-mono uppercase tracking-widest text-[#2980b9] font-semibold block">
-                {NARRATIVE_THEMES[3].kicker}
+                {NARRATIVE_THEMES[4].kicker}
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-serif tracking-tight">
-                {NARRATIVE_THEMES[3].title}
+                {NARRATIVE_THEMES[4].title}
               </h2>
               <p className="text-base sm:text-lg text-slate-600 font-serif italic">
-                {NARRATIVE_THEMES[3].subtitle}
+                {NARRATIVE_THEMES[4].subtitle}
               </p>
 
               <div className="space-y-3.5 text-slate-700 font-serif text-[17px] leading-[1.78]">
@@ -2474,54 +2531,143 @@ export default function GreenExperience() {
             </div>
           </figure>
 
-          {/* Act 04 Essays Shelf */}
-          <div className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold">
-              Essays on Leadership, Culture, and Possible Futures
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {NARRATIVE_THEMES[3].essayUrls.map((url) => {
-                const entry = BOOK_ESSAYS_BY_URL[url];
-                const writing = WRITINGS_DATA.find((w) => w.localUrl === url);
-                if (!entry) return null;
-                return (
-                  <article
-                    key={url}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => openEssayReader(url)}
-                    onKeyDown={(e) => handleCardKeyDown(e, url)}
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#1DAEDF] focus:outline-none focus:ring-2 focus:ring-[#1DAEDF] transition flex flex-col justify-between space-y-4 cursor-pointer shadow-xs hover:shadow-md group"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-[11px] font-mono text-slate-500">
-                        <span>{entry.date}</span>
-                        <span className="text-[#2980b9] group-hover:translate-x-0.5 transition">
-                          Read essay &rarr;
-                        </span>
-                      </div>
-                      <h4 className="text-base font-bold text-slate-900 group-hover:text-[#2980b9] font-serif leading-snug transition">
-                        {entry.title}
-                      </h4>
-                      <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
-                        {writing?.summary || entry.blocks[0]}
-                      </p>
-                    </div>
-                    <div
-                      className="pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between gap-2"
-                      onClick={(e) => e.stopPropagation()}
+          <EssayShelf
+            urls={NARRATIVE_THEMES[4].essayUrls}
+            heading="Essays on Leadership, Culture, and Possible Futures"
+            onOpen={openEssayReader}
+          />
+        </section>
+
+        {/* =====================================================================
+            06 · THINGS WORTH PRESERVING
+           ===================================================================== */}
+        <section
+          id="things-worth-preserving"
+          className="space-y-10 scroll-mt-24 pt-8 border-t border-slate-200"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#2980b9] font-semibold block">
+                {NARRATIVE_THEMES[5].kicker}
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-serif tracking-tight">
+                {NARRATIVE_THEMES[5].title}
+              </h2>
+              <p className="text-base sm:text-lg text-slate-600 font-serif italic">
+                {NARRATIVE_THEMES[5].subtitle}
+              </p>
+
+              <div className="space-y-3.5 text-slate-700 font-serif text-[17px] leading-[1.78]">
+                <p>
+                  Most of what is on this site was written once and will not be
+                  rewritten. The older pages — a note on shell commands, a reading of
+                  a manifesto, an account of an undergraduate project — are not
+                  polished, and I have not dressed them up as though they were. They
+                  are here because they are still readable, and because somebody
+                  looking for how I thought about something in 2013 will not find it
+                  anywhere else.
+                </p>
+                <p>
+                  So the labels matter more here than anywhere else on the site. A
+                  public-service film whose rights have not been confirmed says so. A
+                  sign-in page is labelled as a sign-in page. A case study built on
+                  invented figures says that the figures are invented. A reader
+                  should be able to tell from the label alone whether they are looking
+                  at a published essay, a working draft, a proposal, or a record of
+                  something that was tried once and kept for the record.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-1 text-xs">
+                <a
+                  href="/archive/"
+                  className="px-4 py-2 rounded-xl bg-[#2980b9] hover:bg-[#20638f] text-white font-medium transition"
+                >
+                  Open the searchable archive &rarr;
+                </a>
+                <a
+                  href="/projects/soar-finance/"
+                  className="px-4 py-2 rounded-xl border border-sky-200 text-[#2980b9] hover:bg-sky-50 font-medium transition"
+                >
+                  SOAR Finance case study &rarr;
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 space-y-3">
+              <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-3">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-[#2980b9] font-semibold block">
+                  Kept, with their status stated
+                </span>
+                <ul className="space-y-3 text-sm">
+                  <li className="border-b border-slate-100 pb-3">
+                    <a
+                      href="/psa-videos/"
+                      className="text-[#0369a1] underline underline-offset-4 font-medium"
                     >
-                      <span className="truncate">{entry.venue}</span>
-                      <a
-                        href={entry.url}
-                        className="font-mono text-[#0369a1] hover:underline shrink-0"
-                      >
-                        Full page ↗
-                      </a>
-                    </div>
-                  </article>
-                );
-              })}
+                      公益影像档案馆 PSA Archive
+                    </a>
+                    <span className="block text-xs text-slate-500 leading-relaxed">
+                      An index of public-service announcement films. Each card carries
+                      its own rights status, and films marked &ldquo;rights not
+                      verified&rdquo; have not had their licensing confirmed. Rights
+                      holders who want a correction or a takedown can write to
+                      contact@domij.info.
+                    </span>
+                  </li>
+                  <li className="border-b border-slate-100 pb-3">
+                    <a
+                      href="/projects/soar-finance/"
+                      className="text-[#0369a1] underline underline-offset-4 font-medium"
+                    >
+                      SOAR Finance — a public case study
+                    </a>
+                    <span className="block text-xs text-slate-500 leading-relaxed">
+                      A working prototype for monthly donation reconciliation, written
+                      up with a small synthetic example. The figures in it are invented
+                      for the demonstration.
+                    </span>
+                  </li>
+                  <li className="border-b border-slate-100 pb-3">
+                    <a
+                      href="https://domij.info/HackerTube/"
+                      className="text-[#0369a1] underline underline-offset-4 font-medium"
+                    >
+                      HackerTube
+                    </a>
+                    <span className="block text-xs text-slate-500 leading-relaxed">
+                      An unofficial subscription site for recorded talks, kept as it
+                      stands.
+                    </span>
+                  </li>
+                  <li>
+                    <a
+                      href="/pages/research.html"
+                      className="text-[#0369a1] underline underline-offset-4 font-medium"
+                    >
+                      Research and Footprint
+                    </a>
+                    <span className="block text-xs text-slate-500 leading-relaxed">
+                      The earlier research page and the list of where the work went.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <figure className="rounded-2xl border border-slate-200 bg-[#0b2034] p-5 text-sky-100 space-y-2">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-sky-300 font-semibold block">
+                  How the archive is labelled
+                </span>
+                <p className="text-xs text-sky-200/90 leading-relaxed">
+                  Each entry in the searchable archive carries a kind and a stage:
+                  published essay, working draft, research result, interactive model,
+                  proposed protocol, design specification, field beta, live service,
+                  proposal, index, archive or policy. The stage is the useful part —
+                  it says what kind of thing you are about to read, and it is
+                  maintained in one shared catalogue rather than copied from page to
+                  page.
+                </p>
+              </figure>
             </div>
           </div>
         </section>

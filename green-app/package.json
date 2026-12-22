@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "export:root": "NEXT_BASE_PATH='' next build && python3 ../scripts/scrub-build-secrets.py out",
+    "test": "node --no-warnings --test tests/*.test.mjs",
+    "generate:discovery": "node --no-warnings ../scripts/generate-discovery-files.mjs",
     "render:learning-diagrams": "node ../scripts/render-learning-diagrams.mjs"
   },
   "dependencies": {

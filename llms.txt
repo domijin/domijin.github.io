@@ -5,7 +5,7 @@
 
 - **Hello, new world.** Opening letter by Domi Jin on expression, AI and finding people who share his questions. [English](https://domij.info/letter/) · [中文](https://domij.info/letter/zh/) · [Interactive map](https://domij.info/#map)
 - **Website**: https://domij.info/
-- **04 · Civic Scale — Civilization: It Takes All Kinds**: https://domij.info/#working-together — shared values, distinct perspectives and learning together; includes the shared-knowledge interactive essay.
+- **Six territories, one map**: https://domij.info/#map — the universe, making decisions, learning, human agency, working together, and things worth preserving. Every page is listed in the searchable archive at https://domij.info/archive/ with the stage it is at.
 - **Euclidean wormhole learning page (English)**: `https://domij.info/wormholes/`. Real-time GPU RK4 null-geodesic ray-tracer (DNEG Lorentzian throat, Euclidean WKB pinch-off, reflective BTZ AdS₃ box, and ensemble/de Sitter view), paired with a 2D RK4 ray cross-section, leading Cardy–BTZ entropy, and an exact three-member teaching ensemble. Euclidean saddles carry no Lorentzian travel route; no claim that all gravity averages over theories.
 - **Atmospheric Newtonian noise learning page (English)**: `https://domij.info/newtonian-noise/`. Interactive 3D air-to-test-mass simulation paired with a synchronized geometric standoff model and live camera frustum, generalized finite-Q infrasound shielding, live Appendix A.1 1D Kolmogorov cycloidal Monte Carlo FFT validation, and digitized sensitivity comparisons for aLIGO, ET, CE, TOBA and SOGRO (adapted from Wenhui Wang's 2025 UTA dissertation record and Wang & Creighton 2025, arXiv:2505.05690).
 - **Globular cluster sandbox (full-screen interactive)**: https://domij.info/cluster/
@@ -19,6 +19,33 @@
 - **Contact**: mailto:contact@domij.info
 - **Structured profile and source index**: https://domij.info/agent-context.json
 - **Background and reading notes**: https://domij.info/llms-full.txt
+
+<!-- catalogue:territories:start -->
+## Six territories
+
+The site is organised into six territories. This list, the interactive map at
+https://domij.info/#map, the searchable archive at https://domij.info/archive/
+and the sitemap are all generated from one catalogue, so they agree.
+
+- **01 · The universe** (宇宙) — What can we learn from two black holes orbiting each other?
+  Doctoral work on stellar dynamics, and the interactive models that let the physics be examined rather than described.
+  https://domij.info/articles/substack/serendipity-where-it-sparks.html · https://domij.info/articles/medium/boeings-future-at-stake-the-growing-challenge-from-spacex-177b63b10882.html · https://domij.info/articles/medium/observation-the-dilemma-and-cultural-difference-behind-the-evtol-field-df42e91af109.html · https://domij.info/articles/research/astrophysics-bbh-dissertation.html · https://domij.info/cluster/ · https://domij.info/wormholes/ · and 12 more in the archive
+- **02 · Making decisions** (做决定) — What can I decide in the time it takes a light to change?
+  Traffic lights, ad auctions and serving paths: systems that answer in milliseconds, and the slower question of whether the answer is worth having.
+  https://domij.info/articles/github/observations-in-advertising.html · https://domij.info/articles/medium/is-dark-mode-doing-more-harm-than-good-a-deeper-look-at-our-choices-a9685daad170.html · https://domij.info/articles/medium/trace-of-applovins-7x-annual-hypergrowth-39dcb154f5d0.html · https://domij.info/articles/medium/rethinking-digital-advertising-from-guesswork-to-user-engagement-6e1916a2aced.html · https://domij.info/articles/medium/from-traffic-lights-to-lifes-direction-57176d5d7a06.html · https://domij.info/articles/medium/why-is-some-professional-handwriting-illegible-d07bd8acb818.html · and 5 more in the archive
+- **03 · Learning** (学习) — What is still mine after the tutor closes the tab?
+  Working drafts, a proposed experiment protocol, and interactive models of what a learner keeps — not of what a model can produce.
+  https://domij.info/articles/blog/open-learning.html · https://domij.info/articles/blog/learning-about-learning.html · https://domij.info/articles/github/open-learning-lab.html · https://domij.info/articles/substack/reflections-from-coach-seeking-impulse.html · https://domij.info/articles/substack/building-the-context-for-reading.html · https://domij.info/shared-knowledge/ · and 3 more in the archive
+- **04 · Human agency** (人的自主性) — When does a tool give me more room to choose?
+  Fieldwork with older adults, a household agent that runs on your own hardware, and an experiment in reaching the internet by text message.
+  https://domij.info/articles/github/baby-ai.html · https://domij.info/articles/blog/imessage-ai-router.html · https://domij.info/articles/substack/reclaiming-play-as-a-life-skill.html · https://domij.info/articles/substack/tesla-seniors-love-your-self-drivingnow.html · https://domij.info/articles/substack/starting-a-new-venture.html · https://domij.info/articles/medium/another-team-building-skynet-in-the-name-of-jarvis-ama-163389dc5285.html · and 11 more in the archive
+- **05 · Working together** (一起做事) — What can we see together that neither of us saw alone?
+  Shared values, complementary skills, governance proposals, and tools built so that an agent can take part.
+  https://domij.info/articles/substack/overachievers-responsibility-reflection.html · https://domij.info/articles/substack/a-colorful-year-ahead.html · https://domij.info/articles/blog/free-market-in-a-possibility-universe.html · https://domij.info/articles/substack/hello-world.html · https://domij.info/articles/substack/momentum-momentum-momentum.html · https://domij.info/articles/github/libertyearth-and-future.html · and 14 more in the archive
+- **06 · Things worth preserving** (值得保留的) — What should still be here in ten years?
+  The older pages, the film index, the project portfolio and the public case studies — kept, reachable and honestly labelled.
+  https://domij.info/articles/ · https://domij.info/archives.html · https://domij.info/classic/ · https://domij.info/psa-videos/ · https://domij.info/HackerTube/ · https://domij.info/HackerTube/comments.html · and 19 more in the archive
+<!-- catalogue:territories:end -->
 
 ## Three ways into the work
 
@@ -38,7 +65,7 @@ In 2023 I was trying to work out which problems I could keep working on while ea
 
 I work on machine learning and decision systems. My background is in computational astrophysics; my current interests are learning, human judgement and how people work together.
 
-The four scales of this site run from a million stars to the person sitting next to you: science and its humanities held in one conversation. The first scale is a complex adaptive system read from the outside in; the rest turn the same grammar of interaction and feedback on traffic, auctions, tools and teams.
+The six territories of this site run from a million stars to the pages I would still want to be here in ten years: science and its humanities held in one conversation. The universe is a complex adaptive system read from the outside in; the rest turn the same grammar of interaction and feedback on traffic, auctions, learning, tools, teams and the record itself.
 
 ## Background
 

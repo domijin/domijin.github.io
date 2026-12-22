@@ -1,127 +1,62 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUpRight, Search } from "lucide-react";
-import { WRITINGS_DATA, OPEN_PROJECTS } from "@/data/contextMapData";
+import {
+  CATALOGUE,
+  KINDS,
+  STAGES,
+  TERRITORIES,
+  CatalogueEntry,
+  entrySummary,
+  entryTitle,
+  searchText,
+} from "@/data/catalogue";
 import Landscape from "./Landscape";
 
-const topics = [
-  {
-    id: "stars-and-gravity",
-    title: ["Stars & gravity", "星辰与引力"],
-    question: [
-      "What can we learn from two black holes orbiting each other?",
-      "从两颗相互绕转的黑洞中，我们能读出什么？",
-    ],
-  },
-  {
-    id: "realtime-decisions",
-    title: ["Decisions", "选择与判断"],
-    question: [
-      "What can I decide in the time it takes a light to change?",
-      "等红灯的工夫，我能做出怎样的判断？",
-    ],
-  },
-  {
-    id: "human-agency",
-    title: ["Human agency", "人的自主性"],
-    question: [
-      "When does a tool give me more room to choose?",
-      "工具在什么时候能让我有更多选择？",
-    ],
-  },
-  {
-    id: "working-together",
-    title: ["Working together", "一起做事"],
-    question: [
-      "What can we see together that neither of us saw alone?",
-      "我们一起看，能看见哪些独自看不见的东西？",
-    ],
-  },
-];
-const studies: [number, string, string, string][] = [
-  [0, "/cluster/", "Globular clusters & LISA", "球状星团与 LISA"],
-  [0, "/wormholes/", "Wormholes", "虫洞"],
-  [0, "/newtonian-noise/", "Atmospheric Newtonian noise", "大气牛顿噪声"],
-  [2, "/knowledge/", "The boundary of knowledge", "知识的边界"],
-  [
-    3,
-    "/shared-knowledge/",
-    "Two people, a wider horizon",
-    "两个人，更宽的视野",
-  ],
-  [2, "/future-of-education/", "The future of education", "教育的未来"],
-];
-const pillars: Record<string, number> = {
-  "collective-intelligence": 3,
-  "organizational-intelligence": 3,
-  "complex-adaptive-systems": 1,
-  "decision-intelligence": 1,
-  "ai-and-society": 2,
-  "human-potential": 2,
-  "human-ai-collaboration": 2,
-};
-const projects = new Map(OPEN_PROJECTS.map((p) => [p.localMirrorUrl, p]));
-function catalogue(zh: boolean) {
-  return [
-    {
-      topic: 2,
-      url: zh ? "/letter/zh/" : "/letter/",
-      title: zh ? "你好，新世界。" : "Hello, new world.",
-      detail: zh ? "开场信" : "Opening letter",
-      keywords: "2026",
-    },
-    ...studies.map(([topic, url, en, cn]) => ({
-      topic,
-      url,
-      title: zh ? cn : en,
-      detail: zh ? "互动探索" : "Interactive study",
-      keywords: en + " " + cn,
-    })),
-    ...WRITINGS_DATA.map((w) => {
-      const project = projects.get(w.localUrl);
-      return {
-        topic:
-          w.id === "astrophysics-bbh-research" ? 0 : (pillars[w.pillar] ?? 3),
-        url: w.localUrl,
-        title: project?.name ?? w.title,
-        detail: project?.category ?? w.date,
-        keywords: w.date + " " + w.title + " " + w.summary,
-      };
-    }),
-  ];
+// The map is drawn from the shared catalogue, so a page added there appears
+// here, in the archive and in the machine-readable files without a second
+// edit. Placement on the map and search visibility are separate decisions:
+// an entry can sit on a ridge and still be left out of the sitemap.
+const MAPPED = CATALOGUE.filter((e) => e.discoverability.map);
+
+function label(e: CatalogueEntry, zh: boolean): string {
+  return `${KINDS[e.kind][zh ? "zh" : "en"]} · ${STAGES[e.stage][zh ? "zh" : "en"]}`;
 }
+
 export default function WorkMap({ zh }: { zh: boolean }) {
   const [active, setActive] = useState(-1);
   const [query, setQuery] = useState("");
-  const entries = useMemo(() => catalogue(zh), [zh]);
+  const q = query.trim().toLowerCase();
+
   const matches = useMemo(
-    () =>
-      entries.filter((item) =>
-        (item.title + " " + item.detail + " " + item.keywords)
-          .toLowerCase()
-          .includes(query.trim().toLowerCase()),
-      ),
-    [entries, query],
+    () => (q ? MAPPED.filter((e) => searchText(e).includes(q)) : MAPPED),
+    [q],
   );
   const groups = useMemo(
-    () => topics.map((_, i) => matches.filter((m) => m.topic === i)),
+    () => TERRITORIES.map((t) => matches.filter((m) => m.territory === t.id)),
     [matches],
   );
   const counts = groups.map((g) => g.length);
-  const topic = topics[active];
+  const territory = active >= 0 ? TERRITORIES[active] : null;
+
   return (
     <section id="map" className="workMap">
       <div className="mapLandscape">
         <Landscape groups={groups} active={active} />
-        <div className="paths">
-          {topics.map((t, i) => (
+        <div
+          className="paths"
+          style={{
+            gridTemplateRows: `repeat(${TERRITORIES.length}, 1fr)`,
+          }}
+        >
+          {TERRITORIES.map((t, i) => (
             <button
               key={t.id}
               aria-controls="workIndex"
               aria-pressed={active === i}
               onClick={() => setActive(active === i ? -1 : i)}
             >
-              <span>0{i + 1}</span>
-              {t.title[+zh]}
+              <span>{t.num}</span>
+              {t.title[zh ? "zh" : "en"]}
               <small>{counts[i]}</small>
             </button>
           ))}
@@ -130,28 +65,31 @@ export default function WorkMap({ zh }: { zh: boolean }) {
       <div id="workIndex" className="workIndex">
         <button
           className="allTopics"
-          disabled={!topic}
+          disabled={!territory}
           onClick={() => setActive(-1)}
         >
-          {topic ? "← " : ""}
-          {zh ? "全部主题" : "All topics"}
+          {territory ? "← " : ""}
+          {zh ? "全部领域" : "All territories"}
         </button>
         <h2>
-          {topic
-            ? topic.question[+zh]
+          {territory
+            ? territory.question[zh ? "zh" : "en"]
             : zh
               ? "你在好奇什么？"
               : "What do you wonder about?"}
         </h2>
-        {topic ? (
-          <a className="topicLink" href={"#" + topic.id}>
-            {zh ? "走进" : "Explore "}
-            {topic.title[+zh]} <ArrowDown size={15} />
-          </a>
+        {territory ? (
+          <>
+            <p className="workLede">{territory.lede[zh ? "zh" : "en"]}</p>
+            <a className="topicLink" href={"#" + territory.id}>
+              {zh ? "走进" : "Explore "}
+              {territory.title[zh ? "zh" : "en"]} <ArrowDown size={15} />
+            </a>
+          </>
         ) : (
           <p>
             {zh
-              ? "选择一层山脊。每个点代表一篇文章、一个项目或一次互动探索。"
+              ? "选择一条山脊。每个点代表一篇文章、一个项目或一次互动探索。"
               : "Choose a ridge. Each point opens a piece of writing, a project or an interactive study."}
           </p>
         )}
@@ -170,12 +108,23 @@ export default function WorkMap({ zh }: { zh: boolean }) {
         </label>
         <div className="workRows" key={active + query}>
           {matches
-            .filter((m) => active === -1 || m.topic === active)
+            .filter((m) => active === -1 || m.territory === TERRITORIES[active].id)
             .map((m) => (
-              <a key={m.url} href={m.url}>
+              <a
+                key={m.id}
+                href={m.url}
+                title={entrySummary(m, zh)}
+                {...(m.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
                 <div>
-                  <small>{m.detail}</small>
-                  {m.title}
+                  <small>
+                    {label(m, zh)}
+                    {m.date ? " · " + m.date : ""}
+                    {m.titleZh && zh ? " · 中文" : ""}
+                  </small>
+                  {entryTitle(m, zh)}
                 </div>
                 <ArrowUpRight size={16} />
               </a>
@@ -194,7 +143,7 @@ export default function WorkMap({ zh }: { zh: boolean }) {
         <nav>
           <a href="#letter">↑ {zh ? "开场信" : "Letter"}</a>
           <a href="#story">{zh ? "关于我" : "About me"} ↓</a>
-          <a href="/articles/">{zh ? "文章存档" : "Archive"} ↗</a>
+          <a href="/archive/">{zh ? "可搜索存档" : "Searchable archive"} ↗</a>
         </nav>
       </div>
     </section>

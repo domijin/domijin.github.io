@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A public case study of SOAR Finance: a working prototype for monthly donation reconciliation, written up with a small synthetic example. Every figure in it is invented.">
+  <meta name="robots" content="index, follow">
+  <title>SOAR Finance — a public case study | Domi Jin</title>
+  <meta property="og:title" content="SOAR Finance — a public case study | Domi Jin">
+  <meta property="og:description" content="A working prototype for monthly donation reconciliation, with a small synthetic review. Every figure is invented.">
+  <meta property="og:url" content="https://domij.info/projects/soar-finance/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="canonical" href="https://domij.info/projects/soar-finance/">
+  <link rel="icon" href="https://domij.info/images/favicon.ico">
+  <link rel="stylesheet" href="soar-finance.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="pub-bar">
+    <div class="container pub-bar-inner">
+      <div class="pub-bar-left">
+        <span class="pub-pill"><span class="pub-dot" aria-hidden="true"></span>DOMI’S MIND WAVES</span>
+        <span class="pub-tagline" data-en="Product case study" data-zh="产品案例">Product case study</span>
+      </div>
+      <a class="pub-back-link" href="https://domij.info/">domij.info <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://domij.info/">
+        <img class="brand-avatar" src="/images/Photo.JPG" alt="Domi Jin" width="36" height="36">
+        <span class="brand-text">
+          <span class="brand-name">Domi Jin</span>
+          <span class="brand-role" data-en="Scientist · Builder · Writer" data-zh="科学家 · 建设者 · 写作者">Scientist · Builder · Writer</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#workflow" data-en="How it works" data-zh="工作流程">How it works</a>
+        <a href="#example" data-en="Synthetic review" data-zh="合成示例">Synthetic review</a>
+        <a href="https://domij.info/projects/" data-en="All projects" data-zh="全部项目">All projects</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <a class="header-cta" href="mailto:contact@domij.info" data-en="Say Hello" data-zh="打个招呼">Say Hello</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main" id="main">
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="hero-kicker" data-en="Public case study · Working prototype · Synthetic data only" data-zh="公开案例 · 工作原型 · 仅有合成数据">Public case study · Working prototype · Synthetic data only</p>
+        <h1 id="page-title">SOAR Finance</h1>
+        <p class="hero-lead" data-en="A working prototype for the month-end reconciliation of donations. It matches a payments export against a deposit export, puts the one question that decides the month in front of a reviewer, and freezes the practice workbook once that month is approved." data-zh="一个用于月末捐赠对账的工作原型：把付款导出与存款导出逐笔比对，把决定这个月归属的那个问题摆到复核者面前，并在该月获批后冻结该机构的工作簿。">A working prototype for the month-end reconciliation of donations. It matches a payments export against a deposit export, puts the one question that decides the month in front of a reviewer, and freezes the practice workbook once that month is approved.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#example"><span data-en="Try the synthetic review" data-zh="试试这个合成示例">Try the synthetic review</span> <span aria-hidden="true">↓</span></a>
+          <a class="btn-secondary" href="https://soar.domij.info/" target="_blank" rel="noopener noreferrer"><span data-en="The live application (opens at a sign-in page)" data-zh="线上应用（打开即登录页）">The live application (opens at a sign-in page)</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="What this page is">
+        <p class="hero-card-kicker" data-en="What this page is" data-zh="这页是什么">What this page</p>
+        <ul class="fact-list">
+          <li>
+            <span class="fact-label" data-en="Status" data-zh="状态">Status</span>
+            <span class="fact-value" data-en="Working prototype. Not a released product, and no accuracy or time-saving figure has been measured." data-zh="工作原型。不是已发布的产品，也没有测得任何准确率或节省时间的数字。">Working prototype. Not a released product, and no accuracy or time-saving figure has been measured.</span>
+          </li>
+          <li>
+            <span class="fact-label" data-en="Data" data-zh="数据">Data</span>
+            <span class="fact-value" data-en="Every name, reference and amount below is invented for the demonstration. No real donor, practice or transaction is shown." data-zh="下面所有姓名、编号与金额都是为演示而虚构的，没有真实的捐赠者、机构或交易。">Every name, reference and amount below is invented for the demonstration. No real donor, practice or transaction is shown.</span>
+          </li>
+          <li>
+            <span class="fact-label" data-en="Access" data-zh="访问">Access</span>
+            <span class="fact-value" data-en="The application at soar.domij.info opens at a sign-in page. No account, credential or private record appears on this site." data-zh="soar.domij.info 上的应用打开即为登录页。本站不会出现任何账户、凭据或内部记录。">The application at soar.domij.info opens at a sign-in page. No account, credential or private record appears on this site.</span>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="workflow" aria-labelledby="workflow-title">
+      <div class="section-heading">
+        <p class="section-kicker" data-en="01 · How a month is closed" data-zh="01 · 一个月是怎么结的">01 · How a month is closed</p>
+        <h2 id="workflow-title" data-en="Two exports, one question, one signature" data-zh="两份导出、一个问题、一次签认">Two exports, one question, one signature</h2>
+        <p data-en="The month-end work is mostly clerical, and the clerical part is where the mistakes live. The prototype is built around the three places where that happens." data-zh="月末的工作大多是记账核对，而差错恰恰出在这些地方。这个原型就是围绕这三处建立的。">The month-end work is mostly clerical, and the clerical part is where the mistakes live. The prototype is built around the three places where that happens.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <h3 data-en="Two exports arrive" data-zh="两份导出到位">Two exports arrive</h3>
+          <p data-en="A payments export lists donations with the date the donor paid. A deposit export lists what actually reached the practice’s account, with the date it arrived, sometimes covering several donations at once. Neither file is complete on its own, and the deposit export says nothing about which donations it covers." data-zh="付款导出记录每一笔捐赠及其付款日期；存款导出记录实际到账的金额与到账日期，一笔到账有时对应好几笔捐赠。两份文件单独看都不完整，而且存款导出并不说明它覆盖了哪些捐赠。">A payments export lists donations with the date the donor paid. A deposit export lists what actually reached the practice’s account, with the date it arrived, sometimes covering several donations at once. Neither file is complete on its own, and the deposit export says nothing about which donations it covers.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3 data-en="One question decides the month" data-zh="一个问题决定这个月">One question decides the month</h3>
+          <p data-en="Should a donation count when the donor paid, or when the money arrived? For most rows the two dates agree and nothing needs saying. Where they disagree, the tool shows both dates, the deposit reference and the resulting difference, and refuses to total the month until a reviewer has settled the row against that evidence. The tool does not choose a rule of its own." data-zh="一笔捐赠该在捐赠人付款时计入，还是在款项到账时计入？大多数行里两个日期是一致的，无需多言；一旦不一致，工具会把两个日期、对应的存款流水号以及由此产生的差额一并列出，在复核者依据这些证据逐行确认之前，不给出本月合计。工具本身不替人定规则。">Should a donation count when the donor paid, or when the money arrived? For most rows the two dates agree and nothing needs saying. Where they disagree, the tool shows both dates, the deposit reference and the resulting difference, and refuses to total the month until a reviewer has settled the row against that evidence. The tool does not choose a rule of its own.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3 data-en="Approval freezes the workbook" data-zh="签认即冻结工作簿">Approval freezes the workbook</h3>
+          <p data-en="When a reviewer approves the month, the practice workbook for that period is frozen. The rows and totals that were approved cannot change underneath the approval later, so a later edit is visible as an edit rather than hidden inside an already-signed month." data-zh="当复核者批准这个月，该机构对应周期的工作簿即被冻结：已经批准的行与合计此后不会再被悄悄改动，因此后来的修改会明确显示为修改，而不是藏进一个已经签过字的月份里。">When a reviewer approves the month, the practice workbook for that period is frozen. The rows and totals that were approved cannot change underneath the approval later, so a later edit is visible as an edit rather than hidden inside an already-signed month.</p>
+        </li>
+      </ol>
+
+      <aside class="note-card">
+        <h3 data-en="Where a person stays in the loop: the importer" data-zh="人留在环里的地方：导入员">Where a person stays in the loop: the importer</h3>
+        <p data-en="The staging step happens in an external system, outside the prototype. The importer records its result by hand — the reference returned, the time it came back and who entered it — so the record shows a person did it. The tool cannot run that step and cannot verify the reference it is given; it only holds the record." data-zh="预演这一步发生在外部系统里，不在这个原型之内。导入员手工记录它的结果——返回的流水号、回来的时间，以及是谁录入的——因此这条记录上写的是人做的。工具既不能执行这一步，也无法核验它拿到的流水号，它只是把这条记录存下来。">The staging step happens in an external system, outside the prototype. The importer records its result by hand — the reference returned, the time it came back and who entered it — so the record shows a person did it. The tool cannot run that step and cannot verify the reference it is given; it only holds the record.</p>
+      </aside>
+    </section>
+
+    <section id="example" aria-labelledby="example-title">
+      <div class="section-heading">
+        <p class="section-kicker" data-en="02 · A synthetic review" data-zh="02 · 一次合成复核">02 · A synthetic review</p>
+        <h2 id="example-title" data-en="One invented month, shown end to end" data-zh="一个虚构的月份，完整走一遍">One invented month, shown end to end</h2>
+        <p data-en="The example below is a reconstruction built for this page. The references, dates and amounts are invented, and no real reconciliation is reproduced. Move the check date, settle the question, approve, and record the staging result — the same sequence the month-end work follows." data-zh="下面的示例是为本页重建的：流水号、日期与金额都是虚构的，并未复现任何一次真实的对账。移动核对基准日、回答那个问题、批准、再手工记录预演结果——月末工作走的正是这个顺序。">The example below is a reconstruction built for this page. The references, dates and amounts are invented, and no real reconciliation is reproduced. Move the check date, settle the question, approve, and record the staging result — the same sequence the month-end work follows.</p>
+      </div>
+
+      <div class="synthetic-badge" role="note">
+        <span aria-hidden="true">◆</span>
+        <span data-en="Synthetic example · invented references, dates and amounts" data-zh="合成示例 · 编号、日期与金额均为虚构">Synthetic example · invented references, dates and amounts</span>
+      </div>
+
+      <div class="review" id="review">
+
+        <div class="review-controls">
+          <div class="control-block">
+            <label for="check-date" data-en="Check date — the day the month is cut" data-zh="核对基准日 —— 截断这个月的日子">Check date — the day the month is cut</label>
+            <div class="slider-row">
+              <input type="range" id="check-date" min="1" max="31" step="1" value="31">
+              <output id="check-date-out" for="check-date">31 March 2026</output>
+            </div>
+            <p class="control-note" data-en="Rows dated after this day are still open. The month being closed is March 2026." data-zh="晚于这一天的行仍处于未结状态。本次要结的月份是 2026 年 3 月。">Rows dated after this day are still open. The month being closed is March 2026.</p>
+          </div>
+
+          <div class="control-block">
+            <span class="control-label" id="rule-label" data-en="The check-date question" data-zh="核对基准日的问题">The check-date question</span>
+            <p class="control-note" data-en="Should a donation count when the donor paid, or when the money arrived? The tool does not choose. A reviewer does." data-zh="一笔捐赠该在付款时计入，还是在到账时计入？工具不作选择，由复核者来定。">Should a donation count when the donor paid, or when the money arrived? The tool does not choose. A reviewer does.</p>
+            <div class="segmented" role="group" aria-labelledby="rule-label" id="rule">
+              <button type="button" data-rule="unset" aria-pressed="true" data-en="Not yet settled" data-zh="尚未确认">Not yet settled</button>
+              <button type="button" data-rule="payment" aria-pressed="false" data-en="Count on payment date" data-zh="按付款日期计入">Count on payment date</button>
+              <button type="button" data-rule="deposit" aria-pressed="false" data-en="Count on deposit date" data-zh="按到账日期计入">Count on deposit date</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <figure class="panel">
+            <figcaption>
+              <span class="panel-title" data-en="Payments export" data-zh="付款导出">Payments export</span>
+              <span class="panel-note" data-en="7 rows · amount 670.00" data-zh="7 行 · 合计 670.00">7 rows · amount 670.00</span>
+            </figcaption>
+            <table class="ledger" id="payments">
+              <thead>
+                <tr>
+                  <th scope="col" data-en="Reference" data-zh="流水号">Reference</th>
+                  <th scope="col" data-en="Payer" data-zh="付款方">Payer</th>
+                  <th scope="col" data-en="Paid" data-zh="付款日期">Paid</th>
+                  <th scope="col" class="num" data-en="Amount" data-zh="金额">Amount</th>
+                  <th scope="col" data-en="Status" data-zh="状态">Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </figure>
+
+          <figure class="panel">
+            <figcaption>
+              <span class="panel-title" data-en="Deposit export" data-zh="存款导出">Deposit export</span>
+              <span class="panel-note" data-en="5 rows · amount 670.00" data-zh="5 行 · 合计 670.00">5 rows · amount 670.00</span>
+            </figcaption>
+            <table class="ledger" id="deposits">
+              <thead>
+                <tr>
+                  <th scope="col" data-en="Reference" data-zh="流水号">Reference</th>
+                  <th scope="col" data-en="Deposited" data-zh="到账日期">Deposited</th>
+                  <th scope="col" class="num" data-en="Amount" data-zh="金额">Amount</th>
+                  <th scope="col" data-en="Covers" data-zh="对应">Covers</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </figure>
+        </div>
+
+        <div class="outcome" id="outcome" aria-live="polite">
+          <div class="outcome-grid">
+            <div class="stat">
+              <span class="stat-value" id="stat-counted">0</span>
+              <span class="stat-label" data-en="donations counted in March" data-zh="笔计入 3 月的捐赠">donations counted in March</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="stat-total">0.00</span>
+              <span class="stat-label" data-en="counted amount" data-zh="计入金额">counted amount</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="stat-deposited">0.00</span>
+              <span class="stat-label" data-en="deposited by the check date" data-zh="基准日前已到账金额">deposited by the check date</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="stat-open">0</span>
+              <span class="stat-label" data-en="rows still open" data-zh="行仍未结">rows still open</span>
+            </div>
+          </div>
+          <p class="outcome-note" id="outcome-note"></p>
+        </div>
+
+        <div class="review-foot">
+          <div class="panel decision" id="decision">
+            <span class="panel-title" data-en="Review the disagreement" data-zh="逐行核对不一致之处">Review the disagreement</span>
+            <div id="evidence"></div>
+          </div>
+
+          <div class="panel approval" id="approval">
+            <span class="panel-title" data-en="Approval" data-zh="批准">Approval</span>
+            <p class="approval-text" id="approval-text"></p>
+            <button type="button" id="approve" class="btn-primary" disabled data-en="Approve March 2026" data-zh="批准 2026 年 3 月">Approve March 2026</button>
+            <div class="frozen" id="frozen" hidden>
+              <p class="frozen-line">
+                <span aria-hidden="true">🔒</span>
+                <span data-en="WDR practice workbook — frozen for March 2026" data-zh="WDR 机构工作簿 —— 2026 年 3 月已冻结">WDR practice workbook — frozen for March 2026</span>
+              </p>
+              <p class="frozen-note" data-en="A fictional practice used for this example. The approved rows and totals cannot change afterwards." data-zh="这是本示例中虚构的机构。已批准的行与合计此后不能再改。">A fictional practice used for this example. The approved rows and totals cannot change afterwards.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel importer" id="importer">
+          <span class="panel-title" data-en="Importer — record the external staging result by hand" data-zh="导入员 —— 手工记录外部预演结果">Importer — record the external staging result by hand</span>
+          <p class="importer-note" data-en="The staging step runs elsewhere. This form records its result; it does not run it and cannot check the reference. Nothing here is entered automatically." data-zh="预演在别处运行。这个表单只记录它的结果，既不执行它，也无法核验其中的编号。这里没有任何自动填写的内容。">The staging step runs elsewhere. This form records its result; it does not run it and cannot check the reference. Nothing here is entered automatically.</p>
+          <div class="importer-grid">
+            <label>
+              <span data-en="Staging reference" data-zh="预演流水号">Staging reference</span>
+              <input type="text" id="stage-ref" placeholder="e.g. STG-0000" autocomplete="off">
+            </label>
+            <label>
+              <span data-en="What came back" data-zh="返回的内容">What came back</span>
+              <input type="text" id="stage-note" placeholder="a short note" autocomplete="off">
+            </label>
+            <label>
+              <span data-en="Entered by" data-zh="录入人">Entered by</span>
+              <input type="text" id="stage-by" placeholder="your name" autocomplete="off">
+            </label>
+          </div>
+          <button type="button" id="record-btn" class="btn-secondary" disabled data-en="Record by hand" data-zh="手工记录">Record by hand</button>
+          <div class="record" id="record" hidden></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <div class="section-heading">
+        <p class="section-kicker" data-en="03 · What this page is not" data-zh="03 · 这页不是什么">03 · What this page is not</p>
+        <h2 id="limits-title" data-en="Stated plainly, so the example is not mistaken for a result" data-zh="把话说明白，免得示例被当成结果">Stated plainly, so the example is not mistaken for a result</h2>
+      </div>
+      <ul class="limits">
+        <li data-en="It is not a demonstration of a working reconciliation. Every row above is invented, including the practice, the donors and the references." data-zh="这不是一次真实对账的演示。上方每一行都是虚构的，包括机构、捐赠者与流水号。">It is not a demonstration of a working reconciliation. Every row above is invented, including the practice, the donors and the references.</li>
+        <li data-en="It is not a performance claim. No accuracy figure, no time saved and no error rate has been measured, so none is quoted." data-zh="这也不是性能方面的声明。没有任何准确率、节省时间或错误率的实测，因此这里一个数字都不给。">It is not a performance claim. No accuracy figure, no time saved and no error rate has been measured, so none is quoted.</li>
+        <li data-en="It is not a release announcement. SOAR Finance is a working prototype; the parts described here are the ones that exist today." data-zh="这也不是发布公告。SOAR Finance 是工作原型；此处描述的只是目前确已存在的部分。">It is not a release announcement. SOAR Finance is a working prototype; the parts described here are the ones that exist today.</li>
+        <li data-en="It contains nothing private: no donor records, no account data, no credentials, and no internal repository." data-zh="本页不含任何私密内容：没有捐赠人记录、账户数据、凭据，也没有内部仓库。">It contains nothing private: no donor records, no account data, no credentials, and no internal repository.</li>
+      </ul>
+      <p class="limits-foot" data-en="The live application is at soar.domij.info. It opens at a sign-in page; the prototype it was built from is not open for sign-up, and this page does not change that." data-zh="线上应用在 soar.domij.info，打开即为登录页。它所依据的原型并未开放注册，本页也不会改变这一点。">The live application is at soar.domij.info. It opens at a sign-in page; the prototype it was built from is not open for sign-up, and this page does not change that.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-en="A public case study by Domi Jin. Synthetic example; no private data." data-zh="Domi Jin 的一份公开案例。示例为合成数据，不含任何私密信息。">A public case study by Domi Jin. Synthetic example; no private data.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://domij.info/">domij.info</a>
+        <a href="https://domij.info/projects/" data-en="All projects" data-zh="全部项目">All projects</a>
+        <a href="https://domij.info/archive/" data-en="Searchable archive" data-zh="可搜索存档">Searchable archive</a>
+        <a href="https://soar.domij.info/" target="_blank" rel="noopener noreferrer">soar.domij.info</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="soar-finance.js"></script>
+</body>
+</html>

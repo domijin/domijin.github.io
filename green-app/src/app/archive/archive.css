@@ -1,0 +1,156 @@
+.archivePage {
+  min-height: 100svh;
+  background: #f8faf8;
+}
+.archiveWrap {
+  padding-bottom: 8vh;
+}
+.archiveNav {
+  padding: 0 7vw;
+}
+.archiveHead {
+  padding: 6vh 7vw 2vh;
+  max-width: 62ch;
+}
+.archiveHead h1 {
+  font:
+    normal clamp(38px, 5.4vw, 78px) / 1.1 Georgia,
+    "Songti SC",
+    serif;
+  letter-spacing: -0.05em;
+  margin-bottom: 0.6em;
+}
+.archiveHead h1 i {
+  color: #146789;
+}
+.archiveHead p {
+  color: #486577;
+  line-height: 1.72;
+  font-size: 16px;
+}
+.archiveControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  align-items: flex-end;
+  padding: 18px 7vw;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 40px;
+}
+.archiveControls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: 12px monospace;
+  color: #516975;
+}
+.archiveControls select,
+.archiveControls input {
+  font: 14px system-ui, sans-serif;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: #143448;
+  min-width: 190px;
+}
+.archiveSearch {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px !important;
+  border-bottom: 1px solid var(--line);
+  flex: 1 1 260px;
+}
+.archiveSearch input {
+  border: 0;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 0;
+}
+.archiveCount {
+  margin-left: auto;
+  font: 12px monospace;
+  color: #516975;
+}
+.archiveGroup {
+  padding: 0 7vw 34px;
+}
+.archiveGroupHead h2 {
+  font:
+    normal clamp(24px, 2.6vw, 34px) / 1.2 Georgia,
+    "Songti SC",
+    serif;
+  letter-spacing: -0.03em;
+  margin: 0 0 6px;
+}
+.archiveGroupHead h2 span {
+  font: 12px monospace;
+  color: var(--blue);
+  margin-right: 14px;
+}
+.archiveGroupHead p {
+  color: #486577;
+  font-style: italic;
+  margin: 0 0 18px;
+}
+.archiveList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.archiveList a {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.archiveList a:hover .archiveTitle {
+  color: var(--blue);
+}
+.archiveList small {
+  display: block;
+  font: 12px/1.7 monospace;
+  color: #4e6d7c;
+}
+.archiveTitle {
+  display: block;
+  font: 19px/1.35 Georgia, "Songti SC", serif;
+}
+.archiveSummary {
+  display: block;
+  color: #486577;
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 4px;
+  max-width: 74ch;
+}
+.archiveList svg {
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.archiveEmpty {
+  padding: 0 7vw 6vh;
+  color: #486577;
+}
+@media (max-width: 700px) {
+  .archiveNav,
+  .archiveHead,
+  .archiveControls,
+  .archiveGroup,
+  .archiveEmpty {
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+  .archiveControls select {
+    min-width: 0;
+    width: 100%;
+  }
+  .archiveControls label {
+    flex: 1 1 100%;
+  }
+  .archiveCount {
+    margin-left: 0;
+  }
+}

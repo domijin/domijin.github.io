@@ -5,7 +5,7 @@
 
 - **Hello, new world.** Opening letter by Domi Jin on expression, AI and finding people who share his questions. [English](https://domij.info/letter/) · [中文](https://domij.info/letter/zh/) · [Interactive map](https://domij.info/#map)
 - **Website**: https://domij.info/
-- **04 · Civic Scale — Civilization: It Takes All Kinds**: https://domij.info/#working-together — shared values, distinct perspectives and learning together; includes the shared-knowledge interactive essay.
+- **Six territories, one map**: https://domij.info/#map — the universe, making decisions, learning, human agency, working together, and things worth preserving. Every page is listed in the searchable archive at https://domij.info/archive/ with the stage it is at.
 - **Euclidean wormhole learning page (English)**: `https://domij.info/wormholes/`. An interactive note adapted from the supplied summary of https://www.youtube.com/watch?v=MmfEEqiUrfo (captions unavailable). Includes a real-time GPU 4th-order Runge–Kutta null-geodesic ray-tracer and paired 2D ray cross-section covering the smooth Lorentzian DNEG throat (James et al. 2015, arXiv:1502.03809), a schematic WKB Euclidean pinch-off bounce, static BTZ null rays inside a reflective AdS₃ boundary box, and an illustrative ensemble/de Sitter contrast, alongside schematic topology, leading Cardy–BTZ entropy, and an exact three-member two-level ensemble. Euclidean saddles do not support Lorentzian travel. Primary references: arXiv:2002.08950, hep-th/9712251, 1405.5137, 1903.11115, 1912.00222, 2203.06511 and 1502.03809. General ensemble measures and de Sitter extension remain open questions.
 - **Atmospheric Newtonian noise learning page (English)**: `https://domij.info/newtonian-noise/`. Interactive study adapted from Wenhui Wang's 2025 UT Arlington Ph.D. dissertation record (mavmatrix.uta.edu/physics_dissertations/180; automated PDF download blocked with HTTP 403) and Wenhui Wang & Teviet Creighton (2025, arXiv:2505.05690). Features a split Three.js 3D physical scene and synchronized abstracted geometric model & camera frustum, generalized finite-Q infrasound shielding, cycloidal Kolmogorov advection vs smooth laminar wind, an in-browser 1D radix-2 FFT Monte Carlo matching Eq. (A.2), digitized detector budgets (aLIGO, ET, CE, TOBA, SOGRO), surface shelter effective depth D_eff, and the Section 5 volumetric tomography estimate (~10^5–10^6 sensors at 1 Hz over 100 m). Primary references: mavmatrix.uta.edu/physics_dissertations/180, arXiv:2505.05690, gr-qc/0007050, Fiorucci et al. (2018), Brundu et al. (2022), Harms (2019).
 - **Globular cluster sandbox (full-screen interactive)**: https://domij.info/cluster/
@@ -185,6 +185,144 @@ Essays consider accessibility, autonomy and the incentives behind AI systems, in
 - **[Kin Domi, Inc.](https://kindomi.net/)** ([Founder’s log](https://domij.info/articles/substack/starting-a-new-venture.html)): Venture incorporated in December 2024 around accessible interfaces, AI tools and community activities in Palo Alto, informed by older adults’ experiences of technology, mobility and learning.
 - **[Advertising decision systems](https://domij.info/articles/github/observations-in-advertising.html)** ([GitHub](https://github.com/domijin/observations_in_advertising)): Notes on ad-serving architecture, real-time bidding constraints, advertising economics and the growth trap.
 - **[LibertyEarth & The Future Project](https://domij.info/articles/github/libertyearth-and-future.html)** ([GitHub](https://github.com/domijin/LibertyEarth)): An evolving collection of proposals about social contracts, liquid democracy, local manufacturing and ways of turning ideas into practical experiments.
+
+<!-- catalogue:catalogue:start -->
+## Catalogue — every entry, with the stage it is at
+
+Nothing below is a claim of a result. The stage is the useful part: a
+published essay, a working draft, a proposed protocol, a design specification,
+a field beta, a live service, a proposal, an index, an archive or a policy.
+
+### 01 · The universe / 宇宙
+
+What can we learn from two black holes orbiting each other?
+
+- [Serendipity: where it sparks](https://domij.info/articles/substack/serendipity-where-it-sparks.html) — Writing; Published essay; 2024-12
+- [Boeing’s Future at Stake: The Growing Challenge from SpaceX](https://domij.info/articles/medium/boeings-future-at-stake-the-growing-challenge-from-spacex-177b63b10882.html) — Writing; Published essay; 2023-03
+- [Observation: the dilemma and cultural difference behind the eVTOL field](https://domij.info/articles/medium/observation-the-dilemma-and-cultural-difference-behind-the-evtol-field-df42e91af109.html) — Writing; Published essay; 2023-10
+- [Prospective Detection of Binary Black Holes in the Local Universe with Gravitational Waves](https://domij.info/articles/research/astrophysics-bbh-dissertation.html) — Research; Research result; 2018-07
+- [Globular cluster sandbox: binary black holes and LISA](https://domij.info/cluster/) — Live app; Interactive model
+- [Euclidean wormholes: from geometry to statistics](https://domij.info/wormholes/) — Live app; Interactive model
+- [Atmospheric Newtonian noise: from air to strain](https://domij.info/newtonian-noise/) — Live app; Interactive model
+- [Prospective Detection of Binary Black Holes in the Local Universe with Gravitational Waves (full PDF)](https://domij.info/pdfs/main.pdf) — Research; Research result; 2018-07
+- [Data Management @ LSST](https://domij.info/data-management-lsst.html) — Writing; Archive; kept, not indexed
+- [Data Management @ TACC](https://domij.info/data-management-tacc.html) — Writing; Archive; kept, not indexed
+- [Future Transportation and Billion-Population Cities](https://domij.info/future-transportation-and-billion-population-cities.html) — Writing; Archive; kept, not indexed
+- [Machine Learning with MLLib and GraphX @ TACC](https://domij.info/machine-learning-with-mllib-and-graphx-tacc.html) — Writing; Archive; kept, not indexed
+- [More thoughts on Future Transporation](https://domij.info/more-thoughts-on-future-transporation.html) — Writing; Archive; kept, not indexed
+- [MPI Foundations @ TACC](https://domij.info/mpi-foundations-tacc.html) — Writing; Archive; kept, not indexed
+- [Quantum Computing](https://domij.info/quantum-computing.html) — Writing; Archive; kept, not indexed
+- [Scala/Spark @ TACC](https://domij.info/scalaspark-tacc.html) — Writing; Archive; kept, not indexed
+- [Scale Computing on Clusters](https://domij.info/scale-computing-on-clusters.html) — Writing; Archive; kept, not indexed
+- [White paper - A future imaged](https://domij.info/white-paper-a-future-imaged.html) — Writing; Archive
+
+### 02 · Making decisions / 做决定
+
+What can I decide in the time it takes a light to change?
+
+- [Trace of AppLovin’s 7x Annual Hypergrowth](https://domij.info/articles/github/observations-in-advertising.html) — Writing; Published essay; 2024-11
+- [Is Dark Mode Doing More Harm Than Good? A Deeper Look at Our Choices](https://domij.info/articles/medium/is-dark-mode-doing-more-harm-than-good-a-deeper-look-at-our-choices-a9685daad170.html) — Writing; Published essay; 2024-11
+- [Trace of AppLovin’s 7x Annual Hypergrowth](https://domij.info/articles/medium/trace-of-applovins-7x-annual-hypergrowth-39dcb154f5d0.html) — Writing; Published essay; 2024-11
+- [Rethinking Digital Advertising: From Guesswork to User Engagement](https://domij.info/articles/medium/rethinking-digital-advertising-from-guesswork-to-user-engagement-6e1916a2aced.html) — Writing; Published essay; 2024-10
+- [From Traffic Lights to Life’s Direction](https://domij.info/articles/medium/from-traffic-lights-to-lifes-direction-57176d5d7a06.html) — Writing; Published essay; 2023-10
+- [Why is some professional handwriting illegible?](https://domij.info/articles/medium/why-is-some-professional-handwriting-illegible-d07bd8acb818.html) — Writing; Published essay; 2023-10
+- [All About ChatGPT: Flat Correlation, Unit Economics & Alignment](https://domij.info/articles/blog/all-about-chatgpt.html) — Writing; Published essay; 2023-02
+- [The Future of Advertising — Moving Beyond Relevance to Demand Profiling and Dynamic Personalization](https://domij.info/articles/medium/the-future-of-advertising-moving-beyond-relevance-to-demand-profiling-and-dynamic-personalization-5f4ccc03697c.html) — Writing; Published essay; 2024-10
+- [All about chatGPT](https://domij.info/all-about-chatgpt.html) — Writing; Archive
+- [Neural Networks](https://domij.info/neural-networks.html) — Writing; Archive; kept, not indexed
+- [Thoughts about The Nature of Sensing](https://domij.info/thoughts-about-the-nature-of-sensing.html) — Writing; Archive; kept, not indexed
+
+### 03 · Learning / 学习
+
+What is still mine after the tutor closes the tab?
+
+- [Open Learning: From Individual Potential to Collective Discovery / 开放学习：从个人潜能到共同发现](https://domij.info/articles/blog/open-learning.html) — Writing; Working draft; 2026-11-17
+- [Design for Learning: Decoded Learning about Learning Mind Map / 为学习而设计：解读「关于学习的学习」思维导图](https://domij.info/articles/blog/learning-about-learning.html) — Writing; Working draft; 2026-11-18
+- [Open Learning Lab: Beyond the Fluency Illusion with an 8-Agent Closed-Loop Pipeline](https://domij.info/articles/github/open-learning-lab.html) — Research; Proposed protocol; 2026-08
+- [Reflections from Coach-Seeking Impulse](https://domij.info/articles/substack/reflections-from-coach-seeking-impulse.html) — Writing; Published essay; 2024-12
+- [Building the Context for Reading Expectations](https://domij.info/articles/substack/building-the-context-for-reading.html) — Writing; Published essay; 2024-11
+- [Two people, a wider horizon / 两个人，更宽的视野](https://domij.info/shared-knowledge/) — Live app; Conceptual model
+- [我对未来教育的期待](https://domij.info/future-of-education/) — Writing; Working draft
+- [Knowledge boundary: how a model's reach grows](https://domij.info/knowledge/) — Live app; Conceptual model
+- [Thoughts on Artificial Intelligence and Natural Language Processing](https://domij.info/thoughts-on-artificial-intelligence-and-natural-language-processing.html) — Writing; Archive; kept, not indexed
+
+### 04 · Human agency / 人的自主性
+
+When does a tool give me more room to choose?
+
+- [baby-AI: Raising a Household Agent on Edge Hardware](https://domij.info/articles/github/baby-ai.html) — Project; Design specification; 2026-04
+- [Life Hack: iMessage as a Low-Bandwidth Router to the Internet](https://domij.info/articles/blog/imessage-ai-router.html) — Experiment; Field beta; 2026-04
+- [🌱 Reclaiming Play as a Life Skill](https://domij.info/articles/substack/reclaiming-play-as-a-life-skill.html) — Writing; Published essay; 2025-03
+- [Tesla, Seniors Love Your Self-Driving—Now Let’s Make It Safer for Them](https://domij.info/articles/substack/tesla-seniors-love-your-self-drivingnow.html) — Writing; Published essay; 2025-03
+- [Starting a New Venture](https://domij.info/articles/substack/starting-a-new-venture.html) — Writing; Published essay; 2024-12
+- [Another team building Skynet, in the name of Jarvis — AMA](https://domij.info/articles/medium/another-team-building-skynet-in-the-name-of-jarvis-ama-163389dc5285.html) — Writing; Published essay; 2024-11
+- [Why TikTok is so popular](https://domij.info/articles/medium/why-tiktok-is-so-popular-6fcc7b678bc7.html) — Writing; Published essay; 2024-11
+- [Hello, new world.](https://domij.info/letter/) — Writing; Published essay
+- [你好，新世界。](https://domij.info/letter/zh/) — Writing; Published essay
+- [Life Hack: iMessage as a Router to the Internet (beta) / iMessage 作为通往互联网的路由器（测试版）](https://domij.info/beta/) — Live app; Field beta
+- [Kin Domi, Inc.](https://kindomi.net/) — Project; Live service
+- [MindWave X](https://mindwave.business/) — Project; Live service
+- [Birth of MindWave X](https://domij.info/birth-of-mindwave-x.html) — Writing; Archive
+- [Space Y Sim](https://space.domij.info/) — Live app; Simulation
+- [new-frontier: an autonomous space company playing Space Y Sim](https://github.com/domijin/new-frontier) — Experiment; Experiment
+- [Disrupting Yourself for greater](https://domij.info/disrupting-yourself-for-greater.html) — Writing; Archive; kept, not indexed
+- [Thoughts on Autonumous driving and Humanity](https://domij.info/thoughts-on-autonumous-driving-and-humanity.html) — Writing; Archive; kept, not indexed
+
+### 05 · Working together / 一起做事
+
+What can we see together that neither of us saw alone?
+
+- [Overachiever’s Responsibility: Reflection on Leadership, Alignment, and Sustainable Growth](https://domij.info/articles/substack/overachievers-responsibility-reflection.html) — Writing; Published essay; 2025-02
+- [A Colorful Year Ahead](https://domij.info/articles/substack/a-colorful-year-ahead.html) — Writing; Published essay; 2025-01
+- [Free Market in a Possibility Universe & The Collaborative Manifesto](https://domij.info/articles/blog/free-market-in-a-possibility-universe.html) — Writing; Published essay; 2019-09
+- [Hello World!](https://domij.info/articles/substack/hello-world.html) — Writing; Published essay; 2024-11
+- [Momentum, Momentum, Momentum!](https://domij.info/articles/substack/momentum-momentum-momentum.html) — Writing; Published essay; 2024-12
+- [LibertyEarth & The Future Project: Civic Stewardship and the Collaborative Society](https://domij.info/articles/github/libertyearth-and-future.html) — Proposal; Proposal; 2019–2025
+- [LibertyEarth](https://github.com/domijin/LibertyEarth) — Proposal; Proposal
+- [The Future Project](https://github.com/domijin/future) — Proposal; Proposal
+- [Product portfolio: five live tools / 产品集锦：五件在线工具](https://domij.info/projects/) — Project; Live service; kept, not indexed
+- [HackWing](https://hackwing.domij.info/) — Live app; Live service
+- [MeetWing](https://meetwing.app/) — Live app; Live service
+- [Domi Market Desk](https://stock.domij.info/) — Live app; Live service
+- [Second Try / Second Try（错题本）](https://notebook.domij.info/) — Live app; Live service
+- [TasteSwipe](https://taste-swipe.domij.info/) — Live app; Live service
+- [Free Market in a Possibility Universe](https://domij.info/free-market-in-a-possibility-universe.html) — Writing; Archive
+- [Decentralize social credit + identification system](https://domij.info/decentralize-social-credit-identification-system.html) — Writing; Archive; kept, not indexed
+- [Hello World Again](https://domij.info/hello-world-again.html) — Writing; Archive
+- [Initiatives on Sociological Practice](https://domij.info/initiatives-on-sociological-practice.html) — Writing; Archive; kept, not indexed
+- [Lessons that every startup should learn early](https://domij.info/lessons-that-every-startup-should-learn-early.html) — Writing; Archive
+- [Manifesto](https://domij.info/manifesto.html) — Writing; Archive
+
+### 06 · Things worth preserving / 值得保留的
+
+What should still be here in ten years?
+
+- [All writing: essays, drafts and notes / 全部文章：随笔、草稿与笔记](https://domij.info/articles/) — Archive; Index
+- [Domi's Universe: sci-fi mind, engineer hand](https://domij.info/archives.html) — Archive; Index
+- [Classic archive: the writing archive](https://domij.info/classic/) — Archive; Archive; kept, not indexed
+- [公益影像档案馆 PSA Archive](https://domij.info/psa-videos/) — Archive; Archive; kept, not indexed
+- [HackerTube](https://domij.info/HackerTube/) — Archive; Archive; kept, not indexed
+- [HackerTube: comments](https://domij.info/HackerTube/comments.html) — Archive; Archive; kept, not indexed
+- [SOAR Finance: a monthly donation reconciliation case study / SOAR Finance：每月捐赠对账案例](https://domij.info/projects/soar-finance/) — Project; Public case study
+- [SOAR Finance (sign-in)](https://soar.domij.info/) — Live app; Live service; kept, not indexed
+- [About me / 关于我](https://domij.info/pages/about-me.html) — Archive; Archive
+- [Research](https://domij.info/pages/research.html) — Archive; Archive
+- [Footprint](https://domij.info/pages/footprint.html) — Archive; Archive
+- [Privacy policy](https://domij.info/privacy/) — Archive; Policy; kept, not indexed
+- [Terms of service](https://domij.info/terms/) — Archive; Policy; kept, not indexed
+- [Privacy — iMessage AI Assistant Beta](https://domij.info/beta/privacy.html) — Archive; Policy; kept, not indexed
+- [Bash Commands](https://domij.info/bash-commands.html) — Writing; Archive; kept, not indexed
+- [Boarding Glasses for Motion Sickness](https://domij.info/boarding-glasses-for-motion-sickness.html) — Writing; Archive; kept, not indexed
+- [CHIP Projects](https://domij.info/chip-projects.html) — Writing; Archive; kept, not indexed
+- [Comments on the arising state-sponsored Trolls](https://domij.info/comments-on-the-arising-state-sponsored-trolls.html) — Writing; Archive; kept, not indexed
+- [Competitive Advantage vs Absolute Advantage](https://domij.info/competitive-advantage-vs-absolute-advantage.html) — Writing; Archive; kept, not indexed
+- [Docker Commands](https://domij.info/docker-commands.html) — Writing; Archive; kept, not indexed
+- [Opening Notes for Defense](https://domij.info/opening-notes-for-defense.html) — Writing; Archive; kept, not indexed
+- [PPTP on OS X Just One Last Time](https://domij.info/pptp-on-os-x-just-one-last-time.html) — Writing; Archive; kept, not indexed
+- [Quickguide to start a static website with Pelican](https://domij.info/quickguide-to-start-a-static-website-with-pelican.html) — Writing; Archive; kept, not indexed
+- [SlideShow with reveal.js](https://domij.info/slideshow-with-revealjs.html) — Writing; Archive; kept, not indexed
+- [WorkFlow and Methodology](https://domij.info/workflow-and-methodology.html) — Writing; Archive
+<!-- catalogue:catalogue:end -->
 
 ## Correspondence
 

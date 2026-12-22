@@ -1,8 +1,22 @@
 import { useEffect, useRef } from "react";
 import { PerspectiveCamera, Vector3 } from "three";
 
-// The same four ridges frame the letter and carry the map. The geometry is
-// decorative. Only the marks on the paths encode quantities, one per work.
+// The ridges frame the letter and carry the map. The geometry is decorative.
+// Only the marks on the paths encode quantities, one per work.
+//
+// The number of ridges follows the number of territories in the catalogue,
+// so the landscape grows with the map rather than being pinned to a count
+// written into this file.
+const INK = [
+  "#b7d5df",
+  "#93b9c8",
+  "#659cb2",
+  "#417f9c",
+  "#24607f",
+  "#133f60",
+];
+const PEAKS = [0.68, 0.9, 0.53, 0.97, 0.75, 0.61];
+
 export default function Landscape({
   groups,
   active = -1,
@@ -77,11 +91,13 @@ export default function Landscape({
       c.beginPath();
       c.arc(sunX, sunY, radius, 0, Math.PI * 2);
       c.fill();
-      const ink = ["#9fc4d2", "#659cb2", "#357792", "#133f60"];
-      for (let k = 0; k < 4; k++) {
+      const ridges = counts ? counts.length : 4;
+      for (let k = 0; k < ridges; k++) {
         const z = k * 0.9;
-        const base = counts ? 0.235 + k * 0.19 : 0.56 + k * 0.14;
-        const peak = [0.73, 0.91, 0.61, 0.98][k];
+        // The ridges are spread evenly so that adding one does not push the
+        // last of them off the bottom of the frame.
+        const base = counts ? 0.2 + (k * 0.56) / (ridges - 1) : 0.56 + k * 0.14;
+        const peak = PEAKS[k % PEAKS.length];
         const line = (u: number, fold: number) => {
           const distance = u - peak;
           const rough =
@@ -112,8 +128,8 @@ export default function Landscape({
           0,
           h * (base + 0.21),
         );
-        wash.addColorStop(0, ink[k]);
-        wash.addColorStop(1, k === 3 ? "#174668" : "#e5f2f5");
+        wash.addColorStop(0, INK[k % INK.length]);
+        wash.addColorStop(1, k === ridges - 1 ? "#174668" : "#e5f2f5");
         c.globalAlpha =
           state.current.active >= 0 && k !== state.current.active ? 0.42 : 0.9;
         for (let j = 0; j <= 14; j++) {

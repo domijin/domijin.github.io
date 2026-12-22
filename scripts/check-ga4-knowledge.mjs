@@ -265,7 +265,21 @@ try {
       `titleBefore=${JSON.stringify(titleBeforeNext)} titleAfter=${JSON.stringify(titleAfterNext)} events=${JSON.stringify(afterNextPostFollows)}`
     );
 
-    // Inside reader, click the suggested next piece link -> always uses current essay's slug as from_slug
+    // Inside reader, click the suggested next piece link -> always uses current essay's slug as from_slug.
+    // The slug is read before the click, because the reader moves on to the
+    // recommended essay as soon as it is followed. The essay sequence follows
+    // the six territories, so it is read from the page rather than written
+    // into this check.
+    const readerUrl = await page.$eval(
+      'dialog[open] a[href*="/articles/"]',
+      (el) => el.getAttribute("href") || ""
+    );
+    const expectedFrom = readerUrl
+      .split(/[?#]/)[0]
+      .replace(/\/+$/, "")
+      .split("/")
+      .pop()
+      .replace(/\.(html?|md)$/i, "");
     await page.click('dialog[open] aside[aria-label="Suggested next piece"] a');
     await sleep(150);
     events = await getDataLayerEvents(page);
@@ -274,9 +288,10 @@ try {
     check(
       "home: in-reader recommendation uses current essay slug as from_slug",
       readerRecFollows.length === beforeNextPostCount + 1 &&
-        lastReaderRec?.params?.from_slug === "tesla-seniors-love-your-self-drivingnow" &&
-        lastReaderRec?.params?.to_slug === "starting-a-new-venture",
-      JSON.stringify(readerRecFollows)
+        lastReaderRec?.params?.from_slug === expectedFrom &&
+        typeof lastReaderRec?.params?.to_slug === "string" &&
+        lastReaderRec.params.to_slug !== expectedFrom,
+      `from=${expectedFrom} events=${JSON.stringify(readerRecFollows)}`
     );
 
     // Close reader
@@ -453,7 +468,7 @@ try {
     });
 
     await page.goto(`${ORIGIN}/`, { waitUntil: "domcontentloaded", timeout: 30000 });
-    await page.waitForSelector("section#realtime-decisions article", { timeout: 15000 });
+    await page.waitForSelector("section#making-decisions article", { timeout: 15000 });
 
     // Open an essay via ReaderPaths ("Back an idea" -> "Starting a New Venture")
     await page.waitForSelector('section#reader-paths [role="group"] button', { timeout: 10000 });
