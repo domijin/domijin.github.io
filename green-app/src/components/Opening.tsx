@@ -6,11 +6,13 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Headphones,
   Pause,
   Play,
   RotateCcw,
 } from "lucide-react";
 import { letter } from "@/data/letter";
+import { cues } from "@/data/voiceNote";
 import WorkMap from "./WorkMap";
 import "./opening.css";
 
@@ -74,13 +76,39 @@ export default function Opening() {
   const [zh, setZh] = useState(false);
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const player = useRef<HTMLAudioElement>(null);
+  const [listening, setListening] = useState(false);
+  const [cue, setCue] = useState(0);
+  const [failed, setFailed] = useState(false);
+  function syncVoice(audio: HTMLAudioElement) {
+    const next = cues.findIndex(([start]) => start > audio.currentTime);
+    setCue(next === -1 ? cues.length - 1 : Math.max(0, next - 1));
+  }
+  function toggleVoice() {
+    const audio = player.current!;
+    setPlaying(false);
+    if (listening) audio.pause();
+    else {
+      setFailed(false);
+      if (audio.error) audio.load();
+      if (audio.ended) audio.currentTime = 0;
+      audio.play().catch((error) => {
+        if (error.name !== "AbortError") setFailed(true);
+      });
+    }
+    setListening(!listening);
+  }
   const stage = useRef<HTMLElement>(null);
   const last = step === letter.length - 1;
-  const passage = letter[step][+zh];
+  const passage = listening ? cues[cue][1] : letter[step][+zh];
+  const upcoming = listening ? cues[cue + 1]?.[1] : letter[step + 1]?.[+zh];
   useEffect(() => {
     setZh(new URLSearchParams(location.search).get("lang") === "zh");
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) setPlaying(false);
+      if (!entry.isIntersecting) {
+        setPlaying(false);
+        player.current?.pause();
+      }
     });
     observer.observe(stage.current!);
     const hide = () => {
@@ -107,6 +135,9 @@ export default function Opening() {
     return () => clearTimeout(timer);
   }, [playing, step, last, passage, zh]);
   function changeLanguage(next: boolean) {
+    if (zh === next) return;
+    player.current?.pause();
+    setListening(false);
     setZh(next);
     const url = new URL(location.href);
     if (next) url.searchParams.set("lang", "zh");
@@ -150,7 +181,7 @@ export default function Opening() {
           </div>
         </nav>
         <div className="openingBody">
-          <MindWave step={step} />
+          <MindWave step={listening ? cue : step} />
           <div className="openingCopy">
             <div className="letterKicker">
               <span />
@@ -160,64 +191,103 @@ export default function Opening() {
               {zh ? "你好，" : "Hello, "}
               <i>{zh ? "新世界。" : "new world."}</i>
             </h1>
-            <div className="prompt" aria-live={playing ? "off" : "polite"}>
-              <div key={step} className="promptRoll">
+            <div
+              className="prompt"
+              aria-live={playing || listening ? "off" : "polite"}
+            >
+              <div
+                key={listening ? "voice" + cue : step}
+                className="promptRoll"
+              >
                 {playing && step > 0 && (
                   <p className="outgoing" aria-hidden="true">
                     {letter[step - 1][+zh]}
                   </p>
                 )}
                 <p>{passage}</p>
-                {!last && (
+                {upcoming && (
                   <p className="upcoming" aria-hidden="true">
-                    {letter[step + 1][+zh]}
+                    {upcoming}
                   </p>
                 )}
               </div>
             </div>
-            <div className="transport">
-              <button
-                className="start"
-                onClick={() => {
-                  if (last && !playing) setStep(0);
-                  setPlaying(!playing);
-                }}
-              >
-                {playing ? (
-                  <Pause size={14} />
-                ) : last ? (
-                  <RotateCcw size={14} />
-                ) : (
-                  <Play size={14} fill="currentColor" />
-                )}
-                {playLabel}
-              </button>
-              <button
-                aria-label={zh ? "上一段" : "Previous paragraph"}
-                disabled={!step}
-                onClick={() => setStep(step - 1)}
-              >
-                <ChevronLeft size={17} />
-              </button>
-              <span>
-                {String(step + 1).padStart(2, "0")} / {letter.length}
-              </span>
-              <button
-                aria-label={zh ? "下一段" : "Next paragraph"}
-                disabled={last}
-                onClick={() => setStep(step + 1)}
-              >
-                <ChevronRight size={17} />
-              </button>
-              <a href={zh ? "/letter/zh/" : "/letter/"}>
-                {zh ? "阅读全文" : "Full letter"} <ArrowUpRight size={15} />
-              </a>
-            </div>
-            <div className="progressTrack">
-              <div
-                style={{ width: ((step + 1) * 100) / letter.length + "%" }}
+            <div hidden={!listening} className="voicePlayer">
+              <audio
+                controls
+                preload="none"
+                aria-label="Domi’s English voice note"
+                ref={player}
+                src="/audio/hello-new-world.mp3"
+                onTimeUpdate={(e) => syncVoice(e.currentTarget)}
+                onSeeked={(e) => syncVoice(e.currentTarget)}
+                onPlaying={() => setFailed(false)}
+                onError={() => setFailed(true)}
               />
+              <small role="status">
+                {failed
+                  ? "Playback failed. Try the player again or read the letter."
+                  : "English voice note · Shortened pauses · Lightly edited captions"}
+              </small>
             </div>
+            {!listening && (
+              <>
+                <div className="transport">
+                  <button
+                    className="start"
+                    onClick={() => {
+                      if (last && !playing) setStep(0);
+                      setPlaying(!playing);
+                    }}
+                  >
+                    {playing ? (
+                      <Pause size={14} />
+                    ) : last ? (
+                      <RotateCcw size={14} />
+                    ) : (
+                      <Play size={14} fill="currentColor" />
+                    )}
+                    {playLabel}
+                  </button>
+                  <button
+                    aria-label={zh ? "上一段" : "Previous paragraph"}
+                    disabled={!step}
+                    onClick={() => setStep(step - 1)}
+                  >
+                    <ChevronLeft size={17} />
+                  </button>
+                  <span>
+                    {String(step + 1).padStart(2, "0")} / {letter.length}
+                  </span>
+                  <button
+                    aria-label={zh ? "下一段" : "Next paragraph"}
+                    disabled={last}
+                    onClick={() => setStep(step + 1)}
+                  >
+                    <ChevronRight size={17} />
+                  </button>
+                  <a href={zh ? "/letter/zh/" : "/letter/"}>
+                    {zh ? "阅读全文" : "Full letter"} <ArrowUpRight size={15} />
+                  </a>
+                </div>
+                <div className="progressTrack">
+                  <div
+                    style={{ width: ((step + 1) * 100) / letter.length + "%" }}
+                  />
+                </div>
+              </>
+            )}
+            {!zh && (
+              <button className="voiceToggle" onClick={toggleVoice}>
+                {listening ? (
+                  "← Back to the edited letter"
+                ) : (
+                  <>
+                    <Headphones size={16} /> Listen to my voice note · 7:58
+                  </>
+                )}
+              </button>
+            )}
           </div>
         </div>
         <a className="downMap" href="#map">

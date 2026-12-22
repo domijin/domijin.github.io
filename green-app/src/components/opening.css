@@ -455,3 +455,23 @@
     animation: none !important;
   }
 }
+.voiceToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin-top: 12px;
+  padding-block: 10px;
+  color: var(--blue);
+}
+.voiceToggle:hover {
+  text-decoration: underline;
+}
+.voicePlayer audio {
+  width: min(100%, 445px);
+}
+.voicePlayer small {
+  display: block;
+  margin-top: 8px;
+  color: #47627a;
+}

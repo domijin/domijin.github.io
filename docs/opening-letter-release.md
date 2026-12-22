@@ -1,6 +1,6 @@
 # Hello, new world.
 
-The question behind the opening is how someone who rushes to explain an idea might find somebody else wondering about it. The English and Chinese paragraphs share an index. The text draws on Domi’s draft and his earlier [Hello World!](../articles/substack/hello-world.md). The reading pace is an estimate. No audio is bundled.
+The question behind the opening is how someone who rushes to explain an idea might find somebody else wondering about it. The English and Chinese paragraphs share an index. The text draws on Domi’s draft and his earlier [Hello World!](../articles/substack/hello-world.md). The text-only reading pace is estimated. The optional English voice note uses Domi’s own recording with long pauses shortened, a high-pass filter and loudness normalisation. Its lightly edited captions follow the audio clock independently of the bilingual essay.
 
 ## Design decisions
 
@@ -11,7 +11,7 @@ The question behind the opening is how someone who rushes to explain an idea mig
 
 ## Cutover
 
-1. Review the green branch locally. Check both letters, paragraph timing, navigation, filters, archive and existing study routes. If the recording is ready, match cues to the supplied take and verify pause, seek and language switching before release. Keep the other language text-only.
+1. Review the green branch locally. Check both letters, paragraph timing, navigation, filters, archive and existing study routes. Verify cue timing, pause, seeking and language switching before release. Keep the other language text-only.
 2. Get Domi’s approval for the specific candidate. Check that master and origin/master still match the production base. If production moved, reconcile the source and rebuild from the latest production export with `scripts/blue-green-deploy.sh promote-green`. Recheck retained assets and the pages before approval.
 3. Fast-forward master to the approved candidate and push master. Verify the Pages deployment, both language routes and their canonical links, the map and the outgoing asset references against the live domain.
 4. If rollback is needed, revert the candidate on master with the release assets retained for cached clients and run the asset checks before pushing. The wrapper’s rollback-blue command would restore the much older Pelican homepage.
