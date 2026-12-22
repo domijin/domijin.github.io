@@ -96,7 +96,7 @@ export default function ClusterSandboxPage() {
   }, [toggleFullscreen]);
 
   return (
-    <main className="flex min-h-[100dvh] flex-col bg-[#081827] text-slate-100 xl:h-[100dvh] xl:overflow-hidden">
+    <main className="clusterPage flex min-h-[100dvh] flex-col bg-[#081827] text-slate-100">
       <header className="flex shrink-0 items-center justify-between gap-3 border-b border-sky-900/60 bg-[#061220] px-4 py-2.5 sm:px-6">
         <div className="min-w-0">
           <h1 className="truncate font-mono text-[11px] uppercase tracking-[0.18em] text-[#1DAEDF] sm:text-xs">
@@ -196,7 +196,7 @@ export default function ClusterSandboxPage() {
         </div>
       </section>
 
-      <div className="min-h-0 flex-1 p-2 sm:p-3 xl:overflow-hidden">
+      <div className="min-h-0 p-2 sm:p-3">
         <GlobularClusterSimulation fill showReadout={false} />
       </div>
 

@@ -899,7 +899,7 @@ export default function GreenExperience() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fcfcfd] text-slate-800 selection:bg-[#1DAEDF]/20 selection:text-[#0c4a6e] font-sans antialiased">
+    <div className="journey min-h-screen bg-[#fcfcfd] text-slate-800 selection:bg-[#1DAEDF]/20 selection:text-[#0c4a6e] font-sans antialiased">
       <Opening />
       {/* Subtle Top Reading Progress Bar (Implicit narrative flow) */}
       <div className="fixed top-0 left-0 right-0 h-0.5 bg-slate-200/50 z-50 pointer-events-none">
@@ -909,117 +909,18 @@ export default function GreenExperience() {
         />
       </div>
 
-      {/* Top Publication Bar */}
-      <div className="border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 border border-[#1DAEDF]/30 text-[#0369a1] font-mono font-medium text-[11px]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1DAEDF]" />
-              DOMI’S MIND WAVES
-            </span>
-            <span className="text-slate-500 hidden md:inline text-[11px] font-serif italic">
-              Essays, visual models, and field notes on science, systems, and human agency
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 text-xs">
-            <a
-              href="/articles/"
-              className="text-slate-600 hover:text-[#2980b9] font-mono transition"
-            >
-              All {ARTICLE_COUNT} essays, drafts and notes
-            </a>
-            <span className="text-slate-300">|</span>
-            <button
-              onClick={() => setDataDrawerOpen(!dataDrawerOpen)}
-              className="text-[#2980b9] hover:text-[#1DAEDF] font-mono cursor-pointer transition flex items-center gap-1"
-            >
-              <span className="text-[10px]">✦</span>
-              <span>{dataDrawerOpen ? "Close open feeds" : "Open feeds & JSON"}</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Open Feeds & Machine-Readable Index Drawer */}
-      {dataDrawerOpen && (
-        <div className="border-b border-sky-100 bg-white/95 backdrop-blur-xl shadow-md transition-all">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-              <div>
-                <p className="text-[11px] font-mono uppercase tracking-widest text-[#2980b9]">
-                  Self-Hosted Archive &amp; Open Feeds
-                </p>
-                <h3 className="text-base sm:text-lg font-semibold text-slate-900 mt-0.5">
-                  Every essay and visual diagram lives on this domain
-                </h3>
-                <p className="text-xs text-slate-600 mt-1">
-                  {ARTICLE_COUNT} essays, drafts and notes in full, with diagrams and source context.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <a
-                  href="/articles/"
-                  className="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-[#0369a1] text-xs font-mono hover:bg-sky-100 transition"
-                >
-                  /articles/
-                </a>
-                <a
-                  href="/llms.txt"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-[#0369a1] text-xs font-mono hover:bg-sky-100 transition"
-                >
-                  /llms.txt ↗
-                </a>
-                <a
-                  href="/llms-full.txt"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs font-mono hover:bg-slate-100 transition"
-                >
-                  /llms-full.txt ↗
-                </a>
-                <a
-                  href="/agent-context.json"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono hover:bg-emerald-100 transition"
-                >
-                  /agent-context.json ↗
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Primary Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a href="#letter" className="flex items-center gap-3 group">
-            <img
-              src="/images/Photo.JPG"
-              alt="Domi Jin"
-              className="w-9 h-9 rounded-full object-cover border-2 border-[#1DAEDF]/80 group-hover:border-[#2980b9] transition shadow-sm"
-            />
-            <div>
-              <span className="font-bold tracking-tight text-slate-900 group-hover:text-[#2980b9] transition block leading-tight font-serif">
-                {PERSONA_DATA.name}
-              </span>
-              <span className="text-[11px] font-mono text-[#2980b9] block font-medium">
-                Scientist · Builder · Writer
-              </span>
-            </div>
-          </a>
+          <a href="#letter" className="moniker">Domi Jin</a>
 
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
             className="hidden lg:flex items-center gap-5 text-xs font-medium text-slate-600"
           >
-            <a href="#story" className="hover:text-[#2980b9] transition">
-              Start Here
+            <a href="#map" className="hover:text-[#2980b9] transition">
+              Map
             </a>
             <a href="#stars-and-gravity" className="hover:text-[#2980b9] transition">
               01 · Stars &amp; Gravity
@@ -1034,7 +935,7 @@ export default function GreenExperience() {
               04 · Working Together
             </a>
             <a href="#constellation" className="hover:text-[#2980b9] transition">
-              Idea Map
+              Connections
             </a>
             <a href="#writings" className="hover:text-[#2980b9] transition">
               All Writing
@@ -1071,12 +972,13 @@ export default function GreenExperience() {
         {mobileMenuOpen && (
           <div className="lg:hidden border-b border-slate-200 bg-white/98 backdrop-blur-2xl px-4 py-4 space-y-3 shadow-lg">
             <nav className="flex flex-col space-y-1.5 text-sm font-medium text-slate-700">
+              <a href="#map" className="px-3 py-2" onClick={()=>setMobileMenuOpen(false)}>Map</a>
               <a
                 href="#story"
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-3 py-2 rounded-lg hover:bg-sky-50 hover:text-[#2980b9] transition"
               >
-                Start Here · Across Four Scales
+                About me
               </a>
               <a
                 href="#stars-and-gravity"
@@ -3104,6 +3006,91 @@ export default function GreenExperience() {
           </div>
         </section>
       </main>
+
+      {/* Top Publication Bar */}
+      <div className="border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 border border-[#1DAEDF]/30 text-[#0369a1] font-mono font-medium text-[11px]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1DAEDF]" />
+              DOMI’S MIND WAVES
+            </span>
+            <span className="text-slate-500 hidden md:inline text-[11px] font-serif italic">
+              Essays, visual models, and field notes on science, systems, and human agency
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 text-xs">
+            <a
+              href="/articles/"
+              className="text-slate-600 hover:text-[#2980b9] font-mono transition"
+            >
+              All {ARTICLE_COUNT} essays, drafts and notes
+            </a>
+            <span className="text-slate-300">|</span>
+            <button
+              onClick={() => setDataDrawerOpen(!dataDrawerOpen)}
+              className="text-[#2980b9] hover:text-[#1DAEDF] font-mono cursor-pointer transition flex items-center gap-1"
+            >
+              <span className="text-[10px]">✦</span>
+              <span>{dataDrawerOpen ? "Close open feeds" : "Open feeds & JSON"}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Open Feeds & Machine-Readable Index Drawer */}
+      {dataDrawerOpen && (
+        <div className="border-b border-sky-100 bg-white/95 backdrop-blur-xl shadow-md transition-all">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-widest text-[#2980b9]">
+                  Self-Hosted Archive &amp; Open Feeds
+                </p>
+                <h3 className="text-base sm:text-lg font-semibold text-slate-900 mt-0.5">
+                  Every essay and visual diagram lives on this domain
+                </h3>
+                <p className="text-xs text-slate-600 mt-1">
+                  {ARTICLE_COUNT} essays, drafts and notes in full, with diagrams and source context.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href="/articles/"
+                  className="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-[#0369a1] text-xs font-mono hover:bg-sky-100 transition"
+                >
+                  /articles/
+                </a>
+                <a
+                  href="/llms.txt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-[#0369a1] text-xs font-mono hover:bg-sky-100 transition"
+                >
+                  /llms.txt ↗
+                </a>
+                <a
+                  href="/llms-full.txt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs font-mono hover:bg-slate-100 transition"
+                >
+                  /llms-full.txt ↗
+                </a>
+                <a
+                  href="/agent-context.json"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono hover:bg-emerald-100 transition"
+                >
+                  /agent-context.json ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* FOOTER */}
       <footer className="border-t border-slate-200 bg-white py-8 mt-20">

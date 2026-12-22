@@ -962,8 +962,8 @@ export default function GlobularClusterSimulation({
   const lisaPlotData = useMemo(() => {
     const width = 380;
     const height = 148;
-    const padL = 44;
-    const padR = 14;
+    const padL = 52;
+    const padR = 24;
     const padT = 12;
     const padB = 34;
     const plotW = width - padL - padR;
@@ -1159,7 +1159,7 @@ export default function GlobularClusterSimulation({
 
   return (
     <figure
-      className={`rounded-2xl overflow-hidden border border-[#b9d9eb] bg-gradient-to-b from-[#0b2034] via-[#0e263f] to-[#081827] shadow-xl ${
+      className={`clusterFrame rounded-2xl overflow-hidden border border-[#b9d9eb] bg-gradient-to-b from-[#0b2034] via-[#0e263f] to-[#081827] shadow-xl ${
         fill ? "flex flex-col min-h-0 xl:h-full" : ""
       }`}
     >
@@ -1278,20 +1278,8 @@ export default function GlobularClusterSimulation({
         </div>
       </div>
 
-      {/* Split Window: Left = 3D Globular Cluster | Right = LISA GW Side Window */}
-      <div
-        className={`grid grid-cols-1 xl:grid-cols-12 ${
-          fill ? "xl:flex-1 xl:min-h-0 xl:grid-rows-1" : ""
-        }`}
-      >
-        {/* Left 7 Columns: Pure 3D Globular Cluster N-Body & Stellar Evolution */}
-        <div
-          className={`xl:col-span-7 relative overflow-hidden border-b xl:border-b-0 xl:border-r border-sky-900/60 touch-manipulation ${
-            fill
-              ? "h-[46vh] min-h-[280px] xl:h-full xl:min-h-0"
-              : "h-[360px] sm:h-[460px] xl:h-[600px]"
-          }`}
-        >
+      <div className="clusterStage">
+        <div className={`clusterScene relative overflow-hidden touch-manipulation ${fill?"h-[46vh] min-h-[280px]":"h-[360px] sm:h-[460px]"}`}>
           <Canvas
             camera={{ position: [0, 0.5, 4.8], fov: 48 }}
             gl={{ antialias: true, alpha: true }}
@@ -1355,12 +1343,7 @@ export default function GlobularClusterSimulation({
           </div>
         </div>
 
-        {/* Right 5 Columns: LISA Gravitational-Wave Detector Side Window */}
-        <div
-          className={`xl:col-span-5 bg-[#071524]/95 p-4 sm:p-5 flex flex-col space-y-4 text-slate-100 justify-start xl:overflow-y-auto xl:min-h-0 xl:scroll-slim ${
-            fill ? "xl:h-full" : "xl:max-h-[600px]"
-          }`}
-        >
+        <div className="clusterPanels bg-[#071524] p-4 text-slate-100 space-y-4">
           <div className="rounded-lg border border-amber-400/50 bg-amber-950/15 p-3 space-y-1.5">
             <h3 className="text-[10px] font-mono uppercase tracking-widest text-amber-300 font-semibold">
               Selected BBH · gold halo
@@ -1374,72 +1357,150 @@ export default function GlobularClusterSimulation({
             </p>
           </div>
 
-          {/* The readout itself — the merger rate and the link to the
-              dissertation — is a separate block. On the full-screen page
-              it sits above the sandbox, under the title, because it does
-              not change as the simulation runs and it is one of the
-              numbers the page is about; there it is switched off here
-              and rendered by the page instead. What is left in this
-              column is the part that has to be next to the picture: the
-              strain the binary is making right now, and where it lands. */}
-          {showReadout ? (
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#1DAEDF] font-semibold">
-                  LISA Space Interferometer Readout
+          {/* Selectable Compact Binary Catalog (Table 6-1 & Table 6-2 Standard Sirens) */}
+          <div className="binaryCatalogue space-y-2">
+            <div className="flex items-center justify-between text-[10px] font-mono text-slate-300">
+              <span>Inspect a Pinpointed Binary System:</span>
+              <span className="text-sky-300">
+                17 Standard Sirens (ΔV ≤ 1 Mpc³)
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {GC_RESEARCH_FINDINGS.sampleSystems.map((sys, idx) => (
+                <button
+                  key={sys.id}
+                  onClick={() => setSelectedSystemIdx(idx)}
+                  className={`px-2 py-1 rounded text-[10px] font-mono transition cursor-pointer border ${
+                    selectedSystemIdx === idx
+                      ? "bg-[#2980b9] border-white text-white font-semibold"
+                      : "bg-[#0c2138] border-sky-900 text-slate-300 hover:border-[#1DAEDF]"
+                  }`}
+                >
+                  {sys.pgc.split(" (")[0]}
+                </button>
+              ))}
+            </div>
+
+            <div className="p-2.5 rounded-lg bg-[#0c2138]/90 border border-sky-800/70 text-[11px] font-mono space-y-1">
+              <div className="flex flex-wrap items-center justify-between gap-1 text-sky-200">
+                <strong className="text-white">{activeSystem.pgc}</strong>
+                <span>D = {activeSystem.distanceMpc} Mpc</span>
+              </div>
+              <div className="text-[10px] text-slate-300 flex flex-wrap gap-x-3 gap-y-0.5">
+                <span>
+                  M₁={activeSystem.m1Solar} M☉, M₂={activeSystem.m2Solar} M☉
                 </span>
-                {onOpenEssay ? (
-                  <button
-                    onClick={() =>
-                      onOpenEssay(
-                        "/articles/research/astrophysics-bbh-dissertation.html"
-                      )
-                    }
-                    className="text-[10px] font-mono text-sky-300 hover:text-white underline underline-offset-4 cursor-pointer"
-                  >
-                    Read full essay &rarr;
-                  </button>
-                ) : (
-                  <a
-                    href="/articles/research/astrophysics-bbh-dissertation.html"
-                    className="text-[10px] font-mono text-sky-300 hover:text-white underline underline-offset-4"
-                  >
-                    Read full essay &rarr;
-                  </a>
-                )}
+                <span>ℳ_c={activeSystem.chirpMassSolar} M☉</span>
+                <span>e={activeSystem.eccentricity}</span>
+                <span className="text-amber-300">
+                  ΔV={activeSystem.errorVolumeMpc3} Mpc³
+                </span>
               </div>
-
-              <div className="p-3 rounded-xl bg-[#0c2138] border border-sky-800/80 space-y-1.5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-[11px] font-mono text-slate-300">
-                    Local Universe BBH Merger Rate:
-                  </span>
-                  <span className="text-sm sm:text-base font-mono font-bold text-amber-300">
-                    &eta; &asymp; 587 Gpc&#8315;&sup3; yr&#8315;&sup1;
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
-                  Synthesized across{" "}
-                  <strong className="text-white">662,772 globular clusters</strong>{" "}
-                  in <strong className="text-white">8,946 galaxies</strong>{" "}
-                  within 30 Mpc (3,240 MOCCA supercomputer runs; 17.88M
-                  inspiralling BBHs; 17 LISA standard sirens).
-                </p>
-              </div>
+              <p className="text-[10px] text-slate-300 font-sans pt-0.5">
+                {activeSystem.note}
+              </p>
             </div>
-          ) : (
-            <div className="flex items-center justify-between gap-2">
+          </div>
+
+          {/* Research objective: what the simulation is for, bound to the
+              system currently selected above. */}
+          <div className="researchObjective rounded-lg border border-[#1DAEDF]/35 bg-[#0b2034]/70">
+            <button
+              onClick={() => setObjectiveOpen((o) => !o)}
+              aria-expanded={objectiveOpen}
+              className="w-full flex items-center justify-between gap-2 p-3 text-left cursor-pointer hover:bg-[#0d2642]/50 transition"
+            >
               <span className="text-[10px] font-mono uppercase tracking-widest text-[#1DAEDF] font-semibold">
-                Sensitivity &amp; Localization
+                Research Objective
               </span>
-              <span className="text-[10px] font-mono text-slate-400">
-                as LISA would see it
+              <span className="flex items-center gap-2 min-w-0">
+                <span className="text-[10px] font-mono text-slate-400 truncate hidden sm:inline">
+                  Use dynamically formed BBHs as unperturbed standard sirens
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="text-[11px] font-mono text-sky-300 shrink-0"
+                >
+                  {objectiveOpen ? "\u25be" : "\u25b8"}
+                </span>
               </span>
-            </div>
-          )}
+            </button>
 
+            {objectiveOpen && (
+            <div className="px-3 pb-3 space-y-2.5">
+
+            <ol className="space-y-2">
+              <li className="flex gap-2.5">
+                <span className="font-mono text-[10px] text-[#1DAEDF] pt-0.5 shrink-0">
+                  01
+                </span>
+                <p className="text-[11px] font-sans leading-relaxed text-slate-300">
+                  <strong className="text-white">
+                    Dynamically formed.
+                  </strong>{" "}
+                  Three-body encounters in a cluster core pair black holes — a
+                  channel no other environment produces.{" "}
+                  {activeSystem.eccentricity > 0.05 ? (
+                    <>
+                      The orbit still carries the fingerprint: e ={" "}
+                      <span className="text-amber-300">
+                        {activeSystem.eccentricity}
+                      </span>
+                      , against the near-zero eccentricity of a field binary.
+                    </>
+                  ) : (
+                    <>
+                      Its orbit has since circularised (e = 0), which is
+                      exactly why eccentricity alone cannot identify the
+                      channel — the ejection history has to be recovered too.
+                    </>
+                  )}
+                </p>
+              </li>
+              <li className="flex gap-2.5">
+                <span className="font-mono text-[10px] text-[#1DAEDF] pt-0.5 shrink-0">
+                  02
+                </span>
+                <p className="text-[11px] font-sans leading-relaxed text-slate-300">
+                  <strong className="text-white">Ejected, then quiet.</strong>{" "}
+                  In the halo the binary&rsquo;s orbital clock and waveform are
+                  set by the binary alone: no accretion, no dense cluster
+                  environment. The distance is read from the waveform, so the
+                  local Galactic potential does not bias it.
+                </p>
+              </li>
+              <li className="flex gap-2.5">
+                <span className="font-mono text-[10px] text-[#1DAEDF] pt-0.5 shrink-0">
+                  03
+                </span>
+                <p className="text-[11px] font-sans leading-relaxed text-slate-300">
+                  <strong className="text-white">Read alongside light.</strong>{" "}
+                  The counterpart supplies the host and its redshift. Each siren
+                  becomes a multi-messenger probe, and cluster-born black holes
+                  extend the tracer population that measures the halo&rsquo;s
+                  mass profile.
+                </p>
+              </li>
+            </ol>
+
+            <div className="pt-2 border-t border-sky-900/70 flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-[10px] text-slate-300">
+              <span className="text-[#1DAEDF]">This system</span>
+              <span className="text-white">{activeSystem.pgc}</span>
+              <span>
+                M₁={activeSystem.m1Solar} + M₂={activeSystem.m2Solar} M☉
+              </span>
+              <span>D={activeSystem.distanceMpc} Mpc</span>
+              <span>ΔV={activeSystem.errorVolumeMpc3} Mpc³</span>
+              <span>SNR(2 yr)={activeSystem.snr2Yr}</span>
+            </div>
+            </div>
+            )}
+          </div>
+        </div>
+        <div className="clusterCharts bg-[#071524] text-slate-100 p-4 space-y-4">
           {/* Plot 1: LISA Frequency-Domain Characteristic Strain & Harmonics */}
-          <div className="space-y-1.5">
+          <div className="frequencyPlot space-y-1.5">
             <div className="flex items-center justify-between text-[10px] font-mono text-slate-300">
               <span>
                 LISA Sensitivity Curve &amp; Multi-Harmonic Chirp
@@ -1664,7 +1725,7 @@ export default function GlobularClusterSimulation({
           </div>
 
           {/* Plot 2: 2-Year LISA Time-Domain Strain h_alpha(t) */}
-          <div className="space-y-1.5">
+          <div className="timePlot space-y-1.5">
             <div className="flex items-center justify-between text-[10px] font-mono text-slate-300">
               <span>
                 2-Year Orbital Doppler Modulation h(t)
@@ -1731,153 +1792,61 @@ export default function GlobularClusterSimulation({
             </div>
           </div>
 
-          {/* Selectable Compact Binary Catalog (Table 6-1 & Table 6-2 Standard Sirens) */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-[10px] font-mono text-slate-300">
-              <span>Inspect a Pinpointed Binary System:</span>
-              <span className="text-sky-300">
-                17 Standard Sirens (ΔV ≤ 1 Mpc³)
-              </span>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5">
-              {GC_RESEARCH_FINDINGS.sampleSystems.map((sys, idx) => (
-                <button
-                  key={sys.id}
-                  onClick={() => setSelectedSystemIdx(idx)}
-                  className={`px-2 py-1 rounded text-[10px] font-mono transition cursor-pointer border ${
-                    selectedSystemIdx === idx
-                      ? "bg-[#2980b9] border-white text-white font-semibold"
-                      : "bg-[#0c2138] border-sky-900 text-slate-300 hover:border-[#1DAEDF]"
-                  }`}
-                >
-                  {sys.pgc.split(" (")[0]}
-                </button>
-              ))}
-            </div>
-
-            <div className="p-2.5 rounded-lg bg-[#0c2138]/90 border border-sky-800/70 text-[11px] font-mono space-y-1">
-              <div className="flex flex-wrap items-center justify-between gap-1 text-sky-200">
-                <strong className="text-white">{activeSystem.pgc}</strong>
-                <span>D = {activeSystem.distanceMpc} Mpc</span>
-              </div>
-              <div className="text-[10px] text-slate-300 flex flex-wrap gap-x-3 gap-y-0.5">
-                <span>
-                  M₁={activeSystem.m1Solar} M☉, M₂={activeSystem.m2Solar} M☉
-                </span>
-                <span>ℳ_c={activeSystem.chirpMassSolar} M☉</span>
-                <span>e={activeSystem.eccentricity}</span>
-                <span className="text-amber-300">
-                  ΔV={activeSystem.errorVolumeMpc3} Mpc³
-                </span>
-              </div>
-              <p className="text-[10px] text-slate-300 font-sans pt-0.5">
-                {activeSystem.note}
-              </p>
-            </div>
-          </div>
-
-          {/* Research objective: what the simulation is for, bound to the
-              system currently selected above. */}
-          <div className="rounded-lg border border-[#1DAEDF]/35 bg-[#0b2034]/70">
-            <button
-              onClick={() => setObjectiveOpen((o) => !o)}
-              aria-expanded={objectiveOpen}
-              className="w-full flex items-center justify-between gap-2 p-3 text-left cursor-pointer hover:bg-[#0d2642]/50 transition"
-            >
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#1DAEDF] font-semibold">
-                Research Objective
-              </span>
-              <span className="flex items-center gap-2 min-w-0">
-                <span className="text-[10px] font-mono text-slate-400 truncate hidden sm:inline">
-                  Use dynamically formed BBHs as unperturbed standard sirens
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="text-[11px] font-mono text-sky-300 shrink-0"
-                >
-                  {objectiveOpen ? "\u25be" : "\u25b8"}
-                </span>
-              </span>
-            </button>
-
-            {objectiveOpen && (
-            <div className="px-3 pb-3 space-y-2.5">
-
-            <ol className="space-y-2">
-              <li className="flex gap-2.5">
-                <span className="font-mono text-[10px] text-[#1DAEDF] pt-0.5 shrink-0">
-                  01
-                </span>
-                <p className="text-[11px] font-sans leading-relaxed text-slate-300">
-                  <strong className="text-white">
-                    Dynamically formed.
-                  </strong>{" "}
-                  Three-body encounters in a cluster core pair black holes — a
-                  channel no other environment produces.{" "}
-                  {activeSystem.eccentricity > 0.05 ? (
-                    <>
-                      The orbit still carries the fingerprint: e ={" "}
-                      <span className="text-amber-300">
-                        {activeSystem.eccentricity}
-                      </span>
-                      , against the near-zero eccentricity of a field binary.
-                    </>
-                  ) : (
-                    <>
-                      Its orbit has since circularised (e = 0), which is
-                      exactly why eccentricity alone cannot identify the
-                      channel — the ejection history has to be recovered too.
-                    </>
-                  )}
-                </p>
-              </li>
-              <li className="flex gap-2.5">
-                <span className="font-mono text-[10px] text-[#1DAEDF] pt-0.5 shrink-0">
-                  02
-                </span>
-                <p className="text-[11px] font-sans leading-relaxed text-slate-300">
-                  <strong className="text-white">Ejected, then quiet.</strong>{" "}
-                  In the halo the binary&rsquo;s orbital clock and waveform are
-                  set by the binary alone: no accretion, no dense cluster
-                  environment. The distance is read from the waveform, so the
-                  local Galactic potential does not bias it.
-                </p>
-              </li>
-              <li className="flex gap-2.5">
-                <span className="font-mono text-[10px] text-[#1DAEDF] pt-0.5 shrink-0">
-                  03
-                </span>
-                <p className="text-[11px] font-sans leading-relaxed text-slate-300">
-                  <strong className="text-white">Read alongside light.</strong>{" "}
-                  The counterpart supplies the host and its redshift. Each siren
-                  becomes a multi-messenger probe, and cluster-born black holes
-                  extend the tracer population that measures the halo&rsquo;s
-                  mass profile.
-                </p>
-              </li>
-            </ol>
-
-            <div className="pt-2 border-t border-sky-900/70 flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-[10px] text-slate-300">
-              <span className="text-[#1DAEDF]">This system</span>
-              <span className="text-white">{activeSystem.pgc}</span>
-              <span>
-                M₁={activeSystem.m1Solar} + M₂={activeSystem.m2Solar} M☉
-              </span>
-              <span>D={activeSystem.distanceMpc} Mpc</span>
-              <span>ΔV={activeSystem.errorVolumeMpc3} Mpc³</span>
-              <span>SNR(2 yr)={activeSystem.snr2Yr}</span>
-            </div>
-            </div>
-            )}
-          </div>
         </div>
       </div>
 
+      <div className="clusterSource bg-[#071524] text-slate-100">
+          {showReadout ? (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#1DAEDF] font-semibold">
+                  LISA Space Interferometer Readout
+                </span>
+                {onOpenEssay ? (
+                  <button
+                    onClick={() =>
+                      onOpenEssay(
+                        "/articles/research/astrophysics-bbh-dissertation.html"
+                      )
+                    }
+                    className="text-[10px] font-mono text-sky-300 hover:text-white underline underline-offset-4 cursor-pointer"
+                  >
+                    Read full essay &rarr;
+                  </button>
+                ) : (
+                  <a
+                    href="/articles/research/astrophysics-bbh-dissertation.html"
+                    className="text-[10px] font-mono text-sky-300 hover:text-white underline underline-offset-4"
+                  >
+                    Read full essay &rarr;
+                  </a>
+                )}
+              </div>
+
+              <div className="p-3 rounded-xl bg-[#0c2138] border border-sky-800/80 space-y-1.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="text-[11px] font-mono text-slate-300">
+                    Local Universe BBH Merger Rate:
+                  </span>
+                  <span className="text-sm sm:text-base font-mono font-bold text-amber-300">
+                    &eta; &asymp; 587 Gpc&#8315;&sup3; yr&#8315;&sup1;
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-300 leading-relaxed">
+                  Synthesized across{" "}
+                  <strong className="text-white">662,772 globular clusters</strong>{" "}
+                  in <strong className="text-white">8,946 galaxies</strong>{" "}
+                  within 30 Mpc (3,240 MOCCA supercomputer runs; 17.88M
+                  inspiralling BBHs; 17 LISA standard sirens).
+                </p>
+              </div>
+            </div>
+          ) : null}
+      </div>
       {/* Caption */}
       <figcaption className="px-4 py-2.5 bg-[#061220] border-t border-sky-900/60 text-[11px] text-slate-300 flex flex-wrap items-center justify-between gap-2">
         <span>
-          Left: 1,650-star cluster whose colour, luminosity, radius and lifetime follow MESA-based stellar-evolution relations (Eker et al. 2018), evolving under gravitational relaxation and mass segregation. Right: LISA space-interferometer strain and standard-siren localization from my 2018 doctoral catalog.
+          Illustration: 1,650-star cluster whose colour, luminosity, radius and lifetime follow MESA-based stellar-evolution relations (Eker et al. 2018), evolving under gravitational relaxation and mass segregation. LISA space-interferometer strain and standard-siren localization from my 2018 doctoral catalog.
         </span>
         <a
           href="/pdfs/main.pdf"

@@ -1,13 +1,30 @@
 # Hello, new world.
 
-The question behind the opening is how someone who rushes to explain an idea might find somebody else wondering about it. The English and Chinese paragraphs share an index. The text draws on Domi’s draft and his earlier [Hello World!](../articles/substack/hello-world.md). The text-only reading pace is estimated. The 69-second English narration adapts the essay for speech. The first 14 lines use a local Qwen3-TTS voice clone based on Domi’s own recording. The last line comes from the recording itself. The button and player disclose the clone. The 15 captions in green-app/src/data/voiceNote.ts follow the audio clock independently of the bilingual essay.
+The question behind the opening is how someone who rushes to explain an idea might find somebody else wondering about it. The full English and Chinese letters have paired paragraphs. The English guide uses a shorter spoken adaptation. The text draws on Domi’s draft and his earlier [Hello World!](../articles/substack/hello-world.md). The text-only reading pace is estimated. The 69-second English narration adapts the essay for speech. The first 14 lines use a local Qwen3-TTS voice clone based on Domi’s own recording. The last line comes from the recording itself. The player discloses the clone before playback. The 15 captions in green-app/src/data/voiceNote.ts follow the audio clock independently of the bilingual essay.
 
 ## Design decisions
 
 - [Derek Sivers](https://sive.rs/) gives readers a short introduction with direct routes into his writing. [Bruno Simon](https://bruno-simon.com/) makes exploration itself part of his portfolio. The letter can be skipped from the first screen, and the visual map has an equivalent linked index.
 - [Next.js static export](https://nextjs.org/docs/app/guides/static-exports) keeps both complete letters available as HTML. The existing archive and section links stay in place.
-- [D3 tidy trees](https://d3js.org/d3-hierarchy/tree) suit a nested hierarchy. Here a project and its write-up can point to the same page. The map merges those entries by local URL and separates three types of work vertically. Each matching item gets an equal angular interval on its layer. Apparent size indicates depth only. Search and rotation recompute the projection.
-- [React Three Fiber’s on-demand rendering guidance](https://r3f.docs.pmnd.rs/advanced/scaling-performance) informed the decision to avoid a continuous render loop. Three.js rotates 3D coordinates and SVG renders the links. The opening drawing varies with paragraph number. It is ornamental and represents no measured signal.
+## What changed after review
+
+I treated three spare rings as evidence of minimalism. That was a mistake. The rings told a visitor the format of a work before giving them a reason to open it. The present design puts a question between the map and each subject.
+
+- The [Smithsonian account of Arata Isozaki’s exhibition on ma](https://www.si.edu/exhibitions/ma-spacetime-japan-event-event-exhib-5197) treats space and time together. Here the pause around the active line and the interval before the next one play related roles.
+- [Kenya Hara on MUJI](https://www.muji.com/my/flagship/huaihai755/archive/hara.html) describes how an open image can leave room for the viewer. We carry the same landscape from the letter into the index, where it gains a navigational purpose.
+- [Naoto Fukasawa’s account of Without Thought](https://naotofukasawa.com/about/) starts with everyday behaviour. A reader’s first scroll interrupts the voice. A reader has to choose to resume.
+
+These are design interpretations. The mountain imagery is our own choice. Three.js projects four ridges at different depths. Each work has one primary topic and each point opens its local destination. Projects sharing a URL with an essay appear once. Height and depth carry no score. The astrophysical simulation has its own scene and time scale.
+
+At 1366 × 768 the old full-screen sidebar offered 269 pixels for 904 pixels of content. Separate catalogue and chart columns allow the plots to share the scene’s height. Keep scientific notes available below. Measure the bottom edge of both charts on both routes whenever changing the header.
+
+## Review and learning
+
+[Try three predictions](reading-the-landscape.html). The automated counterpart is [the browser check](../green-app/tests/openingInteraction.mjs). Serve the root export locally with byte range support and run it with Node from green-app. Set SITE_URL and CHROME_PATH for another address or browser installation.
+
+**Did the circle expand, or did the task merely complete?** It expanded. The earlier review considered visual sparseness. We can now test who controls the pace and whether two changing signals can be compared without switching views. The browser checks cover interruption, caption fit, linked topics and chart bounds.
+
+**djdj** My hypothesis is that four questions help a newcomer choose a path. Can Domi find the person or idea he hopes a visitor will discover, without first knowing the content format?
 
 ## Cutover
 
