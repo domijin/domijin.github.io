@@ -1,6 +1,6 @@
 # Hello, new world.
 
-The question behind the opening is how someone who rushes to explain an idea might find somebody else wondering about it. The English and Chinese paragraphs share an index. The text draws on Domi’s draft and his earlier [Hello World!](../articles/substack/hello-world.md). The text-only reading pace is estimated. The optional English voice note uses Domi’s own recording with long pauses shortened, a high-pass filter and loudness normalisation. Its lightly edited captions follow the audio clock independently of the bilingual essay.
+The question behind the opening is how someone who rushes to explain an idea might find somebody else wondering about it. The English and Chinese paragraphs share an index. The text draws on Domi’s draft and his earlier [Hello World!](../articles/substack/hello-world.md). The text-only reading pace is estimated. The 69-second English narration adapts the essay for speech. The first 14 lines use a local Qwen3-TTS voice clone based on Domi’s own recording. The last line comes from the recording itself. The button and player disclose the clone. The 15 captions in green-app/src/data/voiceNote.ts follow the audio clock independently of the bilingual essay.
 
 ## Design decisions
 

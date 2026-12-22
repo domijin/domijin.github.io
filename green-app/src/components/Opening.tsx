@@ -216,9 +216,9 @@ export default function Opening() {
               <audio
                 controls
                 preload="none"
-                aria-label="Domi’s English voice note"
+                aria-label="English narration using Domi’s AI-cloned voice"
                 ref={player}
-                src="/audio/hello-new-world.mp3"
+                src="/audio/hello-new-world-narration.mp3"
                 onTimeUpdate={(e) => syncVoice(e.currentTarget)}
                 onSeeked={(e) => syncVoice(e.currentTarget)}
                 onPlaying={() => setFailed(false)}
@@ -227,7 +227,7 @@ export default function Opening() {
               <small role="status">
                 {failed
                   ? "Playback failed. Try the player again or read the letter."
-                  : "English voice note · Shortened pauses · Lightly edited captions"}
+                  : "AI clone of my voice · The last line is my original recording."}
               </small>
             </div>
             {!listening && (
@@ -283,7 +283,8 @@ export default function Opening() {
                   "← Back to the edited letter"
                 ) : (
                   <>
-                    <Headphones size={16} /> Listen to my voice note · 7:58
+                    <Headphones size={16} /> Listen · AI clone of my voice ·
+                    1:09
                   </>
                 )}
               </button>
