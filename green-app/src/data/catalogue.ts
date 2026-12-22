@@ -226,16 +226,16 @@ export const TERRITORIES: Territory[] = [
       zh: "十年之后，还有什么应该留在这儿？",
     },
     lede: {
-      en: "The older pages, the film index, the project portfolio and the public case studies — kept, reachable and honestly labelled.",
-      zh: "旧页面、影像索引、项目集锦与公开案例——留着、能找到，并且如实标注。",
+      en: "I keep old pages, films and projects here so I can return to the questions that started them.",
+      zh: "我把旧网页、影像和项目留在这里，好随时回头看看，当初是哪些问题让我动了手。",
     },
     narrative: {
       scale: "archive",
       kicker: "06 · Archive Scale · 2008 – Present",
       title: "What Should Still Be Here in Ten Years",
       subtitle:
-        "The older pages, the film index, the project portfolio and a public case study of a reconciliation tool — kept, reachable, and labelled with the stage each one is actually at.",
-      period: "2008 – Present · Older Writing, Archives & Public Case Studies",
+        "Older writing, the film index and the project portfolio.",
+      period: "2008 – Present · Older Writing, Films & Projects",
     },
   },
 ];
@@ -278,9 +278,9 @@ const ALL: Discoverability = {
   index: true,
 };
 
-/** Flags for a page that stays reachable but is kept out of the index. */
+/** Archive-only discovery does not impose a robots directive. */
 function reachable(over: Partial<Discoverability> = {}): Discoverability {
-  return { ...ALL, sitemap: false, llms: false, agent: false, index: false, ...over };
+  return { ...ALL, sitemap: false, llms: false, agent: false, index: true, ...over };
 }
 
 /**
@@ -971,11 +971,11 @@ const otherEntries: CatalogueEntry[] = [
     stage: "archive",
     territory: "things-worth-preserving",
     summary:
-      "An unofficial subscription site for recorded talks, kept as it stands. Its comment pages are reachable from the site itself.",
+      "An unofficial, subscribable version of HackerTube.",
     summaryZh:
-      "一个非官方的演讲录像订阅站，按原样保留。站内可直接到达它的评论页。",
-    keywords: "HackerTube talks subscription archive videos",
-    discoverability: kept(),
+      "HackerTube 可订阅版（非官方）。",
+    keywords: "HackerTube subscription archive videos",
+    discoverability: kept({ index: true }),
   }),
   entry({
     id: "hackertube-comments",
@@ -986,11 +986,11 @@ const otherEntries: CatalogueEntry[] = [
     stage: "archive",
     territory: "things-worth-preserving",
     summary:
-      "The comment threads that sit under the HackerTube recordings, reachable from the site itself.",
+      "The HackerTube comments page.",
     summaryZh:
-      "HackerTube 录像下的评论帖，可从站内到达。",
+      "HackerTube 评论页。",
     keywords: "HackerTube comments threads",
-    discoverability: kept(),
+    discoverability: kept({ index: true }),
   }),
   entry({
     id: "soar-finance",
@@ -999,12 +999,12 @@ const otherEntries: CatalogueEntry[] = [
     titleZh: "SOAR Finance：每月捐赠对账案例",
     kind: "project",
     stage: "public-case-study",
-    territory: "things-worth-preserving",
+    territory: "working-together",
     summary:
       "A public case study of a working prototype: reconciling a month of donations against payment and deposit exports, answering a check-date question against the evidence, freezing a workbook on approval, and recording an external staging result by hand. The example on the page runs on synthetic figures.",
     summaryZh:
       "一份工作原型的公开案例：把一个月的捐赠与付款、存款导出逐笔对账，根据证据回答「核对到哪一天」的问题，审批后冻结工作簿，并手工记录一次外部预演的结果。页面上的示例用的是合成数字。",
-    keywords: "SOAR Finance reconciliation donations payments deposits exports case study",
+    keywords: "SOAR Finance soar.domij.info reconciliation donations payments deposits exports case study",
     discoverability: { ...ALL },
   }),
   entry({
@@ -1014,14 +1014,14 @@ const otherEntries: CatalogueEntry[] = [
     title: "SOAR Finance (sign-in)",
     kind: "live-app",
     stage: "live-service",
-    territory: "things-worth-preserving",
+    territory: "working-together",
     summary:
       "The live SOAR Finance application. It opens at a sign-in page; no account details are reproduced here.",
     summaryZh:
       "SOAR Finance 的线上应用。打开即为登录页；本站不复现任何账户信息。",
     keywords: "SOAR Finance application sign in login",
     // A sign-in destination: reachable, but not advertised as a public page.
-    discoverability: reachable({ map: false }),
+    discoverability: reachable({ map: false, archive: false, index: false }),
   }),
   entry({
     id: "about-page",
@@ -1382,16 +1382,16 @@ export function catalogueFor(
   return CATALOGUE.filter((e) => e.discoverability[flag]);
 }
 
-/** The URL as a browser should follow it. */
-export function entryHref(entry: CatalogueEntry): string {
-  return entry.external ? entry.url : entry.url;
-}
-
 /** The absolute URL, for sitemaps and machine-readable files. */
 export function absoluteUrl(pathOrUrl: string): string {
   if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
   if (pathOrUrl === "/") return "https://domij.info/";
   return "https://domij.info" + pathOrUrl;
+}
+
+/** Preserve the chosen language for the bilingual case study. */
+export function entryHref(entry: CatalogueEntry, zh = false): string {
+  return zh && entry.id === "soar-finance" ? entry.url + "?lang=zh" : entry.url;
 }
 
 /** The title in the language a visitor asked for. */

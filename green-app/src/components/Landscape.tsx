@@ -4,9 +4,7 @@ import { PerspectiveCamera, Vector3 } from "three";
 // The ridges frame the letter and carry the map. The geometry is decorative.
 // Only the marks on the paths encode quantities, one per work.
 //
-// The number of ridges follows the number of territories in the catalogue,
-// so the landscape grows with the map rather than being pinned to a count
-// written into this file.
+// The map draws one ridge per territory, cycling through six peak positions.
 const INK = [
   "#b7d5df",
   "#93b9c8",
@@ -93,10 +91,10 @@ export default function Landscape({
       c.fill();
       const ridges = counts ? counts.length : 4;
       for (let k = 0; k < ridges; k++) {
-        const z = k * 0.9;
+        const z = k * Math.min(0.9, 4.5 / Math.max(1, ridges - 1));
         // The ridges are spread evenly so that adding one does not push the
         // last of them off the bottom of the frame.
-        const base = counts ? 0.2 + (k * 0.56) / (ridges - 1) : 0.56 + k * 0.14;
+        const base = counts ? 0.2 + (k * 0.56) / Math.max(1, ridges - 1) : 0.56 + k * 0.14;
         const peak = PEAKS[k % PEAKS.length];
         const line = (u: number, fold: number) => {
           const distance = u - peak;
@@ -107,11 +105,11 @@ export default function Landscape({
             0.002 * Math.sin(397 * u);
           const rise =
             Math.exp(-Math.abs(distance) * (counts ? 6 : 4)) *
-            (counts ? 0.13 : 0.23);
+            (counts ? 0.085 : 0.23);
           const y =
             base -
             rise +
-            rough +
+            rough * (counts ? 0.55 : 1) +
             (counts ? 0 : Math.max(0, 0.62 - u) * 0.6) +
             fold * 0.012;
           const scale = (6 - z) * 2 * Math.tan(Math.PI / 9);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import {
   CATALOGUE,
@@ -10,6 +10,7 @@ import {
   TerritoryId,
   entrySummary,
   entryTitle,
+  entryHref,
   searchText,
 } from "@/data/catalogue";
 
@@ -20,6 +21,12 @@ import {
 // from a proposal.
 export default function CatalogueArchive() {
   const [zh, setZh] = useState(false);
+  useEffect(() => {
+    setZh(new URLSearchParams(location.search).get("lang") === "zh");
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = zh ? "zh-CN" : "en-GB";
+  }, [zh]);
   const [query, setQuery] = useState("");
   const [territory, setTerritory] = useState<TerritoryId | "all">("all");
   const [kind, setKind] = useState<string>("all");
@@ -28,6 +35,7 @@ export default function CatalogueArchive() {
   const matches = useMemo(
     () =>
       CATALOGUE.filter((e) => {
+        if (!e.discoverability.archive) return false;
         if (territory !== "all" && e.territory !== territory) return false;
         if (kind !== "all" && e.kind !== kind) return false;
         if (q && !searchText(e).includes(q)) return false;
@@ -46,7 +54,7 @@ export default function CatalogueArchive() {
   );
 
   const kinds = useMemo(() => {
-    const used = new Set(CATALOGUE.map((e) => e.kind));
+    const used = new Set(CATALOGUE.filter((e) => e.discoverability.archive).map((e) => e.kind));
     return (Object.keys(KINDS) as (keyof typeof KINDS)[]).filter((k) =>
       used.has(k),
     );
@@ -58,7 +66,7 @@ export default function CatalogueArchive() {
         <a className="moniker" href="/">
           Domi Jin
         </a>
-        <a href="/#map">{zh ? "地图" : "Map"}</a>
+        <a href={zh ? "/?lang=zh#map" : "/#map"}>{zh ? "地图" : "Map"}</a>
         <a href="/">{zh ? "首页" : "Home"}</a>
         <div className="languages">
           {["EN", "中文"].map((name, i) => (
@@ -87,8 +95,8 @@ export default function CatalogueArchive() {
         </h1>
         <p>
           {zh
-            ? "本站的每一篇文章、每一次互动研究、每一个项目与每一页旧文，都列在这里，并标注了它所处的阶段。列在这里不代表已发表：工作草稿、拟议的方案与研究成果是分开的。"
-            : "Every essay, interactive study, project and older page held on this site is listed here, with the stage it is at. Being listed is not the same as being published: working drafts, proposed protocols and research results are kept apart."}
+            ? "在这里搜我的文章、项目和互动研究。每一项都标明了我做到了哪一步。"
+            : "Search my writing, projects and interactive studies. Each entry tells you how far I got."}
         </p>
       </header>
 
@@ -158,7 +166,7 @@ export default function CatalogueArchive() {
             {group.entries.map((e) => (
               <li key={e.id}>
                 <a
-                  href={e.url}
+                  href={entryHref(e, zh)}
                   {...(e.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
@@ -169,7 +177,7 @@ export default function CatalogueArchive() {
                       {STAGES[e.stage][zh ? "zh" : "en"]}
                       {e.date ? " · " + e.date : ""}
                       {!e.discoverability.index
-                        ? " · " + (zh ? "不收录于索引" : "kept, not indexed")
+                        ? " · " + (zh ? "已设置 noindex" : "noindex")
                         : ""}
                     </small>
                     <span className="archiveTitle">{entryTitle(e, zh)}</span>

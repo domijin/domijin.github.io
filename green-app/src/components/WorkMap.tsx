@@ -8,6 +8,7 @@ import {
   CatalogueEntry,
   entrySummary,
   entryTitle,
+  entryHref,
   searchText,
 } from "@/data/catalogue";
 import Landscape from "./Landscape";
@@ -32,8 +33,13 @@ export default function WorkMap({ zh }: { zh: boolean }) {
     [q],
   );
   const groups = useMemo(
-    () => TERRITORIES.map((t) => matches.filter((m) => m.territory === t.id)),
-    [matches],
+    () => TERRITORIES.map((t) =>
+      matches.filter((m) => m.territory === t.id).map((m) => ({
+        url: entryHref(m, zh),
+        title: entryTitle(m, zh),
+      })),
+    ),
+    [matches, zh],
   );
   const counts = groups.map((g) => g.length);
   const territory = active >= 0 ? TERRITORIES[active] : null;
@@ -89,8 +95,8 @@ export default function WorkMap({ zh }: { zh: boolean }) {
         ) : (
           <p>
             {zh
-              ? "选择一条山脊。每个点代表一篇文章、一个项目或一次互动探索。"
-              : "Choose a ridge. Each point opens a piece of writing, a project or an interactive study."}
+              ? "选一条山脊，看看沿途的文章、项目和互动研究。"
+              : "Choose a ridge to browse the writing, projects and interactive studies along it."}
           </p>
         )}
         <label>
@@ -112,7 +118,7 @@ export default function WorkMap({ zh }: { zh: boolean }) {
             .map((m) => (
               <a
                 key={m.id}
-                href={m.url}
+                href={entryHref(m, zh)}
                 title={entrySummary(m, zh)}
                 {...(m.external
                   ? { target: "_blank", rel: "noopener noreferrer" }
@@ -143,7 +149,7 @@ export default function WorkMap({ zh }: { zh: boolean }) {
         <nav>
           <a href="#letter">↑ {zh ? "开场信" : "Letter"}</a>
           <a href="#story">{zh ? "关于我" : "About me"} ↓</a>
-          <a href="/archive/">{zh ? "可搜索存档" : "Searchable archive"} ↗</a>
+          <a href={zh ? "/archive/?lang=zh" : "/archive/"}>{zh ? "可搜索存档" : "Searchable archive"} ↗</a>
         </nav>
       </div>
     </section>

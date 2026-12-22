@@ -75,13 +75,12 @@ Each entry carries six flags, and they are decided separately:
 - `agent` — carried in `agent-context.json`.
 - `index` — the page itself may be indexed.
 
-Two invariants hold and are checked by the test suite. Anything in the
-sitemap is indexable, because offering a `noindex` URL to a crawler
-contradicts itself. Anything marked `index: false` is either absent from the
-sitemap or absent from the crawler-facing files, so a reader and a crawler are
-never told different things about the same page.
+Only indexable local pages can enter the XML sitemap. Omitting a page from
+that file leaves its existing robots directives alone. The searchable archive
+itself requests noindex. The two agent text files and the structured profile
+honour their own visibility flags.
 
-The archive and the project portfolio are deliberately kept out of the index
+The PSA film index and the project portfolio are deliberately kept out of the index
 while staying on the map and in the archive. The PSA Archive carries its
 rights status with it, including the films whose licensing has not been
 confirmed.
@@ -110,8 +109,8 @@ practice workbook on approval, and records an external staging result by
 hand.
 
 Everything on that page is synthetic. The references, dates, amounts, donors
-and the practice itself are invented for the demonstration, and the page says
+and the workbook layout are invented for the demonstration, and the page says
 so in the same words as the catalogue entry. No private data, credential,
 account detail or internal repository is shown. The live application at
 `https://soar.domij.info/` opens at a sign-in page; that destination is
-listed as reachable but is not offered as a page to index, because it is one.
+linked from the public case study only. The choice of payment or deposit date is illustrative.

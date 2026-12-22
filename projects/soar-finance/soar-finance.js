@@ -1,7 +1,7 @@
 /* SOAR Finance — public case study.
  *
  * The example below is synthetic. The references, dates, payers, amounts and
- * the practice itself are invented for this page; nothing here reproduces a
+ * the workbook layout are invented for this page; nothing here reproduces a
  * real reconciliation, and no figure on this page is a measured result.
  */
 (function () {
@@ -43,7 +43,7 @@
   var CLOSING_MONTH = "2026-03";
 
   var state = {
-    lang: "en",
+    lang: new URLSearchParams(location.search).get("lang") === "zh" ? "zh" : "en",
     checkDate: 31,
     rule: "unset",
     approved: false,
@@ -71,6 +71,7 @@
   }
 
   function shortDate(iso) {
+    if (state.lang === "zh") return iso.slice(0, 4) + " 年 " + monthName(iso) + " " + day(iso) + " 日";
     return day(iso) + " " + monthName(iso) + " " + iso.slice(0, 4);
   }
 
@@ -88,14 +89,14 @@
   // Each row is judged twice: once by the date the donor paid, once by the
   // date the money arrived. Where the two answers differ the row needs a
   // reviewer, and the tool does not settle it.
+  function inReviewPeriod(iso) {
+    return month(iso) === CLOSING_MONTH && day(iso) <= state.checkDate;
+  }
+
   function classify(payment) {
     var deposit = depositFor(payment.ref);
-    var byPayment =
-      month(payment.paid) === CLOSING_MONTH && day(payment.paid) <= state.checkDate;
-    var byDeposit =
-      deposit !== null &&
-      month(deposit.deposited) === CLOSING_MONTH &&
-      day(deposit.deposited) <= state.checkDate;
+    var byPayment = inReviewPeriod(payment.paid);
+    var byDeposit = deposit !== null && inReviewPeriod(deposit.deposited);
     var status;
     if (byPayment === byDeposit) {
       status = byPayment ? "counted" : "open";
@@ -139,7 +140,7 @@
     });
     var deposited = 0;
     DEPOSITS.forEach(function (d) {
-      if (day(d.deposited) <= state.checkDate) deposited += d.amount;
+      if (inReviewPeriod(d.deposited)) deposited += d.amount;
     });
     return {
       counted: counted,
@@ -181,7 +182,7 @@
   function renderDeposits() {
     var body = el("deposits").querySelector("tbody");
     body.innerHTML = DEPOSITS.map(function (d) {
-      var arrived = day(d.deposited) <= state.checkDate;
+      var arrived = inReviewPeriod(d.deposited);
       return (
         "<tr><td class=\"ref\">" + d.ref + "</td><td>" + shortDate(d.deposited) +
         "</td><td class=\"num\">" + money(d.amount) + "</td><td>" +
@@ -203,8 +204,8 @@
     if (s.review > 0) {
       note = t(
         s.review +
-          " row(s) still need a decision. The tool will not total the month until a reviewer has settled them against the evidence shown below.",
-        "还有 " + s.review + " 行需要决定。在复核者依据下方证据逐行确认之前，工具不会给出本月合计。"
+          " unresolved. The total includes only confirmed rows.",
+        "还有 " + s.review + " 行待确认。合计仅包含已确认的记录。"
       );
     } else {
       var gap = s.deposited - s.countedAmount;
@@ -215,14 +216,14 @@
           money(s.deposited) +
           " deposited by the check date — a difference of " +
           money(Math.abs(gap)) +
-          ". That is the cost of the rule, not an error: the two dates put different rows on either side of it.",
+          ".",
         "计入 " +
           money(s.countedAmount) +
-          "，基准日前到账 " +
+          "，截至当日到账 " +
           money(s.deposited) +
           "，差额 " +
           money(Math.abs(gap)) +
-          "。这是规则的代价，而不是错误：两个日期把不同的行分到了两边。"
+          "。"
       );
     }
     el("outcome-note").textContent = note;
@@ -303,8 +304,8 @@
       text.textContent = t(
         "Approved by the reviewer at " +
           state.approvedAt +
-          ". The rows and totals below are frozen.",
-        "复核者已于 " + state.approvedAt + " 批准。下面的行与合计已冻结。"
+          ". The rows and totals are frozen.",
+        "复核者已于 " + state.approvedAt + " 批准。记录和合计已锁定。"
       );
       el("frozen").hidden = false;
     } else {
@@ -315,7 +316,7 @@
           : "Nothing is in dispute. Approving freezes the practice workbook for this month.",
         s.review > 0
           ? "还有 " + s.review + " 行未确认，本月无法批准。"
-          : "没有待裁定的分歧。批准即冻结该机构本月的工作簿。"
+          : "没有待裁定的分歧。批准即冻结本月的演练工作簿。"
       );
     }
   }
@@ -330,33 +331,24 @@
       return;
     }
     record.hidden = false;
-    record.innerHTML =
-      '<span class="manual">' +
-      t("Recorded by hand", "手工记录") +
-      " · " +
-      state.recorded.at +
-      "</span>" +
-      "<span><strong>" +
-      state.recorded.ref +
-      "</strong> — " +
-      state.recorded.note +
-      "</span>" +
-      "<span>" +
-      t("Entered by", "录入人") +
-      ": " +
-      state.recorded.by +
-      "</span>" +
-      '<span>' +
-      t(
-        "This record was typed in by a person. The tool did not run the staging step and cannot verify the reference.",
-        "这条记录由人手写录入。工具没有执行预演，也无法核验这个编号。"
-      ) +
-      "</span>";
+    function line(value) {
+      var span = document.createElement("span");
+      span.textContent = value;
+      return span;
+    }
+    var heading = line(t("Recorded by hand", "手工记录") + " · " + state.recorded.at);
+    heading.className = "manual";
+    record.replaceChildren(
+      heading,
+      line(state.recorded.ref + " — " + state.recorded.note),
+      line(t("Entered by", "录入人") + " · " + state.recorded.by),
+      line(t("This example does not run or verify an import.", "本示例不会执行或核验导入。"))
+    );
   }
 
   function render() {
     el("check-date-out").textContent =
-      state.checkDate + " " + monthName("2026-03") + " 2026";
+      shortDate(CLOSING_MONTH + "-" + String(state.checkDate).padStart(2, "0"));
     renderPayments();
     renderDeposits();
     renderOutcome();
@@ -369,6 +361,9 @@
 
   function applyLanguage() {
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en-GB";
+    el("stage-by").placeholder = t("a fictional name", "虚构姓名");
+    el("stage-ref").placeholder = t("e.g. STG-0000", "例如 STG-0000");
+    el("stage-note").placeholder = t("a short note", "简短说明");
     var nodes = document.querySelectorAll("[data-en][data-zh]");
     for (var i = 0; i < nodes.length; i++) {
       nodes[i].textContent =

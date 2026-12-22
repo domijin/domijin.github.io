@@ -474,8 +474,21 @@
   opacity: 0.35;
 }
 @media (max-width: 700px) {
+  .ridgePins {
+    visibility: hidden;
+  }
+  .paths {
+    inset: 6%;
+  }
   .paths button {
-    background: linear-gradient(90deg, #eef6f5aa, transparent);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    width: min(100%, 340px);
+    align-items: center;
+    font-size: clamp(18px, 5.6vw, 23px);
+    min-height: 44px;
+    padding-inline: 8px;
+    background: linear-gradient(90deg, #eef6f57a, #eef6f5ac);
   }
   .mapLandscape::after {
     background: linear-gradient(

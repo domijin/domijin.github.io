@@ -87,6 +87,10 @@ export default function Opening() {
     observer.observe(node);
     return () => observer.disconnect();
   }, [zh, index]);
+  useEffect(() => {
+    document.documentElement.lang = zh ? "zh-CN" : "en-GB";
+  }, [zh]);
+
   function language(next: boolean) {
     if (next === zh) return;
     pause();

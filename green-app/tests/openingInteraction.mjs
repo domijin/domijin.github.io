@@ -138,12 +138,12 @@ try {
     );
   }
 
-  // The searchable archive lists the whole catalogue and can be filtered.
+  // The searchable archive lists entries marked for the archive and can be filtered.
   await p.setViewport({ width: 1366, height: 900 });
   await p.goto(base + "/archive/");
   await p.waitForSelector(".archiveList a");
   const archived = await p.$$eval(".archiveList a", (els) => els.length);
-  assert.equal(archived, CATALOGUE.length);
+  assert.equal(archived, CATALOGUE.filter(e => e.discoverability.archive).length);
   await p.select("#archive-territory", "learning");
   await p.waitForFunction(
     (n) => document.querySelectorAll(".archiveList a").length === n,
@@ -159,6 +159,38 @@ try {
   await p.waitForSelector(".archiveWrap[lang=zh-CN]");
   await p.click(".archiveNav .languages button:first-child");
   console.log("archive: listing, filters and language passed");
+
+  for (const width of [1366, 320]) {
+    await p.setViewport({ width, height: 844 });
+    await p.goto(base + "/projects/soar-finance/");
+    assert.ok(await p.$eval("#approve", e => e.disabled));
+    for (const [date, expected] of [[2, "0.00"], [3, "195.00"], [31, "520.00"]]) {
+      await p.$eval("#check-date", (e, day) => {
+        e.value = day;
+        e.dispatchEvent(new Event("input"));
+      }, date);
+      assert.equal(await p.$eval("#stat-deposited", e => e.textContent), expected);
+    }
+    assert.match(await p.$eval("#deposits tbody tr:last-child", e => e.textContent), /after the check date/);
+    for (const [rule, amount] of [["payment", "475.00"], ["deposit", "520.00"]]) {
+      await p.click('[data-rule="' + rule + '"]');
+      assert.equal(await p.$eval("#stat-total", e => e.textContent), amount);
+    }
+    assert.match(await p.$eval("#outcome-note", e => e.textContent), /difference of 0[.]00/);
+    await p.click("#approve");
+    assert.ok(await p.$eval("#check-date", e => e.disabled));
+    for (const id of ["stage-by", "stage-ref", "stage-note"]) {
+      await p.type("#" + id, "<b>example</b>");
+    }
+    await p.click("#record-btn");
+    await p.click('[data-lang="zh"]');
+    assert.equal(await p.$eval("#check-date-out", e => e.textContent), "2026 年 3 月 31 日");
+    assert.ok(await p.$eval("#record", e =>
+      !e.hidden && !e.querySelector("b") && e.textContent.includes("<b>example</b>") &&
+      e.textContent.includes("手工记录")));
+    assert.ok(await p.$eval("#example", e => e.scrollWidth <= e.clientWidth));
+    console.log(width, "SOAR Finance review, freeze and manual record passed");
+  }
 
   for (const route of ["/#gc-simulation", "/cluster/"]) {
     await p.setViewport({ width: 1440, height: 900 });

@@ -155,7 +155,15 @@ test("a page kept out of the index is not offered to a crawler", () => {
   }
 });
 
-test("the archive, the portfolio and the film index are kept, not indexed", () => {
+test("local noindex flags match robots directives and stay out of XML", () => {
+  for (const e of CATALOGUE.filter(e => !e.external && !e.discoverability.index)) {
+    const html = readFileSync(join(root, e.url, e.url.endsWith("/") ? "index.html" : ""), "utf8");
+    assert.match(html, /<meta[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i);
+    assert.equal(e.discoverability.sitemap, false);
+  }
+});
+
+test("the portfolio and film index remain on the map", () => {
   const byUrl = (url) => CATALOGUE.find((e) => e.url === url);
   for (const url of ["/psa-videos/", "/projects/"]) {
     const entry = byUrl(url);
@@ -186,12 +194,18 @@ test("the SOAR case study claims no result and keeps private things out", () => 
   assert.ok(app);
   assert.equal(app.discoverability.index, false);
   assert.equal(app.discoverability.map, false);
+  assert.equal(app.discoverability.archive, false);
+  assert.equal(soar.territory, "working-together");
+  for (const file of [llms, llmsFull, agentContext]) {
+    assert.ok(file.includes(soar.url));
+    assert.ok(!file.includes(app.url));
+  }
 });
 
-test("the agent context carries the whole catalogue", () => {
+test("the agent context respects catalogue visibility", () => {
   const parsed = JSON.parse(agentContext);
   assert.ok(parsed.catalogue, "agent-context.json has no catalogue");
-  assert.equal(parsed.catalogue.entries.length, CATALOGUE.length);
+  assert.deepEqual(parsed.catalogue.entries.map(e => e.id), CATALOGUE.filter(e => e.discoverability.agent).map(e => e.id));
   assert.equal(parsed.catalogue.territories.length, TERRITORIES.length);
   assert.equal(parsed.narrativeArc.chapters.length, TERRITORIES.length);
   for (const entry of parsed.catalogue.entries) {

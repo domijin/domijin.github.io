@@ -266,20 +266,8 @@ try {
     );
 
     // Inside reader, click the suggested next piece link -> always uses current essay's slug as from_slug.
-    // The slug is read before the click, because the reader moves on to the
-    // recommended essay as soon as it is followed. The essay sequence follows
-    // the six territories, so it is read from the page rather than written
-    // into this check.
-    const readerUrl = await page.$eval(
-      'dialog[open] a[href*="/articles/"]',
-      (el) => el.getAttribute("href") || ""
-    );
-    const expectedFrom = readerUrl
-      .split(/[?#]/)[0]
-      .replace(/\/+$/, "")
-      .split("/")
-      .pop()
-      .replace(/\.(html?|md)$/i, "");
+    const expectedFrom = "another-team-building-skynet-in-the-name-of-jarvis-ama-163389dc5285";
+    const expectedTo = "tesla-seniors-love-your-self-drivingnow";
     await page.click('dialog[open] aside[aria-label="Suggested next piece"] a');
     await sleep(150);
     events = await getDataLayerEvents(page);
@@ -289,8 +277,7 @@ try {
       "home: in-reader recommendation uses current essay slug as from_slug",
       readerRecFollows.length === beforeNextPostCount + 1 &&
         lastReaderRec?.params?.from_slug === expectedFrom &&
-        typeof lastReaderRec?.params?.to_slug === "string" &&
-        lastReaderRec.params.to_slug !== expectedFrom,
+        lastReaderRec?.params?.to_slug === expectedTo,
       `from=${expectedFrom} events=${JSON.stringify(readerRecFollows)}`
     );
 

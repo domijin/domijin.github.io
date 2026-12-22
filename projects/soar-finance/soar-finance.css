@@ -381,7 +381,7 @@ section {
   margin: 0 0 28px;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 18px;
   counter-reset: step;
 }
@@ -450,7 +450,7 @@ section {
 }
 .review-controls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 18px;
 }
 .control-block {
@@ -517,7 +517,7 @@ section {
 
 .review-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 18px;
 }
 .panel {
@@ -617,7 +617,7 @@ section {
 }
 .outcome-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: 18px;
 }
 .stat {
@@ -642,7 +642,7 @@ section {
 
 .review-foot {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 18px;
 }
 .decision .panel-title {
@@ -716,7 +716,7 @@ section {
 }
 .importer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 14px;
 }
 .importer-grid label {
@@ -817,3 +817,20 @@ section {
 [lang="zh-CN"] .outcome {
   font-family: var(--font-sans);
 }
+
+.review-grid figure { overflow-x: auto; }
+.panel { min-width: 0; overflow-wrap: anywhere; }
+.review, .control-block, .evidence-row, .evidence-evidence {
+  grid-template-columns: minmax(0, 1fr);
+}
+.slider-row input, .importer-grid input { min-width: 0; }
+@media (max-width: 480px) {
+  .slider-row { flex-direction: column; align-items: start; }
+  .slider-row input[type="range"] { width: 100%; flex: none; }
+  .review-grid figure { padding: 12px; }
+  .ledger { min-width: 360px; }
+}
+.evidence-head .tag { white-space: normal; }
+
+.lang-toggle button { white-space: nowrap; }
+.record[hidden] { display: none; }

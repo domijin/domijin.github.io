@@ -919,7 +919,7 @@ export default function GreenExperience() {
   };
 
   return (
-    <div className="journey min-h-screen bg-[#fcfcfd] text-slate-800 selection:bg-[#1DAEDF]/20 selection:text-[#0c4a6e] font-sans antialiased">
+    <div lang="en-GB" className="journey min-h-screen bg-[#fcfcfd] text-slate-800 selection:bg-[#1DAEDF]/20 selection:text-[#0c4a6e] font-sans antialiased">
       <Opening />
       {/* Subtle Top Reading Progress Bar (Implicit narrative flow) */}
       <div className="fixed top-0 left-0 right-0 h-0.5 bg-slate-200/50 z-50 pointer-events-none">
@@ -2345,6 +2345,13 @@ export default function GreenExperience() {
 
               <div className="space-y-3.5 text-slate-700 font-serif text-[17px] leading-[1.78]">
                 <p>
+                  One small example is <a href="/projects/soar-finance/" className="text-[#0369a1] underline underline-offset-4">SOAR Finance</a>.
+                  A donor pays in February and the bank records it in March.
+                  What does the person importing the workbook need to know
+                  about the reviewer’s decision? You can try both dates with
+                  seven invented donations.
+                </p>
+                <p>
                   Why do some teams compound curiosity into generational breakthroughs while others with ten times the capital stall? Whether comparing <em>Boeing and SpaceX</em>, studying <em>eVTOL</em> airworthiness across the US and China, or reflecting on our own responsibilities as builders, the bottleneck is rarely raw IQ. It is whether incentives reward first-principles honesty over short-term optics.
                 </p>
                 <p>
@@ -2559,22 +2566,14 @@ export default function GreenExperience() {
 
               <div className="space-y-3.5 text-slate-700 font-serif text-[17px] leading-[1.78]">
                 <p>
-                  Most of what is on this site was written once and will not be
-                  rewritten. The older pages — a note on shell commands, a reading of
-                  a manifesto, an account of an undergraduate project — are not
-                  polished, and I have not dressed them up as though they were. They
-                  are here because they are still readable, and because somebody
-                  looking for how I thought about something in 2013 will not find it
-                  anywhere else.
+                  I can still find a note I wrote about shell commands years ago.
+                  When I open it now I get two things back. One is the command.
+                  The other is a glimpse of what I found difficult then.
                 </p>
                 <p>
-                  So the labels matter more here than anywhere else on the site. A
-                  public-service film whose rights have not been confirmed says so. A
-                  sign-in page is labelled as a sign-in page. A case study built on
-                  invented figures says that the figures are invented. A reader
-                  should be able to tell from the label alone whether they are looking
-                  at a published essay, a working draft, a proposal, or a record of
-                  something that was tried once and kept for the record.
+                  What else is worth keeping? In the PSA Archive you can look up
+                  a film and check what I know about the rights to it. Some of
+                  those questions are still open.
                 </p>
               </div>
 
@@ -2585,19 +2584,14 @@ export default function GreenExperience() {
                 >
                   Open the searchable archive &rarr;
                 </a>
-                <a
-                  href="/projects/soar-finance/"
-                  className="px-4 py-2 rounded-xl border border-sky-200 text-[#2980b9] hover:bg-sky-50 font-medium transition"
-                >
-                  SOAR Finance case study &rarr;
-                </a>
+
               </div>
             </div>
 
             <div className="lg:col-span-5 space-y-3">
               <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-3">
                 <span className="text-[11px] font-mono uppercase tracking-widest text-[#2980b9] font-semibold block">
-                  Kept, with their status stated
+                  From the archive
                 </span>
                 <ul className="space-y-3 text-sm">
                   <li className="border-b border-slate-100 pb-3">
@@ -2615,19 +2609,7 @@ export default function GreenExperience() {
                       contact@domij.info.
                     </span>
                   </li>
-                  <li className="border-b border-slate-100 pb-3">
-                    <a
-                      href="/projects/soar-finance/"
-                      className="text-[#0369a1] underline underline-offset-4 font-medium"
-                    >
-                      SOAR Finance — a public case study
-                    </a>
-                    <span className="block text-xs text-slate-500 leading-relaxed">
-                      A working prototype for monthly donation reconciliation, written
-                      up with a small synthetic example. The figures in it are invented
-                      for the demonstration.
-                    </span>
-                  </li>
+
                   <li className="border-b border-slate-100 pb-3">
                     <a
                       href="https://domij.info/HackerTube/"
@@ -2636,8 +2618,7 @@ export default function GreenExperience() {
                       HackerTube
                     </a>
                     <span className="block text-xs text-slate-500 leading-relaxed">
-                      An unofficial subscription site for recorded talks, kept as it
-                      stands.
+                      An unofficial, subscribable version of HackerTube.
                     </span>
                   </li>
                   <li>

@@ -14,7 +14,7 @@ I treated three spare rings as evidence of minimalism. That was a mistake. The r
 - [Kenya Hara on MUJI](https://www.muji.com/my/flagship/huaihai755/archive/hara.html) describes how an open image can leave room for the viewer. We carry the same landscape from the letter into the index, where it gains a navigational purpose.
 - [Naoto Fukasawa’s account of Without Thought](https://naotofukasawa.com/about/) starts with everyday behaviour. A reader’s first scroll interrupts the voice. A reader has to choose to resume.
 
-These are design interpretations. The mountain imagery is our own choice. Three.js projects four ridges at different depths. Each work has one primary topic and each point opens its local destination. Projects sharing a URL with an essay appear once. Height and depth carry no score. The astrophysical simulation has its own scene and time scale.
+These are design interpretations. The mountain imagery is our own choice. Three.js projects six ridges at different depths. Each work has one primary topic. Narrow screens use the ridge buttons and linked list in place of individual points. Projects sharing a URL with an essay appear once. Height and depth carry no score. The astrophysical simulation has its own scene and time scale.
 
 At 1366 × 768 the old full-screen sidebar offered 269 pixels for 904 pixels of content. Separate catalogue and chart columns allow the plots to share the scene’s height. Keep scientific notes available below. Measure the bottom edge of both charts on both routes whenever changing the header.
 
@@ -24,7 +24,7 @@ At 1366 × 768 the old full-screen sidebar offered 269 pixels for 904 pixels of 
 
 **Did the circle expand, or did the task merely complete?** It expanded. The earlier review considered visual sparseness. We can now test who controls the pace and whether two changing signals can be compared without switching views. The browser checks cover interruption, caption fit, linked topics and chart bounds.
 
-**djdj** My hypothesis is that four questions help a newcomer choose a path. Can Domi find the person or idea he hopes a visitor will discover, without first knowing the content format?
+**djdj** My hypothesis is that six questions help a newcomer choose a path. Can Domi find the person or idea he hopes a visitor will discover, without first knowing the content format?
 
 ## Cutover
 

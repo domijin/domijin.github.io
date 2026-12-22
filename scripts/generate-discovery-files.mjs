@@ -104,6 +104,7 @@ for (const entry of CATALOGUE) {
   // A sitemap lists pages on this domain. Services hosted elsewhere are
   // listed in the catalogue and in the archive, but not here.
   if (!entry.discoverability.sitemap || entry.external) continue;
+  if (!entry.discoverability.index) throw new Error("noindex in sitemap: " + entry.url);
   const loc = absoluteUrl(entry.url);
   if (wanted.has(loc)) continue;
   wanted.set(loc, {
@@ -173,6 +174,7 @@ function insertBefore(text, marker, block) {
 function territoryCounts() {
   const counts = {};
   for (const entry of CATALOGUE) {
+    if (!entry.discoverability.llms) continue;
     counts[entry.territory] = (counts[entry.territory] || 0) + 1;
   }
   return counts;
@@ -184,12 +186,13 @@ const territoriesSection = `## Six territories
 
 The site is organised into six territories. This list, the interactive map at
 https://domij.info/#map, the searchable archive at https://domij.info/archive/
-and the sitemap are all generated from one catalogue, so they agree.
+and the sitemap share a catalogue. Each has its own visibility settings.
 
 ${TERRITORIES.map((t) => {
   const names = CATALOGUE.filter(
-    (e) => e.territory === t.id && e.discoverability.map,
+    (e) => e.territory === t.id && e.discoverability.llms && e.discoverability.map,
   )
+    .sort((a, b) => Number(b.stage === "public-case-study") - Number(a.stage === "public-case-study"))
     .slice(0, 6)
     .map((e) => (e.external ? e.url : `https://domij.info${e.url}`));
   const more = counts[t.id] - names.length;
@@ -200,20 +203,20 @@ ${TERRITORIES.map((t) => {
   ].join("\n");
 }).join("\n")}`;
 
-const catalogueSection = `## Catalogue — every entry, with the stage it is at
+const catalogueSection = `## Catalogue — selected work by stage
 
 Nothing below is a claim of a result. The stage is the useful part: a
 published essay, a working draft, a proposed protocol, a design specification,
 a field beta, a live service, a proposal, an index, an archive or a policy.
 
 ${TERRITORIES.map((t) => {
-  const entries = CATALOGUE.filter((e) => e.territory === t.id);
+  const entries = CATALOGUE.filter((e) => e.territory === t.id && e.discoverability.llms);
   const lines = entries.map((e) => {
     const url = e.external ? e.url : `https://domij.info${e.url}`;
     const zh = e.titleZh ? ` / ${e.titleZh}` : "";
     return `- [${e.title}${zh}](${url}) — ${KINDS[e.kind].en}; ${STAGES[e.stage].en}${
       e.date ? `; ${e.date}` : ""
-    }${e.discoverability.index ? "" : "; kept, not indexed"}`;
+    }${e.discoverability.index ? "" : "; page requests noindex"}`;
   });
   return `### ${t.num} · ${t.title.en} / ${t.title.zh}\n\n${t.question.en}\n\n${lines.join(
     "\n",
@@ -268,7 +271,7 @@ agent.catalogue = {
     question: t.question,
     entryCount: counts[t.id],
   })),
-  entries: CATALOGUE.map((e) => ({
+  entries: CATALOGUE.filter((e) => e.discoverability.agent).map((e) => ({
     id: e.id,
     url: absoluteUrl(e.url),
     title: e.title,
