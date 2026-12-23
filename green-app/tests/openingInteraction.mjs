@@ -6,7 +6,7 @@
 // in step with it.
 import assert from "node:assert/strict";
 import puppeteer from "puppeteer";
-import { cues } from "../src/data/voiceNote.ts";
+import { readings } from "../src/data/voiceNote.ts";
 import {
   CATALOGUE,
   TERRITORIES,
@@ -60,24 +60,34 @@ try {
     await play();
     await p.evaluate(() => window.scrollBy(0, 15));
     await paused();
-    for (const [time, caption] of cues) {
-      await p.$eval("audio", (a, t) => (a.currentTime = t + 0.12), time);
-      await p.waitForFunction(
-        (c) =>
-          document.querySelector(".roll [aria-current]")?.textContent === c,
-        { timeout: 2200 },
-        caption,
-      );
-      assert(
-        await p.evaluate(() => {
-          const line = document
-              .querySelector(".roll [aria-current]")
-              .getBoundingClientRect(),
-            box = document.querySelector(".prompt").getBoundingClientRect();
-          return line.top >= box.top - 1 && line.bottom <= box.bottom + 1;
-        }),
-        "Clipped spoken cue " + caption,
-      );
+    for (const [name, reading] of Object.entries(readings)) {
+      if (name === "domi") {
+        await p.click(".readings button:last-child");
+        await p.waitForFunction(() => document.querySelector("audio").currentTime > 0.1);
+        assert.match(p.url(), /voice=domi/);
+        await p.$eval("audio", a => a.pause());
+      }
+      assert.equal(await p.$eval("audio", a => a.getAttribute("src")), reading.src);
+      assert.ok(await p.$eval("audio", (a, d) => Math.abs(a.duration - d) < .1, reading.duration));
+      for (const [time, caption] of reading.cues) {
+        await p.$eval("audio", (a, t) => (a.currentTime = t + 0.12), time);
+        await p.waitForFunction(
+          (c) =>
+            document.querySelector(".roll [aria-current]")?.textContent === c,
+          { timeout: 2200 },
+          caption,
+        );
+        assert(
+          await p.evaluate(() => {
+            const line = document
+                .querySelector(".roll [aria-current]")
+                .getBoundingClientRect(),
+              box = document.querySelector(".prompt").getBoundingClientRect();
+            return line.top >= box.top - 1 && line.bottom <= box.bottom + 1;
+          }),
+          "Clipped spoken cue " + caption,
+        );
+      }
     }
     await p.$eval("audio", a => { a.currentTime = 32.5; });
     await p.waitForFunction(() => document.querySelector(".roll [aria-current]")?.textContent === "Do they go faster, or slower?");
@@ -170,6 +180,18 @@ try {
   assert.equal(await p.evaluate(() => document.activeElement.id), "map");
   console.log("Touch interaction, continuous narration and automatic map transition passed");
   await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+
+  await p.goto(base + "/?lang=zh&voice=domi");
+  await p.waitForSelector('.opening[lang=zh-CN] .readings button:last-child[aria-pressed=true]');
+  assert.ok(await p.$eval("audio", a => a.paused));
+  await p.tap(".readings button:first-child");
+  await p.waitForFunction(() => document.querySelector("audio").currentTime > .1);
+  assert.equal(await p.$eval("audio", a => a.getAttribute("src")), readings.narrator.src);
+  assert.ok(!p.url().includes("voice=") && p.url().includes("lang=zh"));
+  await p.tap(".readings button:last-child");
+  await p.waitForFunction(() => document.querySelector("audio").currentTime > .1);
+  assert.equal(await p.$eval("audio", a => a.getAttribute("src")), readings.domi.src);
+  console.log("Both readings, Chinese deep link and switching during playback passed");
 
   // The searchable archive lists entries marked for the archive and can be filtered.
   await p.setViewport({ width: 1366, height: 900 });

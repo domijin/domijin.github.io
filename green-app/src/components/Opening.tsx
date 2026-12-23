@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Play, Pause, RotateCcw } from "lucide-react";
-import { cues, starsAt } from "@/data/voiceNote";
+import { flushSync } from "react-dom";
+import { readings } from "@/data/voiceNote";
 import TwoStars from "./TwoStars";
 import Landscape from "./Landscape";
 import WorkMap from "./WorkMap";
@@ -14,13 +15,15 @@ export default function Opening() {
   const [zh, setZh] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(52.12);
+  const [voice, setVoice] = useState<keyof typeof readings>("narrator");
+  const { cues, starsAt, src, duration } = readings[voice];
+  const [metadataDuration, setMetadataDuration] = useState<number>();
   const [error, setError] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
   const roll = useRef<HTMLDivElement>(null);
   const [shift, setShift] = useState(0);
   const lines = cues.map((p) => p[zh ? 2 : 1]);
-  const length = duration;
+  const length = metadataDuration ?? duration;
   const index = cues.reduce((n, [start], i) => (start <= time ? i : n), 0);
   const stars = time >= starsAt;
   const done = time >= length;
@@ -43,8 +46,28 @@ export default function Opening() {
       if (e.name !== "AbortError") setError(true);
     });
   }
+  function switchVoice(next: keyof typeof readings) {
+    if (voice === next) return;
+    pause();
+    // Mount the new track within the tap so mobile browsers allow playback.
+    flushSync(() => {
+      setTime(0);
+      setMetadataDuration(undefined);
+      setVoice(next);
+      setError(false);
+    });
+    const url = new URL(location.href);
+    if (next === "domi") url.searchParams.set("voice", next);
+    else url.searchParams.delete("voice");
+    history.replaceState(history.state, "", url);
+    audio.current?.play().catch((e) => {
+      if (e.name !== "AbortError") setError(true);
+    });
+  }
   useEffect(() => {
-    setZh(new URLSearchParams(location.search).get("lang") === "zh");
+    const params = new URLSearchParams(location.search);
+    setZh(params.get("lang") === "zh");
+    if (params.get("voice") === "domi") setVoice("domi");
     const stop = (event?: Event) => {
       if (event?.type === "touchmove" && event.target instanceof Element &&
           event.target.closest(".twoStars, .guide input")) return;
@@ -73,7 +96,7 @@ export default function Opening() {
     const observer = new ResizeObserver(update);
     observer.observe(node);
     return () => observer.disconnect();
-  }, [zh, index, stars]);
+  }, [zh, index, stars, voice]);
   useEffect(() => {
     document.documentElement.lang = zh ? "zh-CN" : "en-GB";
   }, [zh]);
@@ -131,10 +154,11 @@ export default function Opening() {
             </div>
           </div>
           <audio
+            key={voice}
             ref={audio}
             preload="none"
-            src="/audio/i-love-that-second.mp3"
-            onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+            src={src}
+            onLoadedMetadata={(e) => setMetadataDuration(e.currentTarget.duration)}
             onTimeUpdate={(e) => {
               setTime(e.currentTarget.currentTime);
             }}
@@ -151,6 +175,15 @@ export default function Opening() {
               }
             }}
           />
+          <div className="readings" role="group" aria-label={zh ? "选择英文朗读版本" : "Choose a reading"}>
+            <button aria-pressed={voice === "narrator"} onClick={() => switchVoice("narrator")}>
+              {zh ? "AI 旁白" : "AI narrator"}
+            </button>
+            <button aria-pressed={voice === "domi"} onClick={() => switchVoice("domi")}>
+              {zh ? "听我讲" : "Hear from Domi"}
+              <span>{zh ? "原声 + AI 克隆" : "Voice + AI clone"}</span>
+            </button>
+          </div>
           <div className="guide">
             <button onClick={toggle}>
               {playing ? (
@@ -190,11 +223,9 @@ export default function Opening() {
             </span>
           </div>
           <div className="guideNote">
-            {error && !zh
-              ? "Audio unavailable. Read the full letter below."
-              : zh
-                ? "英文原声与 AI 克隆 · 滚动暂停"
-                : "My voice + AI clone · Scroll to pause"}
+            {error
+              ? zh ? "音频暂时无法播放" : "Audio unavailable"
+              : zh ? "英文朗读 · 滚动即暂停" : "Scroll to pause"}
             <a href={zh ? "/letter/zh/" : "/letter/"}>
               {zh ? "阅读全文" : "Full letter"} <ArrowUpRight size={13} />
             </a>
