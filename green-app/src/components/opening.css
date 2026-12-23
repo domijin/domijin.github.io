@@ -600,40 +600,50 @@
   .prologue .guideNote { font-size: 10px; }
   .prologue .downMap { padding-block: 14px; }
 }
-.readings {
+.unfold {
+  overflow: clip;
+  background: linear-gradient(#d6e9ef, #f8faf8 20%, #f8faf8 80%, #edf6f6);
+}
+.unfold article {
+  padding: clamp(24px, 6svh, 72px) 6vw 12svh;
+  background: linear-gradient(#fffdf7, #fafbf8 45%, #f2f8f9);
+  box-shadow: 0 12px 48px #103f5820;
+}
+.letterColumn {
+  margin: auto;
+  max-width: 660px;
+  color: #183b50;
+}
+.letterColumn h2 {
+  font: italic clamp(38px, 6vw, 72px)/1.1 Georgia, "Songti SC", serif;
+  letter-spacing: -.045em;
+  color: #146789;
+  margin: clamp(40px, 9svh, 112px) 0 1em;
+}
+.letterColumn p {
+  font: clamp(19px, 2vw, 23px)/1.68 Georgia, "Songti SC", serif;
+  margin-block: 1.3em;
+  text-wrap: pretty;
+}
+.letterColumn nav, .letterColumn footer, .letterToMap {
   display: flex;
   align-items: center;
-  gap: 18px;
-  margin-bottom: 8px;
-  color: #416177;
-  font-size: 13px;
+  color: var(--blue);
+  font-size: 14px;
 }
-.readings button {
-  min-height: 40px;
-  border-bottom: 1px solid transparent;
+.letterColumn nav, .letterColumn footer {
+  border-bottom: 1px solid var(--line);
+  padding-block: 12px;
 }
-.readings button[aria-pressed="true"] {
-  border-color: currentColor;
-  font-weight: 600;
+.letterColumn nav a:first-child { margin-right: auto; }
+.letterColumn footer { justify-content: space-between; padding-bottom: 32px; }
+.letterColumn footer i { font: italic 30px Georgia, serif; }
+.letterToMap { margin: 36px auto 0; width: fit-content; gap: 10px; }
+.mapAnchor .workMap {
+  position: relative;
+  top: calc(-1 * var(--map-lift, 0px));
 }
-.readings span {
-  font-size: 11px;
-  font-weight: 400;
-  margin-left: 7px;
-  color: #416177;
-}
-@media (max-width: 700px) {
-  .readings { font-size: 12px; gap: 14px; }
-  .readings span { font-size: 10px; }
-  .openingCopy { padding-bottom: 10svh; }
-  .prologue[data-stars="true"] .prompt { height: clamp(148px, 22svh, 202px); }
-  .prologue[data-stars="true"]:before {
-    background: linear-gradient(#f9faf6 49%, #f9faf6e8 82%, transparent);
-  }
-}
-@media (max-height: 660px) and (max-width: 700px) {
-  .prologue .openingCopy { padding-bottom: 0; }
-  .twoStars svg { height: 92px; }
-  .prologue[data-stars="true"] .openingNav { height: 52px; }
-  .readings { margin-bottom: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .unfold article { transform: none !important; opacity: 1 !important; }
+  .mapAnchor .workMap { top: 0; }
 }

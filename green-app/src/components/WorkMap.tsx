@@ -45,7 +45,8 @@ export default function WorkMap({ zh }: { zh: boolean }) {
   const territory = active >= 0 ? TERRITORIES[active] : null;
 
   return (
-    <section id="map" tabIndex={-1} aria-label={zh ? "地图" : "Map"} className="workMap">
+    <section id="map" tabIndex={-1} aria-label={zh ? "地图" : "Map"} className="mapAnchor">
+      <div className="workMap">
       <div className="mapLandscape">
         <Landscape groups={groups} active={active} />
         <div
@@ -151,6 +152,7 @@ export default function WorkMap({ zh }: { zh: boolean }) {
           <a href="#story">{zh ? "关于我" : "About me"} ↓</a>
           <a href={zh ? "/archive/?lang=zh" : "/archive/"}>{zh ? "可搜索存档" : "Searchable archive"} ↗</a>
         </nav>
+      </div>
       </div>
     </section>
   );

@@ -6,12 +6,13 @@
 // in step with it.
 import assert from "node:assert/strict";
 import puppeteer from "puppeteer";
-import { readings } from "../src/data/voiceNote.ts";
+import { reading } from "../src/data/voiceNote.ts";
 import {
   CATALOGUE,
   TERRITORIES,
   entriesInTerritory,
 } from "../src/data/catalogue.ts";
+import { letter } from "../src/data/letter.ts";
 const base = process.env.SITE_URL || "http://127.0.0.1:4178";
 const mapped = CATALOGUE.filter((e) => e.discoverability.map);
 const browser = await puppeteer.launch({
@@ -60,34 +61,26 @@ try {
     await play();
     await p.evaluate(() => window.scrollBy(0, 15));
     await paused();
-    for (const [name, reading] of Object.entries(readings)) {
-      if (name === "domi") {
-        await p.click(".readings button:last-child");
-        await p.waitForFunction(() => document.querySelector("audio").currentTime > 0.1);
-        assert.match(p.url(), /voice=domi/);
-        await p.$eval("audio", a => a.pause());
-      }
-      assert.equal(await p.$eval("audio", a => a.getAttribute("src")), reading.src);
-      assert.ok(await p.$eval("audio", (a, d) => Math.abs(a.duration - d) < .1, reading.duration));
-      for (const [time, caption] of reading.cues) {
-        await p.$eval("audio", (a, t) => (a.currentTime = t + 0.12), time);
-        await p.waitForFunction(
-          (c) =>
-            document.querySelector(".roll [aria-current]")?.textContent === c,
-          { timeout: 2200 },
-          caption,
-        );
-        assert(
-          await p.evaluate(() => {
-            const line = document
-                .querySelector(".roll [aria-current]")
-                .getBoundingClientRect(),
-              box = document.querySelector(".prompt").getBoundingClientRect();
-            return line.top >= box.top - 1 && line.bottom <= box.bottom + 1;
-          }),
-          "Clipped spoken cue " + caption,
-        );
-      }
+    assert.equal(await p.$eval("audio", a => a.getAttribute("src")), reading.src);
+    assert.ok(await p.$eval("audio", (a, d) => Math.abs(a.duration - d) < .1, reading.duration));
+    for (const [time, caption] of reading.cues) {
+      await p.$eval("audio", (a, t) => (a.currentTime = t + 0.12), time);
+      await p.waitForFunction(
+        (c) =>
+          document.querySelector(".roll [aria-current]")?.textContent === c,
+        { timeout: 2200 },
+        caption,
+      );
+      assert(
+        await p.evaluate(() => {
+          const line = document
+              .querySelector(".roll [aria-current]")
+              .getBoundingClientRect(),
+            box = document.querySelector(".prompt").getBoundingClientRect();
+          return line.top >= box.top - 1 && line.bottom <= box.bottom + 1;
+        }),
+        "Clipped spoken cue " + caption,
+      );
     }
     await p.$eval("audio", a => { a.currentTime = 32.5; });
     await p.waitForFunction(() => document.querySelector(".roll [aria-current]")?.textContent === "Do they go faster, or slower?");
@@ -106,6 +99,17 @@ try {
     );
     await p.click(".languages button:first-child");
     await p.click(".downMap");
+    await p.waitForSelector("#full-letter:target");
+    await paused();
+    assert.equal(await p.$eval(".unfold article", el => getComputedStyle(el).transform), "none");
+    const paragraphs = () => p.$$eval("#full-letter p", els => els.map(el => el.textContent));
+    assert.deepEqual(await paragraphs(), letter.map(row => row[0]));
+    await p.click("#full-letter nav button");
+    await p.waitForSelector(".opening[lang=zh-CN]");
+    assert.deepEqual(await paragraphs(), letter.map(row => row[1]));
+    await p.click("#full-letter nav button");
+    await p.click("#full-letter nav a[href='#map']");
+    await p.waitForSelector("#map:target");
     const items = () =>
       p.$$eval(".workRows a", (els) => els.map((a) => a.getAttribute("href")));
     const all = await items();
@@ -176,22 +180,33 @@ try {
   await p.waitForFunction(() => document.querySelector(".twoStars input").valueAsNumber < 1.6);
   assert.equal(await p.$eval("audio", a => a.paused), false);
   await p.$eval("audio", a => { a.currentTime = a.duration - 0.35; });
-  await p.waitForFunction(() => Math.abs(document.querySelector("#map").getBoundingClientRect().top) < 2);
-  assert.equal(await p.evaluate(() => document.activeElement.id), "map");
-  console.log("Touch interaction, continuous narration and automatic map transition passed");
+  await p.waitForFunction(() => Math.abs(document.querySelector("#full-letter").getBoundingClientRect().top) < 2);
+  assert.equal(await p.evaluate(() => document.activeElement.id), "full-letter");
+  assert.equal(await p.$eval("#full-letter p", el => el.textContent), letter[0][0]);
+  const scrollToEnd = async (height) => p.evaluate(async fraction => {
+    const box = document.querySelector("#full-letter").getBoundingClientRect();
+    window.scrollBy({ top: box.bottom - innerHeight * fraction, behavior: "instant" });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const css = getComputedStyle(document.querySelector("#full-letter article"));
+    return { opacity: Number(css.opacity), transform: css.transform,
+      mapTop: document.querySelector(".workMap").getBoundingClientRect().top / innerHeight };
+  }, height);
+  assert.equal((await scrollToEnd(1)).opacity, 1);
+  const fold = await scrollToEnd(0.28);
+  assert.ok(fold.opacity > 0 && fold.opacity < 1 && fold.transform !== "none");
+  assert.ok(fold.mapTop > 0 && fold.mapTop < 0.28);
+  assert.ok(Math.abs((await scrollToEnd(0)).mapTop) < .01);
+  assert.equal((await scrollToEnd(1)).opacity, 1);
+  console.log("Touch, narration, full letter, reversible fold and map passed");
   await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
-
-  await p.goto(base + "/?lang=zh&voice=domi");
-  await p.waitForSelector('.opening[lang=zh-CN] .readings button:last-child[aria-pressed=true]');
-  assert.ok(await p.$eval("audio", a => a.paused));
-  await p.tap(".readings button:first-child");
+  await p.goto(base + "/?lang=zh");
+  await p.waitForSelector(".opening[lang=zh-CN]");
+  await p.tap(".guide button");
   await p.waitForFunction(() => document.querySelector("audio").currentTime > .1);
-  assert.equal(await p.$eval("audio", a => a.getAttribute("src")), readings.narrator.src);
-  assert.ok(!p.url().includes("voice=") && p.url().includes("lang=zh"));
-  await p.tap(".readings button:last-child");
-  await p.waitForFunction(() => document.querySelector("audio").currentTime > .1);
-  assert.equal(await p.$eval("audio", a => a.getAttribute("src")), readings.domi.src);
-  console.log("Both readings, Chinese deep link and switching during playback passed");
+  await p.$eval("audio", a => { a.currentTime = a.duration - 0.35; });
+  await p.waitForFunction(() => document.activeElement.id === "full-letter");
+  assert.equal(await p.$eval("#full-letter p", el => el.textContent), letter[0][1]);
+  assert.equal((await scrollToEnd(.28)).opacity, 1);
 
   // The searchable archive lists entries marked for the archive and can be filtered.
   await p.setViewport({ width: 1366, height: 900 });

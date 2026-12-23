@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, Play, Pause, RotateCcw } from "lucide-react";
-import { flushSync } from "react-dom";
-import { readings } from "@/data/voiceNote";
+import { ArrowDown, Play, Pause, RotateCcw } from "lucide-react";
+import { reading } from "@/data/voiceNote";
 import TwoStars from "./TwoStars";
 import Landscape from "./Landscape";
+import UnfoldingLetter from "./UnfoldingLetter";
 import WorkMap from "./WorkMap";
 import "./opening.css";
 
@@ -15,8 +15,7 @@ export default function Opening() {
   const [zh, setZh] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
-  const [voice, setVoice] = useState<keyof typeof readings>("narrator");
-  const { cues, starsAt, src, duration } = readings[voice];
+  const { cues, starsAt, src, duration } = reading;
   const [metadataDuration, setMetadataDuration] = useState<number>();
   const [error, setError] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
@@ -46,28 +45,9 @@ export default function Opening() {
       if (e.name !== "AbortError") setError(true);
     });
   }
-  function switchVoice(next: keyof typeof readings) {
-    if (voice === next) return;
-    pause();
-    // Mount the new track within the tap so mobile browsers allow playback.
-    flushSync(() => {
-      setTime(0);
-      setMetadataDuration(undefined);
-      setVoice(next);
-      setError(false);
-    });
-    const url = new URL(location.href);
-    if (next === "domi") url.searchParams.set("voice", next);
-    else url.searchParams.delete("voice");
-    history.replaceState(history.state, "", url);
-    audio.current?.play().catch((e) => {
-      if (e.name !== "AbortError") setError(true);
-    });
-  }
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     setZh(params.get("lang") === "zh");
-    if (params.get("voice") === "domi") setVoice("domi");
     const stop = (event?: Event) => {
       if (event?.type === "touchmove" && event.target instanceof Element &&
           event.target.closest(".twoStars, .guide input")) return;
@@ -96,7 +76,7 @@ export default function Opening() {
     const observer = new ResizeObserver(update);
     observer.observe(node);
     return () => observer.disconnect();
-  }, [zh, index, stars, voice]);
+  }, [zh, index, stars]);
   useEffect(() => {
     document.documentElement.lang = zh ? "zh-CN" : "en-GB";
   }, [zh]);
@@ -154,7 +134,6 @@ export default function Opening() {
             </div>
           </div>
           <audio
-            key={voice}
             ref={audio}
             preload="none"
             src={src}
@@ -167,23 +146,16 @@ export default function Opening() {
             onEnded={(e) => {
               setPlaying(false);
               setTime(e.currentTarget.duration);
-              if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
-                  !document.querySelector(".twoStars :active")) {
-                const map = document.getElementById("map");
-                map?.focus({ preventScroll: true });
-                map?.scrollIntoView({ behavior: "smooth" });
-              }
+              if (document.hidden || document.querySelector(".twoStars :active")) return;
+              const full = document.getElementById("full-letter");
+              full?.focus({ preventScroll: true });
+              full?.scrollIntoView({
+                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                  ? "instant"
+                  : "smooth",
+              });
             }}
           />
-          <div className="readings" role="group" aria-label={zh ? "选择英文朗读版本" : "Choose a reading"}>
-            <button aria-pressed={voice === "narrator"} onClick={() => switchVoice("narrator")}>
-              {zh ? "AI 旁白" : "AI narrator"}
-            </button>
-            <button aria-pressed={voice === "domi"} onClick={() => switchVoice("domi")}>
-              {zh ? "听我讲" : "Hear from Domi"}
-              <span>{zh ? "原声 + AI 克隆" : "Voice + AI clone"}</span>
-            </button>
-          </div>
           <div className="guide">
             <button onClick={toggle}>
               {playing ? (
@@ -225,17 +197,18 @@ export default function Opening() {
           <div className="guideNote">
             {error
               ? zh ? "音频暂时无法播放" : "Audio unavailable"
-              : zh ? "英文朗读 · 滚动即暂停" : "Scroll to pause"}
+              : zh ? "英文原声与 AI 克隆 · 滚动暂停" : "My voice + AI clone · Scroll to pause"}
             <a href={zh ? "/letter/zh/" : "/letter/"}>
-              {zh ? "阅读全文" : "Full letter"} <ArrowUpRight size={13} />
+              {zh ? "单独阅读 ↗" : "Permalink ↗"}
             </a>
           </div>
         </div>
-        <a className="downMap" href="#map">
+        <a className="downMap" href="#full-letter">
           <ArrowDown size={15} />
-          {zh ? "走进地图" : "Explore the map"}
+          {zh ? "展开全文" : "Read the full letter"}
         </a>
       </section>
+      <UnfoldingLetter zh={zh} onLanguage={language} />
       <WorkMap zh={zh} />
     </div>
   );
