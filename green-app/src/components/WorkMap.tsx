@@ -45,7 +45,7 @@ export default function WorkMap({ zh }: { zh: boolean }) {
   const territory = active >= 0 ? TERRITORIES[active] : null;
 
   return (
-    <section id="map" className="workMap">
+    <section id="map" tabIndex={-1} aria-label={zh ? "地图" : "Map"} className="workMap">
       <div className="mapLandscape">
         <Landscape groups={groups} active={active} />
         <div

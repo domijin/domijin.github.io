@@ -509,3 +509,94 @@
     color: var(--blue);
   }
 }
+
+.twoStars {
+  position: absolute;
+  width: min(39vw, 540px);
+  left: 73%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  color: #103f58;
+  text-align: center;
+  animation: starlight-in 1s ease-out;
+  background: radial-gradient(ellipse, #f6faf7b8 25%, transparent 73%);
+}
+@keyframes starlight-in {
+  from { opacity: 0; }
+}
+.twoStars svg {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  width: 100%;
+  max-height: 30svh;
+  user-select: none;
+}
+.twoStars label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: auto;
+  max-width: 310px;
+  font-size: 13px;
+}
+.twoStars input {
+  accent-color: #0c658b;
+  min-width: 0;
+  height: 44px;
+  flex: 1;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.orbitReadout {
+  font: 13px monospace;
+}
+.twoStars small {
+  font-size: 11px;
+  text-shadow: 0 1px 4px white;
+}
+@media (max-width: 900px) {
+  .twoStars {
+    left: 76%;
+    width: 41vw;
+  }
+  .prologue[data-stars="true"] .openingCopy { width: 53%; }
+}
+@media (max-width: 700px) {
+  .prologue[data-stars="true"] .openingCopy {
+    width: 100%;
+    margin: auto 0;
+    padding: 0;
+  }
+  .prologue[data-stars="true"] h1 {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .twoStars {
+    position: static;
+    width: 100%;
+    transform: none;
+  }
+  .twoStars svg { height: clamp(96px, 20svh, 210px); }
+  .prologue[data-stars="true"] .prompt {
+    height: clamp(156px, 25svh, 232px);
+    font-size: clamp(18px, 5vw, 23px);
+    mask-image: linear-gradient(transparent, #000 17%, #000 83%, transparent);
+  }
+  .prologue[data-stars="true"]:before {
+    background: linear-gradient(#f9faf6 49%, #f9faf6e0 75%, transparent);
+  }
+  .prologue[data-stars="true"] .guideNote { margin-top: 6px; }
+}
+
+/* Leave the listener time to answer before showing the reflection. */
+.prologue[data-stars="true"] .roll [aria-current] ~ p {
+  opacity: 0;
+}
+@media (max-width: 700px) and (max-height: 640px) {
+  .prologue .openingCopy { margin-top: 0; padding-bottom: 0; }
+  .prologue .guideNote { font-size: 10px; }
+  .prologue .downMap { padding-block: 14px; }
+}

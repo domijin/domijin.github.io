@@ -19,19 +19,21 @@ export default function Landscape({
   groups,
   active = -1,
   progress = 0,
+  hideSun = false,
 }: {
   groups?: { url: string; title: string }[][];
   active?: number;
   progress?: number;
+  hideSun?: boolean;
 }) {
   const pins = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const state = useRef({ active, progress });
+  const state = useRef({ active, progress, hideSun });
   const refresh = useRef(() => {});
   useEffect(() => {
-    state.current = { active, progress };
+    state.current = { active, progress, hideSun };
     refresh.current();
-  }, [active, progress]);
+  }, [active, progress, hideSun]);
   useEffect(() => {
     const counts = groups?.map((g) => g.length);
     const el = canvas.current!,
@@ -70,25 +72,27 @@ export default function Landscape({
       camera.updateProjectionMatrix();
       camera.position.set(x * 0.38, 0, 6 - depth * 0.35 - travel * 0.32);
       camera.updateMatrixWorld();
-      const sunX = w * (counts ? 0.68 : 0.73),
-        sunY = h * (counts ? 0.12 : 0.29);
-      const radius = Math.min(w, h) * 0.064;
-      const glow = c.createRadialGradient(
-        sunX,
-        sunY,
-        0,
-        sunX,
-        sunY,
-        radius * 4,
-      );
-      glow.addColorStop(0, "#ffedd0");
-      glow.addColorStop(1, "#ffeed000");
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, h);
-      c.fillStyle = "#f4c592";
-      c.beginPath();
-      c.arc(sunX, sunY, radius, 0, Math.PI * 2);
-      c.fill();
+      if (!state.current.hideSun) {
+        const sunX = w * (counts ? 0.68 : 0.73),
+          sunY = h * (counts ? 0.12 : 0.29);
+        const radius = Math.min(w, h) * 0.064;
+        const glow = c.createRadialGradient(
+          sunX,
+          sunY,
+          0,
+          sunX,
+          sunY,
+          radius * 4,
+        );
+        glow.addColorStop(0, "#ffedd0");
+        glow.addColorStop(1, "#ffeed000");
+        c.fillStyle = glow;
+        c.fillRect(0, 0, w, h);
+        c.fillStyle = "#f4c592";
+        c.beginPath();
+        c.arc(sunX, sunY, radius, 0, Math.PI * 2);
+        c.fill();
+      }
       const ridges = counts ? counts.length : 4;
       for (let k = 0; k < ridges; k++) {
         const z = k * Math.min(0.9, 4.5 / Math.max(1, ridges - 1));

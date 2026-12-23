@@ -1,36 +1,22 @@
-// AI narration with Domi’s cloned voice. Each cue starts at a rendered clip boundary.
-export const cues: [number, string][] = [
-  [0.0, "I am a person of wonders. My mind is always spiking with ideas."],
-  [
-    5.57,
-    "And the more I want to tell you about one of them, the faster I speak.",
-  ],
-  [
-    10.62,
-    "I get stuck on a word. And while I’m looking for it, I think of three other things I need to explain first.",
-  ],
-  [17.8, "By the time I find the word, I’ve lost you."],
-  [21.02, "Which is a pity. I’ve been looking for you."],
-  [
-    24.04,
-    "I want to find my folks. People who wander around the same wonderland.",
-  ],
-  [28.69, "But if I keep my thoughts to myself, how would you ever find me?"],
-  [33.83, "Here’s something I didn’t expect about generative A.I."],
-  [
-    37.28,
-    "Sometimes it gives me a beautifully written paragraph, and I think, wait a minute. That’s not what I meant.",
-  ],
-  [44.03, "And for the first time, I can tell you what I did mean."],
-  [
-    47.2,
-    "Or maybe I can draw it. Better yet, I can give you a little knob to turn.",
-  ],
-  [52.31, "What do you think will happen if we change this?"],
-  [
-    55.54,
-    "A few electrical impulses in my head, and now there’s something you can play with.",
-  ],
-  [61.29, "We’ve never even met. How delightful is that?"],
-  [65.75, "Hello, new world. I’m coming."],
+// Version A. The opening pair of lines and the sign-off are Domi's recording.
+// The middle uses his local voice clone. Both languages follow the audio clock.
+export const cues: [number, string, string][] = [
+  [0, "I want to find my folks.", "我想找到我的同类。"],
+  [3.67, "People who are in the same wonderland.", "那些也在这片奇境里漫游的人。"],
+  [7.41, "The funny thing is, the closer I get to finding you, the faster I talk.", "说来也怪，眼看就要找到你了，我却说得越来越快。"],
+  [11.56, "I get stuck on a word. And while I’m looking for it,", "有个词卡住了。我正想着那个词，"],
+  [15.76, "I think of three more things I have to explain.", "又想起还有三件事得先解释。"],
+  [18.71, "By the time I find the word, I’ve lost you.", "等我想起那个词，你已经走远了。"],
+  [22.35, "So let me try that again.", "那，让我再试一次。"],
+  [24.69, "Imagine two stars, going round each other.", "想象一下，两颗星，绕着彼此转。"],
+  [28.11, "Bring them a little closer.", "让它们再靠近一点。"],
+  [29.88, "Do they go faster, or slower?", "它们会转得更快，还是更慢？"],
+  [34.15, "Did you just stop for a second, to think about it?", "刚才，你是不是停下来，想了那么一秒？"],
+  [38.11, "I love that second.", "我好喜欢那一秒。"],
+  [40, "Somewhere in the world, someone I’ve never met", "在世界的某个角落，有个我从没见过的人，"],
+  [42.6, "is wondering about the very same thing I am.", "正和我好奇着同一件事。"],
+  [45.95, "Maybe that’s how we find each other.", "也许，我们就是这样找到彼此的。"],
+  [48.75, "Hello, new world. I’m coming.", "你好，新世界。我来了。"],
 ];
+
+export const starsAt = 24.69;

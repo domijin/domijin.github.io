@@ -79,11 +79,20 @@ try {
         "Clipped spoken cue " + caption,
       );
     }
+    await p.$eval("audio", a => { a.currentTime = 32.5; });
+    await p.waitForFunction(() => document.querySelector(".roll [aria-current]")?.textContent === "Do they go faster, or slower?");
+    assert.equal(await p.$eval(".roll [aria-current] + p", el => getComputedStyle(el).opacity), "0");
+    await p.focus(".twoStars input");
+    await p.keyboard.press("Home");
+    await p.waitForFunction(() => document.querySelector(".orbitReadout").textContent.includes("0.25 yr"));
+    await p.keyboard.press("End");
+    await p.waitForFunction(() => document.querySelector(".orbitReadout").textContent.includes("2.00 yr"));
     await p.click(".languages button:last-child");
     await p.waitForSelector(".opening[lang=zh-CN]");
+    assert.equal(await p.$eval(".roll [aria-current]", el => el.textContent), "它们会转得更快，还是更慢？");
     await p.click(".guide button");
     await p.waitForFunction(
-      () => document.querySelector(".guide input").valueAsNumber > 0,
+      () => document.querySelector(".guide input").valueAsNumber > 32.6,
     );
     await p.click(".languages button:first-child");
     await p.click(".downMap");
@@ -137,6 +146,30 @@ try {
       "audio, captions, scroll, language, territories and search passed",
     );
   }
+
+  // Exercise the real touch path with animation on, including the hand-off.
+  await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
+  await p.setViewport({ width: 390, height: 844, hasTouch: true, isMobile: true });
+  await p.goto(base);
+  await p.waitForFunction(() => document.querySelector(".ridgePins a")?.style.transform);
+  await p.tap(".guide button");
+  await p.waitForFunction(() => document.querySelector("audio").currentTime > 0.1);
+  await p.$eval("audio", a => { a.currentTime = 29; });
+  await p.waitForSelector(".twoStars svg");
+  const sky = await p.$eval(".twoStars svg", el => {
+    const b = el.getBoundingClientRect();
+    return [b.left + b.width * 0.8, b.top + b.height / 2];
+  });
+  await p.touchscreen.touchStart(...sky);
+  await p.touchscreen.touchMove(sky[0] - 55, sky[1]);
+  await p.touchscreen.touchEnd();
+  await p.waitForFunction(() => document.querySelector(".twoStars input").valueAsNumber < 1.6);
+  assert.equal(await p.$eval("audio", a => a.paused), false);
+  await p.$eval("audio", a => { a.currentTime = a.duration - 0.35; });
+  await p.waitForFunction(() => Math.abs(document.querySelector("#map").getBoundingClientRect().top) < 2);
+  assert.equal(await p.evaluate(() => document.activeElement.id), "map");
+  console.log("Touch interaction, continuous narration and automatic map transition passed");
+  await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
 
   // The searchable archive lists entries marked for the archive and can be filtered.
   await p.setViewport({ width: 1366, height: 900 });
