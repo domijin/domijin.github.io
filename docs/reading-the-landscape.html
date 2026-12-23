@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the landscape · A design exercise</title>
+<style>
+body{margin:7vh auto;padding:0 6vw;max-width:680px;background:#f8faf7;color:#143448;font:20px/1.55 Georgia,serif}h1{font:normal 2.3em/1.1 Georgia}section{padding:1em 0;border-top:1px solid #acc6cf}button,small,output{font:15px/1.5 system-ui;color:#08638b}button{cursor:pointer;background:white;border:1px solid #8daeb9;border-radius:2em;padding:.5em 1em;margin:4px}button[aria-pressed=true]{color:white;background:#134c6a}a{color:#08638b}output{display:block;margin-top:14px}
+</style>
+<main>
+<small>Design exercise · Domi Jin</small>
+<h1>Who sets the pace?</h1>
+<p>Make a prediction, then try the same gesture in the preview. Change your answer to see the trade-off.</p>
+<section><p>The reader hears “I’ve lost you” and scrolls up a little. What happens?</p>
+<button>Finish the sentence</button><button>Pause immediately</button>
+<output></output></section>
+<section><p>Search for “wormholes”. What changes on the mountain?</p>
+<button>The points</button><button>The altitude</button>
+<output></output></section>
+<section><p>At 1366 × 768, the old instrument panel had 904 pixels of content in 269 pixels of space. Which change lets us compare a binary and both plots at once?</p>
+<button>Hide one plot in a tab</button><button>Separate the two columns</button>
+<output></output></section>
+<p id="result" aria-live="polite"></p>
+</main>
+<script>
+const feedback=[
+ ["Finishing takes control away just as the reader intervenes. Try a small wheel movement, even at the top of the page.","The voice stops at its current time. The reader can resume there. The moving words use a transform so they never trigger this gesture themselves."],
+ ["There is one point per matching work. Search changes the set, and the index gives each point a readable title.","Altitude is scenery. Treating it as importance would invent a ranking. Compare the number beside each topic with the matching titles."],
+ ["Tabs save space but make you remember the previous shape. Pick another binary and watch how both plots respond.","The catalogue and plots can size independently on either side of the scene. Test at 1280 × 720 and look for the bottom axis without scrolling."]];
+const picks=[];
+document.querySelectorAll('section').forEach((card,i)=>{
+ const buttons=card.querySelectorAll('button');
+ buttons.forEach((button,j)=>button.onclick=()=>{
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  picks[i]=j;
+  card.querySelector('output').textContent=feedback[i][j];
+  if(picks.filter(Number.isInteger).length===3)document.getElementById('result').textContent=picks.join('')==='101'?'Now try finding a project using only the keyboard. Which cue helped you choose a path?':'Try the other choices. Which ones preserve the reader’s control and keep the comparison visible?';
+ });
+});
+</script></html>

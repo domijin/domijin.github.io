@@ -1,6 +1,11 @@
 {
   "$schema": "https://schema.org/Person",
-  "version": "2026.11.18",
+  "version": "2026.12.22",
+  "openingLetter": {
+    "en": "https://domij.info/letter/",
+    "zh": "https://domij.info/letter/zh/"
+  },
+  "workMap": "https://domij.info/#map",
   "deployment": {
     "strategy": "blue-green",
     "activeRoot": "green",
@@ -67,7 +72,15 @@
       "description": "Real-time GPU 4th-order Runge-Kutta null-geodesic ray-tracer and paired 2D ray cross-section covering a smooth Lorentzian DNEG throat, a schematic Euclidean WKB pinch-off bounce, static BTZ rays inside a reflective AdS3 boundary box, and an ensemble/de Sitter horizon view, alongside leading Cardy–BTZ entropy and a three-member two-level ensemble. Euclidean saddles themselves carry no Lorentzian travel route.",
       "limitations": "Uses the user-supplied lecture summary; captions unavailable. Ensemble interpretation is model-dependent. General measures, fixed-theory factorisation and de Sitter extensions require further arguments.",
       "lecture": "https://www.youtube.com/watch?v=MmfEEqiUrfo",
-      "references": ["https://arxiv.org/abs/2002.08950", "https://arxiv.org/abs/hep-th/9712251", "https://arxiv.org/abs/1405.5137", "https://arxiv.org/abs/1903.11115", "https://arxiv.org/abs/1912.00222", "https://arxiv.org/abs/2203.06511", "https://arxiv.org/abs/1502.03809"]
+      "references": [
+        "https://arxiv.org/abs/2002.08950",
+        "https://arxiv.org/abs/hep-th/9712251",
+        "https://arxiv.org/abs/1405.5137",
+        "https://arxiv.org/abs/1903.11115",
+        "https://arxiv.org/abs/1912.00222",
+        "https://arxiv.org/abs/2203.06511",
+        "https://arxiv.org/abs/1502.03809"
+      ]
     },
     "atmosphericNewtonianNoise": {
       "sourceRoute": "/newtonian-noise/",
@@ -77,7 +90,12 @@
       "type": "dual 3D physical/geometric simulation, 1D Kolmogorov Monte Carlo FFT, and detector noise-budget explorer",
       "description": "Paired Three.js rendered atmospheric cavern/shelter scene and synchronized abstracted geometric model & camera frustum, finite-Q infrasound shielding, smooth vs cycloidal thermal advection, live 1D Appendix A.1 Kolmogorov Monte Carlo FFT validation, digitized design sensitivity comparisons (aLIGO, ET, CE, TOBA, SOGRO), surface shelter D_eff, and 3D temperature tomography budgets.",
       "limitations": "Direct MavMatrix full-text PDF endpoint returned HTTP 403; equations, digitized sensitivity curves and 1D simulation recipe are sourced from Wang's UTA dissertation record (physics_dissertations/180) and Wang & Creighton (2025, arXiv:2505.05690). Full 3D computational fluid dynamics lies outside the browser model.",
-      "references": ["https://mavmatrix.uta.edu/physics_dissertations/180", "https://arxiv.org/abs/2505.05690", "https://arxiv.org/abs/gr-qc/0007050", "https://arxiv.org/abs/2206.02610"]
+      "references": [
+        "https://mavmatrix.uta.edu/physics_dissertations/180",
+        "https://arxiv.org/abs/2505.05690",
+        "https://arxiv.org/abs/gr-qc/0007050",
+        "https://arxiv.org/abs/2206.02610"
+      ]
     },
     "globularClusterSandbox": {
       "url": "https://domij.info/cluster/",
@@ -160,32 +178,49 @@
   "narrativeArc": {
     "from": "a million stars",
     "to": "the person sitting next to you",
-    "summary": "Science and its humanities held in one conversation. Chapter 01 is a complex adaptive system read from the outside in; the later chapters turn the same grammar of interaction and feedback on traffic, auctions, household tools and teams.",
+    "summary": "Six territories, one conversation. The first is a complex adaptive system read from the outside in; the rest turn the same grammar of interaction and feedback on traffic, auctions, learning, household tools, teams and the record itself.",
     "chapters": [
       {
         "num": "01",
         "title": "The Story of a Million Stars: a Complex Adaptive System",
         "scale": "cosmic",
-        "period": "2013 - 2018",
+        "period": "2013 – 2018 · UT Arlington Astrophysics & LSST",
         "summary": "Simulating 662,772 globular clusters and 17.88 million binary black holes at UT Arlington, watching a million stars rearrange themselves, and finding that the same feedback rules traffic, auctions and teams."
       },
       {
         "num": "02",
-        "title": "Making Sense in 50 Milliseconds - From Red Lights to Ad Auctions",
+        "title": "Making Sense in 50 Milliseconds—From Red Lights to Ad Auctions",
         "scale": "system",
-        "period": "2018 - 2026"
+        "period": "2018 – 2026 · Recommendation Systems, Marketplace Pricing & Ad Infrastructure",
+        "summary": "Reverse-engineering a traffic-light countdown, writing down an ad-serving path that keeps its tail latency down without shrinking the model, and asking what the Growth Trap does to the people on the other side of the screen."
       },
       {
         "num": "03",
-        "title": "Designing AI That Keeps Us in the Driver's Seat",
-        "scale": "human",
-        "period": "2024 - 2026"
+        "title": "Learning That Outlasts the Lesson",
+        "scale": "learning",
+        "period": "2019 – Present · Open Learning, Open Learning Lab & the Household Agent",
+        "summary": "A mind map recovered from a 2023 file, a working draft on open learning, and a proposed experiment asking the duller question: what can a learner still do on their own once the tutor closes the tab?"
       },
       {
         "num": "04",
+        "title": "Designing AI That Keeps Us in the Driver’s Seat",
+        "scale": "human",
+        "period": "2024 – 2026 · Kin Domi, Open Learning Lab & Household AI",
+        "summary": "Riding in self-driving Teslas with Palo Alto seniors, reclaiming play as lifelong curiosity, and building local tools that sharpen human judgment instead of replacing it."
+      },
+      {
+        "num": "05",
         "title": "Civilization: It Takes All Kinds",
         "scale": "civic",
-        "period": "2018 - present"
+        "period": "2018 – Present · Domi’s Mind Waves & Civic Notes",
+        "summary": "From human capital in an ‘organized farm’ to organizing intelligence with empowered individuals — and a proposed measure of a resilient, capable team: collective competence with mission alignment, holding diversity and individuality at once."
+      },
+      {
+        "num": "06",
+        "title": "What Should Still Be Here in Ten Years",
+        "scale": "archive",
+        "period": "2008 – Present · Older Writing, Films & Projects",
+        "summary": "Older writing, the film index and the project portfolio."
       }
     ]
   },
@@ -809,5 +844,1303 @@
       "summary": "Doctoral work on globular clusters and binary black holes, alongside notes on reproducible computational research.",
       "keyInsight": "Numerical simulation, statistical analysis and reproducible workflows provided the methodological basis for Domi's later work."
     }
-  ]
+  ],
+  "catalogue": {
+    "note": "Generated from green-app/src/data/catalogue.ts. Placement on the map and search visibility are separate flags.",
+    "territories": [
+      {
+        "id": "the-universe",
+        "num": "01",
+        "title": {
+          "en": "The universe",
+          "zh": "宇宙"
+        },
+        "question": {
+          "en": "What can we learn from two black holes orbiting each other?",
+          "zh": "从两颗相互绕转的黑洞中，我们能读出什么？"
+        },
+        "entryCount": 9
+      },
+      {
+        "id": "making-decisions",
+        "num": "02",
+        "title": {
+          "en": "Making decisions",
+          "zh": "做决定"
+        },
+        "question": {
+          "en": "What can I decide in the time it takes a light to change?",
+          "zh": "等红灯的工夫，我能做出怎样的判断？"
+        },
+        "entryCount": 9
+      },
+      {
+        "id": "learning",
+        "num": "03",
+        "title": {
+          "en": "Learning",
+          "zh": "学习"
+        },
+        "question": {
+          "en": "What is still mine after the tutor closes the tab?",
+          "zh": "关掉那个标签页之后，还有什么留在我这儿？"
+        },
+        "entryCount": 8
+      },
+      {
+        "id": "human-agency",
+        "num": "04",
+        "title": {
+          "en": "Human agency",
+          "zh": "人的自主性"
+        },
+        "question": {
+          "en": "When does a tool give me more room to choose?",
+          "zh": "工具在什么时候能让我有更多选择？"
+        },
+        "entryCount": 15
+      },
+      {
+        "id": "working-together",
+        "num": "05",
+        "title": {
+          "en": "Working together",
+          "zh": "一起做事"
+        },
+        "question": {
+          "en": "What can we see together that neither of us saw alone?",
+          "zh": "我们一起看，能看见哪些独自看不见的东西？"
+        },
+        "entryCount": 19
+      },
+      {
+        "id": "things-worth-preserving",
+        "num": "06",
+        "title": {
+          "en": "Things worth preserving",
+          "zh": "值得保留的"
+        },
+        "question": {
+          "en": "What should still be here in ten years?",
+          "zh": "十年之后，还有什么应该留在这儿？"
+        },
+        "entryCount": 9
+      }
+    ],
+    "entries": [
+      {
+        "id": "essay-open-learning",
+        "url": "https://domij.info/articles/blog/open-learning.html",
+        "title": "Open Learning: From Individual Potential to Collective Discovery",
+        "titleZh": "开放学习：从个人潜能到共同发现",
+        "kind": "writing",
+        "stage": "working-draft",
+        "territory": "learning",
+        "date": "2026-11-17",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-learning-about-learning",
+        "url": "https://domij.info/articles/blog/learning-about-learning.html",
+        "title": "Design for Learning: Decoded Learning about Learning Mind Map",
+        "titleZh": "为学习而设计：解读「关于学习的学习」思维导图",
+        "kind": "writing",
+        "stage": "working-draft",
+        "territory": "learning",
+        "date": "2026-11-18",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-open-learning-lab-protocol",
+        "url": "https://domij.info/articles/github/open-learning-lab.html",
+        "title": "Open Learning Lab: Beyond the Fluency Illusion with an 8-Agent Closed-Loop Pipeline",
+        "kind": "research",
+        "stage": "proposed-protocol",
+        "territory": "learning",
+        "date": "2026-08",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-baby-ai-edge-specs",
+        "url": "https://domij.info/articles/github/baby-ai.html",
+        "title": "baby-AI: Raising a Household Agent on Edge Hardware",
+        "kind": "project",
+        "stage": "design-spec",
+        "territory": "human-agency",
+        "date": "2026-04",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-imessage-ai-router",
+        "url": "https://domij.info/articles/blog/imessage-ai-router.html",
+        "title": "Life Hack: iMessage as a Low-Bandwidth Router to the Internet",
+        "kind": "experiment",
+        "stage": "field-beta",
+        "territory": "human-agency",
+        "date": "2026-04",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-reclaiming-play",
+        "url": "https://domij.info/articles/substack/reclaiming-play-as-a-life-skill.html",
+        "title": "🌱 Reclaiming Play as a Life Skill",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "human-agency",
+        "date": "2025-03",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-tesla-seniors-safety",
+        "url": "https://domij.info/articles/substack/tesla-seniors-love-your-self-drivingnow.html",
+        "title": "Tesla, Seniors Love Your Self-Driving—Now Let’s Make It Safer for Them",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "human-agency",
+        "date": "2025-03",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-overachievers-responsibility",
+        "url": "https://domij.info/articles/substack/overachievers-responsibility-reflection.html",
+        "title": "Overachiever’s Responsibility: Reflection on Leadership, Alignment, and Sustainable Growth",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "working-together",
+        "date": "2025-02",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-colorful-year-rhythm",
+        "url": "https://domij.info/articles/substack/a-colorful-year-ahead.html",
+        "title": "A Colorful Year Ahead",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "working-together",
+        "date": "2025-01",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-applovin-hypergrowth-repository",
+        "url": "https://domij.info/articles/github/observations-in-advertising.html",
+        "title": "Trace of AppLovin’s 7x Annual Hypergrowth",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "making-decisions",
+        "date": "2024-11",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-serendipity-and-highlands",
+        "url": "https://domij.info/articles/substack/serendipity-where-it-sparks.html",
+        "title": "Serendipity: where it sparks",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "the-universe",
+        "date": "2024-12",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-starting-new-venture-kindomi",
+        "url": "https://domij.info/articles/substack/starting-a-new-venture.html",
+        "title": "Starting a New Venture",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "human-agency",
+        "date": "2024-12",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-coach-seeking-reflection",
+        "url": "https://domij.info/articles/substack/reflections-from-coach-seeking-impulse.html",
+        "title": "Reflections from Coach-Seeking Impulse",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "learning",
+        "date": "2024-12",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-third-ear-twinmind-ama",
+        "url": "https://domij.info/articles/medium/another-team-building-skynet-in-the-name-of-jarvis-ama-163389dc5285.html",
+        "title": "Another team building Skynet, in the name of Jarvis — AMA",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "human-agency",
+        "date": "2024-11",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-dark-mode-decision-workflow",
+        "url": "https://domij.info/articles/medium/is-dark-mode-doing-more-harm-than-good-a-deeper-look-at-our-choices-a9685daad170.html",
+        "title": "Is Dark Mode Doing More Harm Than Good? A Deeper Look at Our Choices",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "making-decisions",
+        "date": "2024-11",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-applovin-hypergrowth-trace",
+        "url": "https://domij.info/articles/medium/trace-of-applovins-7x-annual-hypergrowth-39dcb154f5d0.html",
+        "title": "Trace of AppLovin’s 7x Annual Hypergrowth",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "making-decisions",
+        "date": "2024-11",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-rethinking-digital-advertising",
+        "url": "https://domij.info/articles/medium/rethinking-digital-advertising-from-guesswork-to-user-engagement-6e1916a2aced.html",
+        "title": "Rethinking Digital Advertising: From Guesswork to User Engagement",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "making-decisions",
+        "date": "2024-10",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-traffic-lights-to-life-direction",
+        "url": "https://domij.info/articles/medium/from-traffic-lights-to-lifes-direction-57176d5d7a06.html",
+        "title": "From Traffic Lights to Life’s Direction",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "making-decisions",
+        "date": "2023-10",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-illegible-handwriting-bandwidth",
+        "url": "https://domij.info/articles/medium/why-is-some-professional-handwriting-illegible-d07bd8acb818.html",
+        "title": "Why is some professional handwriting illegible?",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "making-decisions",
+        "date": "2023-10",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-all-about-chatgpt",
+        "url": "https://domij.info/articles/blog/all-about-chatgpt.html",
+        "title": "All About ChatGPT: Flat Correlation, Unit Economics & Alignment",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "making-decisions",
+        "date": "2023-02",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-free-market-possibility-universe",
+        "url": "https://domij.info/articles/blog/free-market-in-a-possibility-universe.html",
+        "title": "Free Market in a Possibility Universe & The Collaborative Manifesto",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "working-together",
+        "date": "2019-09",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-future-of-advertising-demand-profiling",
+        "url": "https://domij.info/articles/medium/the-future-of-advertising-moving-beyond-relevance-to-demand-profiling-and-dynamic-personalization-5f4ccc03697c.html",
+        "title": "The Future of Advertising — Moving Beyond Relevance to Demand Profiling and Dynamic Personalization",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "making-decisions",
+        "date": "2024-10",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-building-context-for-reading",
+        "url": "https://domij.info/articles/substack/building-the-context-for-reading.html",
+        "title": "Building the Context for Reading Expectations",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "learning",
+        "date": "2024-11",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-hello-world-substack",
+        "url": "https://domij.info/articles/substack/hello-world.html",
+        "title": "Hello World!",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "working-together",
+        "date": "2024-11",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-momentum-momentum-momentum",
+        "url": "https://domij.info/articles/substack/momentum-momentum-momentum.html",
+        "title": "Momentum, Momentum, Momentum!",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "working-together",
+        "date": "2024-12",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-libertyearth-and-future-spec",
+        "url": "https://domij.info/articles/github/libertyearth-and-future.html",
+        "title": "LibertyEarth & The Future Project: Civic Stewardship and the Collaborative Society",
+        "kind": "proposal",
+        "stage": "proposal",
+        "territory": "working-together",
+        "date": "2019–2025",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-boeing-vs-spacex-challenge",
+        "url": "https://domij.info/articles/medium/boeings-future-at-stake-the-growing-challenge-from-spacex-177b63b10882.html",
+        "title": "Boeing’s Future at Stake: The Growing Challenge from SpaceX",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "the-universe",
+        "date": "2023-03",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-evtol-dilemma-cultural-difference",
+        "url": "https://domij.info/articles/medium/observation-the-dilemma-and-cultural-difference-behind-the-evtol-field-df42e91af109.html",
+        "title": "Observation: the dilemma and cultural difference behind the eVTOL field",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "the-universe",
+        "date": "2023-10",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-why-tiktok-is-so-popular",
+        "url": "https://domij.info/articles/medium/why-tiktok-is-so-popular-6fcc7b678bc7.html",
+        "title": "Why TikTok is so popular",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "human-agency",
+        "date": "2024-11",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "essay-astrophysics-bbh-research",
+        "url": "https://domij.info/articles/research/astrophysics-bbh-dissertation.html",
+        "title": "Prospective Detection of Binary Black Holes in the Local Universe with Gravitational Waves",
+        "kind": "research",
+        "stage": "research-result",
+        "territory": "the-universe",
+        "date": "2018-07",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "cluster-sandbox",
+        "url": "https://domij.info/cluster/",
+        "title": "Globular cluster sandbox: binary black holes and LISA",
+        "kind": "live-app",
+        "stage": "interactive-model",
+        "territory": "the-universe",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "wormholes-explorer",
+        "url": "https://domij.info/wormholes/",
+        "title": "Euclidean wormholes: from geometry to statistics",
+        "kind": "live-app",
+        "stage": "interactive-model",
+        "territory": "the-universe",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "newtonian-noise-explorer",
+        "url": "https://domij.info/newtonian-noise/",
+        "title": "Atmospheric Newtonian noise: from air to strain",
+        "kind": "live-app",
+        "stage": "interactive-model",
+        "territory": "the-universe",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "dissertation-pdf",
+        "url": "https://domij.info/pdfs/main.pdf",
+        "title": "Prospective Detection of Binary Black Holes in the Local Universe with Gravitational Waves (full PDF)",
+        "kind": "research",
+        "stage": "research-result",
+        "territory": "the-universe",
+        "date": "2018-07",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "shared-knowledge",
+        "url": "https://domij.info/shared-knowledge/",
+        "title": "Two people, a wider horizon",
+        "titleZh": "两个人，更宽的视野",
+        "kind": "live-app",
+        "stage": "conceptual-model",
+        "territory": "learning",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "future-of-education",
+        "url": "https://domij.info/future-of-education/",
+        "title": "我对未来教育的期待",
+        "kind": "writing",
+        "stage": "working-draft",
+        "territory": "learning",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "knowledge-boundary",
+        "url": "https://domij.info/knowledge/",
+        "title": "Knowledge boundary: how a model's reach grows",
+        "kind": "live-app",
+        "stage": "conceptual-model",
+        "territory": "learning",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "opening-letter-en",
+        "url": "https://domij.info/letter/",
+        "title": "Hello, new world.",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "human-agency",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "opening-letter-zh",
+        "url": "https://domij.info/letter/zh/",
+        "title": "你好，新世界。",
+        "kind": "writing",
+        "stage": "published",
+        "territory": "human-agency",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "imessage-beta",
+        "url": "https://domij.info/beta/",
+        "title": "Life Hack: iMessage as a Router to the Internet (beta)",
+        "titleZh": "iMessage 作为通往互联网的路由器（测试版）",
+        "kind": "live-app",
+        "stage": "field-beta",
+        "territory": "human-agency",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "kin-domi",
+        "url": "https://kindomi.net/",
+        "title": "Kin Domi, Inc.",
+        "kind": "project",
+        "stage": "live-service",
+        "territory": "human-agency",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "mindwave-x",
+        "url": "https://mindwave.business/",
+        "title": "MindWave X",
+        "kind": "project",
+        "stage": "live-service",
+        "territory": "human-agency",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "birth-of-mindwave-x",
+        "url": "https://domij.info/birth-of-mindwave-x.html",
+        "title": "Birth of MindWave X",
+        "kind": "writing",
+        "stage": "archive",
+        "territory": "human-agency",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "space-y-sim",
+        "url": "https://space.domij.info/",
+        "title": "Space Y Sim",
+        "kind": "live-app",
+        "stage": "simulation",
+        "territory": "human-agency",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "new-frontier-repo",
+        "url": "https://github.com/domijin/new-frontier",
+        "title": "new-frontier: an autonomous space company playing Space Y Sim",
+        "kind": "experiment",
+        "stage": "experiment",
+        "territory": "human-agency",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "libertyearth-repo",
+        "url": "https://github.com/domijin/LibertyEarth",
+        "title": "LibertyEarth",
+        "kind": "proposal",
+        "stage": "proposal",
+        "territory": "working-together",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "future-project-repo",
+        "url": "https://github.com/domijin/future",
+        "title": "The Future Project",
+        "kind": "proposal",
+        "stage": "proposal",
+        "territory": "working-together",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "projects-portfolio",
+        "url": "https://domij.info/projects/",
+        "title": "Product portfolio: five live tools",
+        "titleZh": "产品集锦：五件在线工具",
+        "kind": "project",
+        "stage": "live-service",
+        "territory": "working-together",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": false,
+          "llms": true,
+          "agent": true,
+          "index": false
+        }
+      },
+      {
+        "id": "hackwing",
+        "url": "https://hackwing.domij.info/",
+        "title": "HackWing",
+        "kind": "live-app",
+        "stage": "live-service",
+        "territory": "working-together",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "meetwing",
+        "url": "https://meetwing.app/",
+        "title": "MeetWing",
+        "kind": "live-app",
+        "stage": "live-service",
+        "territory": "working-together",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "market-desk",
+        "url": "https://stock.domij.info/",
+        "title": "Domi Market Desk",
+        "kind": "live-app",
+        "stage": "live-service",
+        "territory": "working-together",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "second-try",
+        "url": "https://notebook.domij.info/",
+        "title": "Second Try",
+        "titleZh": "Second Try（错题本）",
+        "kind": "live-app",
+        "stage": "live-service",
+        "territory": "working-together",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "taste-swipe",
+        "url": "https://taste-swipe.domij.info/",
+        "title": "TasteSwipe",
+        "kind": "live-app",
+        "stage": "live-service",
+        "territory": "working-together",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "writing-archive",
+        "url": "https://domij.info/articles/",
+        "title": "All writing: essays, drafts and notes",
+        "titleZh": "全部文章：随笔、草稿与笔记",
+        "kind": "archive",
+        "stage": "index",
+        "territory": "things-worth-preserving",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "universe-archive",
+        "url": "https://domij.info/archives.html",
+        "title": "Domi's Universe: sci-fi mind, engineer hand",
+        "kind": "archive",
+        "stage": "index",
+        "territory": "things-worth-preserving",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "psa-archive",
+        "url": "https://domij.info/psa-videos/",
+        "title": "公益影像档案馆 PSA Archive",
+        "kind": "archive",
+        "stage": "archive",
+        "territory": "things-worth-preserving",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": false,
+          "llms": true,
+          "agent": true,
+          "index": false
+        }
+      },
+      {
+        "id": "hackertube",
+        "url": "https://domij.info/HackerTube/",
+        "title": "HackerTube",
+        "kind": "archive",
+        "stage": "archive",
+        "territory": "things-worth-preserving",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": false,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "hackertube-comments",
+        "url": "https://domij.info/HackerTube/comments.html",
+        "title": "HackerTube: comments",
+        "kind": "archive",
+        "stage": "archive",
+        "territory": "things-worth-preserving",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": false,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "soar-finance",
+        "url": "https://domij.info/projects/soar-finance/",
+        "title": "SOAR Finance: a monthly donation reconciliation case study",
+        "titleZh": "SOAR Finance：每月捐赠对账案例",
+        "kind": "project",
+        "stage": "public-case-study",
+        "territory": "working-together",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "about-page",
+        "url": "https://domij.info/pages/about-me.html",
+        "title": "About me",
+        "titleZh": "关于我",
+        "kind": "archive",
+        "stage": "archive",
+        "territory": "things-worth-preserving",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "research-page",
+        "url": "https://domij.info/pages/research.html",
+        "title": "Research",
+        "kind": "archive",
+        "stage": "archive",
+        "territory": "things-worth-preserving",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "footprint-page",
+        "url": "https://domij.info/pages/footprint.html",
+        "title": "Footprint",
+        "kind": "archive",
+        "stage": "archive",
+        "territory": "things-worth-preserving",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "legacyall-about-chatgpt-html",
+        "url": "https://domij.info/all-about-chatgpt.html",
+        "title": "All about chatGPT",
+        "kind": "writing",
+        "stage": "archive",
+        "territory": "making-decisions",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "legacyfree-market-in-a-possibility-universe-html",
+        "url": "https://domij.info/free-market-in-a-possibility-universe.html",
+        "title": "Free Market in a Possibility Universe",
+        "kind": "writing",
+        "stage": "archive",
+        "territory": "working-together",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "legacyhello-world-again-html",
+        "url": "https://domij.info/hello-world-again.html",
+        "title": "Hello World Again",
+        "kind": "writing",
+        "stage": "archive",
+        "territory": "working-together",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "legacylessons-that-every-startup-should-learn-early-html",
+        "url": "https://domij.info/lessons-that-every-startup-should-learn-early.html",
+        "title": "Lessons that every startup should learn early",
+        "kind": "writing",
+        "stage": "archive",
+        "territory": "working-together",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "legacymanifesto-html",
+        "url": "https://domij.info/manifesto.html",
+        "title": "Manifesto",
+        "kind": "writing",
+        "stage": "archive",
+        "territory": "working-together",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "legacywhite-paper-a-future-imaged-html",
+        "url": "https://domij.info/white-paper-a-future-imaged.html",
+        "title": "White paper - A future imaged",
+        "kind": "writing",
+        "stage": "archive",
+        "territory": "the-universe",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
+        "id": "legacyworkflow-and-methodology-html",
+        "url": "https://domij.info/workflow-and-methodology.html",
+        "title": "WorkFlow and Methodology",
+        "kind": "writing",
+        "stage": "archive",
+        "territory": "things-worth-preserving",
+        "external": false,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      }
+    ]
+  }
 }

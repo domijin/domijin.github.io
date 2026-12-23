@@ -39,6 +39,10 @@ case "$cmd" in
       "${ROOT_DIR}" "${ROOT_DIR}" "${KEEP_DIR}" "" || true
 
     cd "${GREEN_APP_DIR}"
+    # Keep the machine-readable descriptions of the site in step with the
+    # shared catalogue, so the published sitemap and the agent files cannot
+    # drift away from the pages the site actually holds.
+    node --no-warnings "${ROOT_DIR}/scripts/generate-discovery-files.mjs"
     npm run export:root
     # Replace the previous root export so stale hashed chunks do not
     # accumulate. The outgoing generation's files are put back below, so one

@@ -265,7 +265,9 @@ try {
       `titleBefore=${JSON.stringify(titleBeforeNext)} titleAfter=${JSON.stringify(titleAfterNext)} events=${JSON.stringify(afterNextPostFollows)}`
     );
 
-    // Inside reader, click the suggested next piece link -> always uses current essay's slug as from_slug
+    // Inside reader, click the suggested next piece link -> always uses current essay's slug as from_slug.
+    const expectedFrom = "another-team-building-skynet-in-the-name-of-jarvis-ama-163389dc5285";
+    const expectedTo = "tesla-seniors-love-your-self-drivingnow";
     await page.click('dialog[open] aside[aria-label="Suggested next piece"] a');
     await sleep(150);
     events = await getDataLayerEvents(page);
@@ -274,9 +276,9 @@ try {
     check(
       "home: in-reader recommendation uses current essay slug as from_slug",
       readerRecFollows.length === beforeNextPostCount + 1 &&
-        lastReaderRec?.params?.from_slug === "tesla-seniors-love-your-self-drivingnow" &&
-        lastReaderRec?.params?.to_slug === "starting-a-new-venture",
-      JSON.stringify(readerRecFollows)
+        lastReaderRec?.params?.from_slug === expectedFrom &&
+        lastReaderRec?.params?.to_slug === expectedTo,
+      `from=${expectedFrom} events=${JSON.stringify(readerRecFollows)}`
     );
 
     // Close reader
@@ -453,7 +455,7 @@ try {
     });
 
     await page.goto(`${ORIGIN}/`, { waitUntil: "domcontentloaded", timeout: 30000 });
-    await page.waitForSelector("section#realtime-decisions article", { timeout: 15000 });
+    await page.waitForSelector("section#making-decisions article", { timeout: 15000 });
 
     // Open an essay via ReaderPaths ("Back an idea" -> "Starting a New Venture")
     await page.waitForSelector('section#reader-paths [role="group"] button', { timeout: 10000 });

@@ -13,7 +13,8 @@ html {
 
 /* Custom scrollbar and smooth touch adjustments */
 @media (max-width: 640px) {
-  html, body {
+  html,
+  body {
     overflow-x: hidden;
   }
 }
@@ -69,8 +70,260 @@ pre code {
 }
 
 /* Draft source records remain readable without expanding the essay by default. */
-.source-record { margin: 1.5rem 0; padding: 1rem; border: 1px solid #e2e8f0; border-radius: .75rem; background: #f8fafc; }
-.source-record summary { cursor: pointer; color: #0369a1; font: 15px/1.6 system-ui, sans-serif; }
-.source-record summary:focus-visible { outline: 3px solid #0284c7; outline-offset: 4px; }
-.source-record pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.65 ui-monospace, monospace; }
-.source-record h3 { margin: 1.5rem 0 .75rem; font-weight: 600; }
+.source-record {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+}
+.source-record summary {
+  cursor: pointer;
+  color: #0369a1;
+  font:
+    15px/1.6 system-ui,
+    sans-serif;
+}
+.source-record summary:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 4px;
+}
+.source-record pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    13px/1.65 ui-monospace,
+    monospace;
+}
+.source-record h3 {
+  margin: 1.5rem 0 0.75rem;
+  font-weight: 600;
+}
+
+/* Keep the instrument controls, the scene and both plots in the same view.
+   Longer source notes follow the live view in document flow. */
+.clusterSource:not(:empty) {
+  padding: 12px 16px;
+}
+.clusterSource > div {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.clusterSource > div > div:first-child {
+  min-width: 170px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.clusterSource > div > div:last-child {
+  flex: 1;
+}
+.clusterFrame .researchObjective > button span {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .clusterSource > div {
+    display: block;
+  }
+  .clusterSource > div > div:first-child {
+    flex-direction: row;
+  }
+}
+@media (min-width: 1000px) {
+  #gc-simulation {
+    width: min(96vw, 1620px);
+    margin-inline: calc(50% - min(48vw, 810px));
+    scroll-margin-top: 74px;
+  }
+  .clusterFrame {
+    --stage: clamp(435px, calc(100svh - 245px), 780px);
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  .clusterPage .clusterFrame {
+    --stage: clamp(390px, calc(100svh - 287px), 960px);
+  }
+  .clusterPage > section > div {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 18px;
+  }
+  .clusterPage > section > div > div:last-child {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .clusterPage > section {
+    padding-block: 8px;
+  }
+  .clusterFrame > div:nth-child(-n + 2) {
+    padding-block: 7px;
+  }
+  .clusterStage {
+    display: grid;
+    grid-template-columns: clamp(240px, 22%, 335px) 1fr clamp(325px, 31%, 490px);
+    grid-template-rows: auto;
+    min-height: var(--stage);
+    background: #071524;
+    position: relative;
+  }
+  .clusterScene {
+    grid-column: 2;
+    grid-row: 1;
+    height: auto;
+    min-height: var(--stage);
+    border-inline: 1px solid #193549;
+    background: radial-gradient(#102b48, #040d18);
+  }
+  .clusterScene > div:first-child {
+    position: absolute !important;
+    inset: 0;
+  }
+  .clusterPanels,
+  .clusterCharts {
+    display: flex;
+    flex-direction: column;
+    grid-row: 1;
+    padding: 0;
+    min-width: 0;
+  }
+  .clusterPanels {
+    grid-column: 1;
+  }
+  .clusterCharts {
+    grid-column: 3;
+  }
+  .clusterCharts > div {
+    padding: 10px 12px;
+    min-width: 0;
+    margin: 0;
+  }
+  .clusterPanels > div {
+    margin: 0;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .clusterPanels > div:first-child {
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid #59472f;
+  }
+
+  .binaryCatalogue > div:first-child {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .binaryCatalogue > div:nth-child(2) {
+    gap: 4px;
+  }
+  .binaryCatalogue > div:last-child {
+    padding: 7px;
+  }
+  .clusterPanels .researchObjective {
+    margin-top: auto;
+    padding: 0;
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .researchObjective > button > span:last-child > span:first-child {
+    display: none;
+  }
+  .researchObjective > div {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: #091f33;
+    z-index: 5;
+    width: min(500px, 50%);
+    padding: 18px;
+    max-height: 85%;
+    overflow: auto;
+    transform: translateX(clamp(240px, 22vw, 335px));
+  }
+  .frequencyPlot,
+  .timePlot {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .frequencyPlot {
+    flex: 1.5;
+  }
+  .timePlot {
+    flex: 1;
+  }
+  .frequencyPlot > *,
+  .timePlot > * {
+    margin: 0;
+  }
+  .frequencyPlot > div:last-child,
+  .timePlot > div:last-child {
+    padding: 3px;
+    flex: 1;
+    position: relative;
+    min-height: 120px;
+  }
+  .timePlot > div:last-child {
+    min-height: 84px;
+  }
+  .clusterCharts svg {
+    position: absolute;
+    inset: 3px;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+  }
+  .clusterCharts svg text {
+    font-size: 10px;
+  }
+  @media (max-width: 1150px), (max-height: 750px) {
+    .clusterPanels > div,
+    .clusterCharts > div {
+      padding: 6px 9px;
+    }
+    .binaryCatalogue > div:last-child {
+      padding: 4px;
+    }
+    .clusterPanels p,
+    .clusterPanels span,
+    .clusterPanels strong {
+      line-height: 1.3;
+    }
+    .binaryCatalogue > div:first-child {
+      display: block;
+    }
+    .binaryCatalogue > div:first-child > span {
+      display: block;
+    }
+    .binaryCatalogue > div:nth-child(2) button {
+      padding: 3px 5px;
+    }
+    .clusterPage > section > div > div:last-child {
+      max-width: 145px;
+    }
+    .clusterPage > section > div {
+      gap: 10px;
+    }
+    .clusterPage > section > div p {
+      font-size: 11px;
+    }
+  }
+}
+.journey > header {
+  background: #fafbf8f5;
+  border-color: #d7e3e6;
+}
+.journey > main > section {
+  border-top: 1px solid #d7e3e6;
+  padding-top: 2.5rem;
+}
+.journey > main > section h2 {
+  font-family: Georgia, "Songti SC", serif;
+  letter-spacing: -0.035em;
+  color: #163e53;
+  font-weight: 400;
+}
+.journey > main > section > div.bg-white {
+  box-shadow: none;
+  border-color: #d7e3e6;
+}
