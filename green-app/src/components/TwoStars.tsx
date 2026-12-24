@@ -1,15 +1,52 @@
 import { useEffect, useRef, useState } from "react";
+import { cues } from "@/data/voiceNote";
 
 // Compare circular orbits of two one-solar-mass stars. With separation
 // in AU, Kepler's third law gives P² = a³ / 2 in Earth years.
 // https://openlearninglibrary.mit.edu/courses/course-v1:MITx+16.00x+2T2019/courseware/89afcc2356ec40b08ad327c3bf8c1523/92be43c56b7049619b2e8da423afd6b6/3
-export default function TwoStars({ zh, playing }: { zh: boolean; playing: boolean }) {
-  const [distance, setDistance] = useState(1.6);
+const cueStart = (needle: string, fallback: number) => {
+  const cue = cues.find(([, en]) => en.includes(needle));
+  return cue ? cue[0] : fallback;
+};
+// Narration script: at "Bring them a little closer." the separation eases in,
+// so by "Do they go faster, or slower?" the pair is closer and orbiting faster.
+const SCRIPT_FROM = cueStart("Bring them a little closer", 28.11);
+const SCRIPT_TO = cueStart("Do they go faster", 29.88);
+const DIST_FAR = 1.6;
+const DIST_CLOSE = 0.8;
+
+function scriptedDistance(t: number): number {
+  if (t <= SCRIPT_FROM) return DIST_FAR;
+  if (t >= SCRIPT_TO) return DIST_CLOSE;
+  const u = (t - SCRIPT_FROM) / (SCRIPT_TO - SCRIPT_FROM);
+  const s = u * u * (3 - 2 * u);
+  return DIST_FAR + (DIST_CLOSE - DIST_FAR) * s;
+}
+
+export default function TwoStars({
+  zh,
+  playing,
+  time,
+}: {
+  zh: boolean;
+  playing: boolean;
+  time: number;
+}) {
+  const [distance, setDistance] = useState(DIST_FAR);
   const period = Math.sqrt(distance ** 3 / 2);
   const radius = 74 * distance;
   const phase = useRef(0);
   const orbit = useRef<SVGGElement>(null);
   const drag = useRef<{ x: number; start: number; side: number } | null>(null);
+  const follow = useRef(true);
+
+  // Follow the narration script until the visitor drags the separation
+  // themselves, so the change is shown automatically while listening.
+  useEffect(() => {
+    if (!follow.current) return;
+    const d = scriptedDistance(time);
+    setDistance((prev) => (Math.abs(prev - d) > 0.001 ? d : prev));
+  }, [time]);
 
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -61,6 +98,7 @@ export default function TwoStars({ zh, playing }: { zh: boolean; playing: boolea
           if (!d || !e.isPrimary) return;
           const scale = e.currentTarget.getScreenCTM()?.a || 1;
           const next = d.start + d.side * (e.clientX - d.x) / (74 * scale);
+          follow.current = false;
           setDistance(Math.max(0.5, Math.min(2, Math.round(next * 20) / 20)));
         }}
         onLostPointerCapture={() => { drag.current = null; }}
@@ -91,7 +129,7 @@ export default function TwoStars({ zh, playing }: { zh: boolean; playing: boolea
         <span>{zh ? "靠近" : "Closer"}</span>
         <input type="range" aria-label={label} min=".5" max="2" step=".05" value={distance}
           aria-valuetext={distance.toFixed(2) + " " + units}
-          onChange={e => setDistance(e.target.valueAsNumber)} />
+          onChange={e => { follow.current = false; setDistance(e.target.valueAsNumber); }} />
         <span>{zh ? "远离" : "Further"}</span>
       </label>
       <div className="orbitReadout">

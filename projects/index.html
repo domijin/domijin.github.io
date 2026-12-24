@@ -15,7 +15,7 @@
   <meta name="theme-color" content="#f8fafc">
   <title>Product portfolio | Domi Jin</title>
   <link rel="canonical" href="https://domij.info/projects/">
-  <link rel="icon" href="https://domij.info/images/favicon.ico">
+  <link rel="icon" href="/images/favicon.ico">
   <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
@@ -57,10 +57,10 @@
   <main class="container page-main" id="main">
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
-        <p class="hero-kicker">Product Portfolio · Five Live Builds</p>
+        <p class="hero-kicker">Product Portfolio · Five Live Builds + Two Medical Research Projects</p>
         <h1 id="page-title">Product portfolio</h1>
         <p class="hero-lead">
-          I build tools that help people act on what they know. These five live projects explore that idea across events, daily market briefings, study and travel.
+          I build tools that help people act on what they know. Five live projects explore that idea across events, daily market briefings, study and travel; two medical-research projects apply the same care to cognitive assessment and breast-cancer imaging.
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#events">Explore the projects <span aria-hidden="true">↓</span></a>
@@ -70,7 +70,7 @@
 
       <aside class="hero-card" aria-label="Visual index of the five projects">
         <div class="hero-card-header">
-          <span class="hero-card-kicker">Visual Index · 5 Projects · EN Demos</span>
+          <span class="hero-card-kicker">Visual Index · 7 Projects · EN Demos</span>
           <span class="sky-badge">9:16 Mobile</span>
         </div>
         <div class="hero-art-stage">
@@ -91,6 +91,8 @@
           <a href="#market-desk">Market Desk</a>
           <a href="#second-try">Second Try</a>
           <a href="#tasteswipe">TasteSwipe</a>
+          <a href="#cdt">CDT</a>
+          <a href="#bcsir">BCSIR</a>
         </nav>
       </aside>
     </section>
@@ -287,6 +289,52 @@
                 <div class="video-stage-footer">
                   <a href="demos/tasteswipe-script.md">Read narration script <span aria-hidden="true">↗</span></a>
                 </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="collection" id="medical" aria-labelledby="medical-research">
+        <div class="section-heading">
+          <p class="section-kicker">03 · Medical Research</p>
+          <h2 id="medical-research">Public-benefit medical research</h2>
+          <p>Two projects in cognitive and medical assessment. Each has a public page; neither is a clinical tool, and research data sit behind access controls.</p>
+        </div>
+
+        <div class="project-list">
+          <article class="project-card project-card--text" id="cdt">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="sky-badge">Cognitive assessment</span>
+                <span class="mono-badge">Invite-only workbench</span>
+              </div>
+              <h3>CDT Research Workbench — the Clock Drawing Test</h3>
+              <p class="project-summary">
+                A brief cognitive-assessment drawing task, reviewed blind by experts with an append-only reference ledger. It is Stage 1 of a validation programme asking whether policy-selected expert review produces more learning per expert minute than random review. The public page is policy and onboarding only — no research data sits there, and it is not a clinical diagnosis.
+              </p>
+              <div class="project-links">
+                <a class="btn-primary" href="https://cdt.kindomi.net/" target="_blank" rel="noopener noreferrer">
+                  Open the public page <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--text" id="bcsir">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="sky-badge">Breast MRI</span>
+                <span class="mono-badge">Sign-in workbench</span>
+              </div>
+              <h3>BCSIR — breast DCE-MRI tumor-segmentation robustness</h3>
+              <p class="project-summary">
+                A research project on the public MAMA-MIA benchmark (1,506 cases) studying how pretrained nnU-Net models hold up under source-collection and acquisition shift, and how much lightweight adaptation recovers — toward a reusable institutional adaptation playbook. A public landing page opens the gated workbench; not a clinical tool, and a defensible generalisation estimate matters more than a higher Dice score.
+              </p>
+              <div class="project-links">
+                <a class="btn-primary" href="https://bcsir.domij.info/" target="_blank" rel="noopener noreferrer">
+                  Open the public page <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
           </article>

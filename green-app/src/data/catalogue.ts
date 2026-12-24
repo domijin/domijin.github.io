@@ -675,20 +675,23 @@ const otherEntries: CatalogueEntry[] = [
     keywords: "letter opening hello new world introduction 2026",
     discoverability: { ...ALL },
   }),
+  // -- 04 Human agency ------------------------------------------------------
   entry({
-    id: "opening-letter-zh",
-    url: "/letter/zh/",
-    title: "你好，新世界。",
-    kind: "writing",
-    stage: "published",
-    territory: "human-agency",
-    summary: "开场信的中文版，AI 协助翻译。",
-    summaryZh: "开场信的中文版，AI 协助翻译。",
-    keywords: "letter opening hello new world Chinese 中文 开场信",
+    id: "cdt-research",
+    url: "https://cdt.kindomi.net/",
+    external: true,
+    title: "CDT Research Workbench: the Clock Drawing Test",
+    titleZh: "CDT 研究平台：画钟测验",
+    kind: "research",
+    stage: "field-beta",
+    territory: "working-together",
+    summary:
+      "An invite-only research workbench for blind expert review and longitudinal inspection of Clock Drawing Test data — a brief cognitive-assessment drawing task. It is Stage 1 of the Supervision Control Plane validation ladder, asking whether policy-selected review beats random review per expert minute. The public page is policy and onboarding only; no research data sits there, and it is not a clinical tool.",
+    summaryZh:
+      "一个需邀请的研究工作台，用于对画钟测验（一种简便的认知评估绘图任务）做盲评与纵向查看。它是 Supervision Control Plane 验证阶梯的第一阶段，考察按策略挑选的复核是否比随机复核在每位专家每分钟上带来更多学习增益。公开页面只提供政策与接入说明，不含研究数据，也不是临床工具。",
+    keywords: "CDT clock drawing test cognitive assessment dementia expert review supervision control plane NHATS kindomi",
     discoverability: { ...ALL },
   }),
-
-  // -- 04 Human agency ------------------------------------------------------
   entry({
     id: "imessage-beta",
     url: "/beta/",
@@ -781,6 +784,22 @@ const otherEntries: CatalogueEntry[] = [
 
   // -- 05 Working together --------------------------------------------------
   entry({
+    id: "bcsir",
+    url: "https://bcsir.domij.info/",
+    external: true,
+    title: "BCSIR: breast DCE-MRI tumor-segmentation robustness",
+    titleZh: "BCSIR：乳腺 DCE-MRI 肿瘤分割的稳健性研究",
+    kind: "research",
+    stage: "field-beta",
+    territory: "working-together",
+    summary:
+      "An educational breast DCE-MRI tumor-segmentation research project on the public MAMA-MIA benchmark (1,506 cases): how pretrained nnU-Net models hold up under source-collection and acquisition shift, and how much lightweight adaptation recovers — toward a reusable institutional adaptation playbook. A public landing page opens a sign-in-gated workbench; not a clinical tool.",
+    summaryZh:
+      "一项基于公开 MAMA-MIA 数据集（1,506 例）的乳腺 DCE-MRI 肿瘤分割研究：考察预训练 nnU-Net 模型在来源与采集差异下的稳健性，以及轻量适配能恢复多少，目标是形成可复用的机构适配手册。公开着陆页通向一个需登录的工作台；不是临床工具。",
+    keywords: "BCSIR breast cancer tumor segmentation DCE-MRI MAMA-MIA nnU-Net robustness institutional adaptation workbench",
+    discoverability: { ...ALL },
+  }),
+  entry({
     id: "libertyearth-repo",
     url: "https://github.com/domijin/LibertyEarth",
     external: true,
@@ -813,16 +832,16 @@ const otherEntries: CatalogueEntry[] = [
   entry({
     id: "projects-portfolio",
     url: "/projects/",
-    title: "Product portfolio: five live tools",
-    titleZh: "产品集锦：五件在线工具",
+    title: "Product portfolio: five live tools and two medical-research projects",
+    titleZh: "产品集锦：五件在线工具与两个医学研究项目",
     kind: "project",
     stage: "live-service",
     territory: "working-together",
     summary:
-      "A portfolio page for five working tools — HackWing, MeetWing, Domi Market Desk, Second Try and TasteSwipe — each with a recorded walkthrough.",
+      "A portfolio page for five working tools — HackWing, MeetWing, Domi Market Desk, Second Try and TasteSwipe — each with a recorded walkthrough, plus two medical-research projects: the CDT Research Workbench and BCSIR.",
     summaryZh:
-      "五件可用工具的集锦页——HackWing、MeetWing、Domi Market Desk、Second Try 与 TasteSwipe——每件都配了一段录屏演示。",
-    keywords: "projects portfolio products demos HackWing MeetWing Market Desk Second Try TasteSwipe",
+      "五件可用工具的集锦页——HackWing、MeetWing、Domi Market Desk、Second Try 与 TasteSwipe——每件都配了一段录屏演示；另有两个医学研究项目：CDT 研究平台与 BCSIR。",
+    keywords: "projects portfolio products demos HackWing MeetWing Market Desk Second Try TasteSwipe CDT BCSIR medical research",
     // Kept out of the index and the sitemap, but listed and reachable.
     discoverability: kept(),
   }),

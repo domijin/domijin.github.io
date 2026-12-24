@@ -102,12 +102,8 @@ try {
     await p.waitForSelector("#full-letter:target");
     await paused();
     assert.equal(await p.$eval(".unfold article", el => getComputedStyle(el).transform), "none");
-    const paragraphs = () => p.$$eval("#full-letter p", els => els.map(el => el.textContent));
-    assert.deepEqual(await paragraphs(), letter.map(row => row[0]));
-    await p.click("#full-letter nav button");
-    await p.waitForSelector(".opening[lang=zh-CN]");
-    assert.deepEqual(await paragraphs(), letter.map(row => row[1]));
-    await p.click("#full-letter nav button");
+    const paragraphs = () => p.$$eval("#full-letter p", els => els.map(el => el.innerText));
+    assert.deepEqual(await paragraphs(), letter);
     await p.click("#full-letter nav a[href='#map']");
     await p.waitForSelector("#map:target");
     const items = () =>
@@ -182,7 +178,7 @@ try {
   await p.$eval("audio", a => { a.currentTime = a.duration - 0.35; });
   await p.waitForFunction(() => Math.abs(document.querySelector("#full-letter").getBoundingClientRect().top) < 2);
   assert.equal(await p.evaluate(() => document.activeElement.id), "full-letter");
-  assert.equal(await p.$eval("#full-letter p", el => el.textContent), letter[0][0]);
+  assert.equal(await p.$eval("#full-letter p", el => el.innerText), letter[0]);
   const scrollToEnd = async (height) => p.evaluate(async fraction => {
     const box = document.querySelector("#full-letter").getBoundingClientRect();
     window.scrollBy({ top: box.bottom - innerHeight * fraction, behavior: "instant" });
@@ -205,7 +201,7 @@ try {
   await p.waitForFunction(() => document.querySelector("audio").currentTime > .1);
   await p.$eval("audio", a => { a.currentTime = a.duration - 0.35; });
   await p.waitForFunction(() => document.activeElement.id === "full-letter");
-  assert.equal(await p.$eval("#full-letter p", el => el.textContent), letter[0][1]);
+  assert.equal(await p.$eval("#full-letter p", el => el.innerText), letter[0]);
   assert.equal((await scrollToEnd(.28)).opacity, 1);
 
   // The searchable archive lists entries marked for the archive and can be filtered.

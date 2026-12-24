@@ -308,7 +308,7 @@
 }
 .letterPaper p {
   font:
-    22px/1.68 Georgia,
+    22px/1.85 Georgia,
     "Songti SC",
     serif;
   margin: 1.25em 0;
@@ -621,7 +621,7 @@
   margin: clamp(40px, 9svh, 112px) 0 1em;
 }
 .letterColumn p {
-  font: clamp(19px, 2vw, 23px)/1.68 Georgia, "Songti SC", serif;
+  font: clamp(19px, 2vw, 23px)/1.85 Georgia, "Songti SC", serif;
   margin-block: 1.3em;
   text-wrap: pretty;
 }

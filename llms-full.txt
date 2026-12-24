@@ -3,7 +3,7 @@
 > Scientist. Builder. Founder.
 > A sci-fi mind. An engineer’s hands.
 
-- **Hello, new world.** Opening letter by Domi Jin on expression, AI and finding people who share his questions. [English](https://domij.info/letter/) · [中文](https://domij.info/letter/zh/) · [Interactive map](https://domij.info/#map)
+- **Hello, new world.** Opening letter by Domi Jin on expression, AI and finding people who share his questions. [English](https://domij.info/letter/) · [Interactive map](https://domij.info/#map)
 - **Website**: https://domij.info/
 - **Six territories, one map**: https://domij.info/#map — the universe, making decisions, learning, human agency, working together, and things worth preserving. Every page is listed in the searchable archive at https://domij.info/archive/ with the stage it is at.
 - **Euclidean wormhole learning page (English)**: `https://domij.info/wormholes/`. An interactive note adapted from the supplied summary of https://www.youtube.com/watch?v=MmfEEqiUrfo (captions unavailable). Includes a real-time GPU 4th-order Runge–Kutta null-geodesic ray-tracer and paired 2D ray cross-section covering the smooth Lorentzian DNEG throat (James et al. 2015, arXiv:1502.03809), a schematic WKB Euclidean pinch-off bounce, static BTZ null rays inside a reflective AdS₃ boundary box, and an illustrative ensemble/de Sitter contrast, alongside schematic topology, leading Cardy–BTZ entropy, and an exact three-member two-level ensemble. Euclidean saddles do not support Lorentzian travel. Primary references: arXiv:2002.08950, hep-th/9712251, 1405.5137, 1903.11115, 1912.00222, 2203.06511 and 1502.03809. General ensemble measures and de Sitter extension remain open questions.
@@ -246,7 +246,6 @@ When does a tool give me more room to choose?
 - [Another team building Skynet, in the name of Jarvis — AMA](https://domij.info/articles/medium/another-team-building-skynet-in-the-name-of-jarvis-ama-163389dc5285.html) — Writing; Published essay; 2024-11
 - [Why TikTok is so popular](https://domij.info/articles/medium/why-tiktok-is-so-popular-6fcc7b678bc7.html) — Writing; Published essay; 2024-11
 - [Hello, new world.](https://domij.info/letter/) — Writing; Published essay
-- [你好，新世界。](https://domij.info/letter/zh/) — Writing; Published essay
 - [Life Hack: iMessage as a Router to the Internet (beta) / iMessage 作为通往互联网的路由器（测试版）](https://domij.info/beta/) — Live app; Field beta
 - [Kin Domi, Inc.](https://kindomi.net/) — Project; Live service
 - [MindWave X](https://mindwave.business/) — Project; Live service
@@ -264,9 +263,11 @@ What can we see together that neither of us saw alone?
 - [Hello World!](https://domij.info/articles/substack/hello-world.html) — Writing; Published essay; 2024-11
 - [Momentum, Momentum, Momentum!](https://domij.info/articles/substack/momentum-momentum-momentum.html) — Writing; Published essay; 2024-12
 - [LibertyEarth & The Future Project: Civic Stewardship and the Collaborative Society](https://domij.info/articles/github/libertyearth-and-future.html) — Proposal; Proposal; 2019–2025
+- [CDT Research Workbench: the Clock Drawing Test / CDT 研究平台：画钟测验](https://cdt.kindomi.net/) — Research; Field beta
+- [BCSIR: breast DCE-MRI tumor-segmentation robustness / BCSIR：乳腺 DCE-MRI 肿瘤分割的稳健性研究](https://bcsir.domij.info/) — Research; Field beta
 - [LibertyEarth](https://github.com/domijin/LibertyEarth) — Proposal; Proposal
 - [The Future Project](https://github.com/domijin/future) — Proposal; Proposal
-- [Product portfolio: five live tools / 产品集锦：五件在线工具](https://domij.info/projects/) — Project; Live service; page requests noindex
+- [Product portfolio: five live tools and two medical-research projects / 产品集锦：五件在线工具与两个医学研究项目](https://domij.info/projects/) — Project; Live service; page requests noindex
 - [HackWing](https://hackwing.domij.info/) — Live app; Live service
 - [MeetWing](https://meetwing.app/) — Live app; Live service
 - [Domi Market Desk](https://stock.domij.info/) — Live app; Live service

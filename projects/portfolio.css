@@ -603,6 +603,10 @@ video:focus-visible {
   box-shadow: 0 8px 24px rgba(41, 128, 185, 0.08);
 }
 
+.project-card--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .project-body {
   display: flex;
   flex-direction: column;

@@ -20,18 +20,17 @@ import pathlib
 import re
 import sys
 
-KATEX_VERSION = "0.16.11"
-BASE = f"https://cdn.jsdelivr.net/npm/katex@{KATEX_VERSION}/"
-CSS_INTEGRITY = "sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
-JS_INTEGRITY = "sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg"
-AR_INTEGRITY = "sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk"
+KATEX_VERSION = "0.18.10"
+# KaTeX is served locally from /vendor/katex/ (green-app/public/vendor/katex),
+# so the article pages typeset without a CDN and still render offline.
+KATEX_LOCAL = "/vendor/katex"
 
 MARKER = "katex.min.css"
 
-HEAD_BLOCK = f"""  <!-- LaTeX typesetting (KaTeX {KATEX_VERSION}) -->
-  <link rel="stylesheet" href="{BASE}dist/katex.min.css" integrity="{CSS_INTEGRITY}" crossorigin="anonymous" />
-  <script defer src="{BASE}dist/katex.min.js" integrity="{JS_INTEGRITY}" crossorigin="anonymous"></script>
-  <script defer src="{BASE}dist/contrib/auto-render.min.js" integrity="{AR_INTEGRITY}" crossorigin="anonymous"
+HEAD_BLOCK = f"""  <!-- LaTeX typesetting (KaTeX {KATEX_VERSION}, served locally) -->
+  <link rel="stylesheet" href="{KATEX_LOCAL}/katex.min.css" />
+  <script defer src="{KATEX_LOCAL}/katex.min.js"></script>
+  <script defer src="{KATEX_LOCAL}/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body,{{delimiters:[{{left:'\\\\(',right:'\\\\)',display:false}},{{left:'\\\\[',right:'\\\\]',display:true}}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option']}});"></script>
 """
 

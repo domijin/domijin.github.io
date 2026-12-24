@@ -4,13 +4,7 @@ import { letter } from "@/data/letter";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
-export default function UnfoldingLetter({
-  zh,
-  onLanguage,
-}: {
-  zh: boolean;
-  onLanguage: (zh: boolean) => void;
-}) {
+export default function UnfoldingLetter() {
   const section = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -58,21 +52,27 @@ export default function UnfoldingLetter({
       aria-labelledby="full-letter-title">
       <article>
         <div className="letterColumn">
-          <nav aria-label={zh ? "开场信" : "Opening letter"}>
-            <a href="#letter">{zh ? "↑ 回到语音" : "↑ Back to audio"}</a>
-            <button onClick={() => onLanguage(!zh)} lang={zh ? "en" : "zh-CN"}>
-              {zh ? "English" : "中文"}
-            </button>
-            <a href="#map">{zh ? "地图 ↓" : "Map ↓"}</a>
+          <nav aria-label="Opening letter">
+            <a href="#letter">↑ Back to audio</a>
+            <a href="#map">Map ↓</a>
           </nav>
-          <h2 id="full-letter-title">{zh ? "你好，新世界。" : "Hello, new world."}</h2>
-          {letter.map((pair, i) => <p key={i}>{pair[+zh]}</p>)}
+          <h2 id="full-letter-title">Hello, new world.</h2>
+          {letter.map((verse, i) => (
+            <p key={i}>
+              {verse.split("\n").map((line, j, arr) => (
+                <span key={j}>
+                  {line}
+                  {j < arr.length - 1 ? <br /> : null}
+                </span>
+              ))}
+            </p>
+          ))}
           <footer>
             <i>Domi Jin</i>
-            <a href="mailto:contact@domij.info">{zh ? "给我写信 ↗" : "Write to me ↗"}</a>
+            <a href="mailto:contact@domij.info">Write to me ↗</a>
           </footer>
           <a className="letterToMap" href="#map">
-            <ArrowDown size={16} /> {zh ? "走进地图" : "Explore the map"}
+            <ArrowDown size={16} /> Explore the map
           </a>
         </div>
       </article>
