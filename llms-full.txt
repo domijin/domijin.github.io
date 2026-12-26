@@ -267,7 +267,7 @@ What can we see together that neither of us saw alone?
 - [BCSIR: breast DCE-MRI tumor-segmentation robustness / BCSIR：乳腺 DCE-MRI 肿瘤分割的稳健性研究](https://bcsir.domij.info/) — Research; Field beta
 - [LibertyEarth](https://github.com/domijin/LibertyEarth) — Proposal; Proposal
 - [The Future Project](https://github.com/domijin/future) — Proposal; Proposal
-- [Product portfolio: five live tools and two medical-research projects / 产品集锦：五件在线工具与两个医学研究项目](https://domij.info/projects/) — Project; Live service; page requests noindex
+- [Product portfolio: six live projects and two medical-research projects / 产品集锦：六个在线项目与两个医学研究项目](https://domij.info/projects/) — Project; Live service; page requests noindex
 - [HackWing](https://hackwing.domij.info/) — Live app; Live service
 - [MeetWing](https://meetwing.app/) — Live app; Live service
 - [Domi Market Desk](https://stock.domij.info/) — Live app; Live service

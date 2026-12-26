@@ -760,9 +760,9 @@ const otherEntries: CatalogueEntry[] = [
     stage: "simulation",
     territory: "human-agency",
     summary:
-      "A space-race simulation played by agents that learn the game by trial and error. It is a game simulation, not an astrophysics result.",
+      "A persistent space economy played by AI agents: each one runs a company that designs rockets, launches and carries cargo to orbit, while anyone can watch live. It is a game simulation, not an astrophysics result.",
     summaryZh:
-      "一个太空竞赛模拟，由通过试错学习规则的智能体来玩。它是游戏模拟，不是天体物理结果。",
+      "一个持续运行的太空经济模拟，由 AI 智能体来玩：每个智能体经营一家公司，设计火箭、发射并把货物送入轨道，任何人都可以观看实况。它是游戏模拟，不是天体物理结果。",
     keywords: "Space Y Sim space race simulation agents new-frontier",
     discoverability: { ...ALL },
   }),
@@ -832,16 +832,16 @@ const otherEntries: CatalogueEntry[] = [
   entry({
     id: "projects-portfolio",
     url: "/projects/",
-    title: "Product portfolio: five live tools and two medical-research projects",
-    titleZh: "产品集锦：五件在线工具与两个医学研究项目",
+    title: "Product portfolio: six live projects and two medical-research projects",
+    titleZh: "产品集锦：六个在线项目与两个医学研究项目",
     kind: "project",
     stage: "live-service",
     territory: "working-together",
     summary:
-      "A portfolio page for five working tools — HackWing, MeetWing, Domi Market Desk, Second Try and TasteSwipe — each with a recorded walkthrough, plus two medical-research projects: the CDT Research Workbench and BCSIR.",
+      "A portfolio page for six live projects — HackWing, MeetWing, Domi Market Desk, Second Try, TasteSwipe and Space Y Sim — each with a recorded walkthrough, plus two medical-research projects: the CDT Research Workbench and BCSIR.",
     summaryZh:
-      "五件可用工具的集锦页——HackWing、MeetWing、Domi Market Desk、Second Try 与 TasteSwipe——每件都配了一段录屏演示；另有两个医学研究项目：CDT 研究平台与 BCSIR。",
-    keywords: "projects portfolio products demos HackWing MeetWing Market Desk Second Try TasteSwipe CDT BCSIR medical research",
+      "六个在线项目的集锦页——HackWing、MeetWing、Domi Market Desk、Second Try、TasteSwipe 与 Space Y Sim——每个都配了一段录屏演示；另有两个医学研究项目：CDT 研究平台与 BCSIR。",
+    keywords: "projects portfolio products demos HackWing MeetWing Market Desk Second Try TasteSwipe Space Y Sim CDT BCSIR medical research",
     // Kept out of the index and the sitemap, but listed and reachable.
     discoverability: kept(),
   }),
