@@ -129,6 +129,7 @@ export default function RootLayout({
         <script defer src={`${basePath}/vendor/katex/contrib/auto-render.min.js`} />
         {/* GA4 — the same measurement ID the legacy archive already uses, so
             the pages that replaced it are not invisible to analytics. */}
+        <script src={`${basePath}/ga-optout.js`} />
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-MWRTXBB8DD" />
         <script
           dangerouslySetInnerHTML={{

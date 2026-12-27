@@ -22,7 +22,11 @@ import sys
 MEASUREMENT_ID = "G-MWRTXBB8DD"
 ANALYTICS_MARKER = 'src="/analytics.js"'
 
+GTAG_SRC = '<script async src="https://www.googletagmanager.com/gtag/js'
+OPTOUT_TAG = '<script src="/ga-optout.js"></script>'
+
 SNIPPET = f"""  <!-- Google tag (gtag.js) -->
+  {OPTOUT_TAG}
   <script async src="https://www.googletagmanager.com/gtag/js?id={MEASUREMENT_ID}"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -103,7 +107,24 @@ def main():
         text = text.replace("</head>", f"{insertion}</head>", 1)
         path.write_text(text, encoding="utf-8")
 
+    # Every hand-written or legacy page with the tag also honours the opt-out.
+    # Pages exported by Next.js get it from the root layout.
+    optout_added = []
+    for path in sorted(root.rglob("*.html")):
+        rel = path.relative_to(root)
+        if any(part.startswith(".") or part in SKIP_DIRS - {"classic"} for part in rel.parts) or rel.parts[0] == "green-app":
+            continue
+        text = path.read_text(encoding="utf-8")
+        if GTAG_SRC not in text or "ga-optout.js" in text or "/_next/static/" in text:
+            continue
+        head, tail = text.split(GTAG_SRC, 1)
+        indent = head[head.rfind("\n") + 1:]
+        indent = indent if not indent.strip() else ""
+        path.write_text(f"{head}{OPTOUT_TAG}\n{indent}{GTAG_SRC}{tail}", encoding="utf-8")
+        optout_added.append(path)
+
     print(f"measurement id        : {MEASUREMENT_ID}")
+    print(f"opt-out script added  : {len(optout_added)}")
     print(f"full snippet added    : {len(full_added)}")
     for path in full_added:
         print(f"  + {path.relative_to(root)}")

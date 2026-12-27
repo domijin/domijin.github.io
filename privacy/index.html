@@ -17,6 +17,7 @@
     .meta { color:var(--muted); margin:0 0 2rem; }
   </style>
   <!-- Google tag (gtag.js) -->
+  <script src="/ga-optout.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MWRTXBB8DD"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -37,7 +38,7 @@
   <h2>What the website collects</h2>
   <p>The site uses Google Analytics 4 to count visits and see which pages and features people use. It records the pages you view, roughly how long you stay, scroll depth on articles, which links you click (for example, a project, an essay, or my profile and contact links), whether you play a recording or video, your approximate location from your IP address, and your browser and device type. Google Analytics sets cookies (named <code>_ga</code>) to tell visits apart. I don’t sign you in, ask for your name, or collect anything you type into the site.</p>
   <p>I don’t use the data for advertising. Google Signals, which links activity across a person’s devices, is switched off, and analytics data is kept for two months. Other pages on the domij.info domain, such as stock.domij.info, may send events to the same Google Analytics property.</p>
-  <p>Google processes this data under <a href="https://policies.google.com/privacy">its own privacy policy</a>. You can block it with a browser setting or extension, or with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>. The site still works without it.</p>
+  <p>Google processes this data under <a href="https://policies.google.com/privacy">its own privacy policy</a>. You can block it with a browser setting or extension, or with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>. You can also <a href="/privacy/?ga_optout=1">turn it off in this browser</a>, or <a href="/privacy/?ga_optout=0">turn it back on</a>; that keeps one small cookie, shared with stock.domij.info, to remember your choice. <strong id="ga-state" role="status"></strong> The site still works without it.</p>
 
   <h2>Email</h2>
   <p>If you write to me, I keep your message and address so I can reply. I don’t add you to a mailing list or share your details.</p>
@@ -49,5 +50,10 @@
   <h2>Changes</h2>
   <p>If this changes, I’ll update this page and the date above.</p>
 </main>
+<script>
+  document.getElementById("ga-state").textContent = window["ga-disable-G-MWRTXBB8DD"]
+    ? "Analytics is off in this browser."
+    : /ga_optout=0/.test(location.search) ? "Analytics is on in this browser." : "";
+</script>
 </body>
 </html>

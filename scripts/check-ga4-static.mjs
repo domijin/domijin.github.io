@@ -279,6 +279,27 @@ async function testStandalonePages(browser) {
   }
 }
 
+async function testOptOut(browser) {
+  console.log("\nTesting analytics opt-out");
+  const state = (page) => page.evaluate(() => [window["ga-disable-G-MWRTXBB8DD"], /ga_optout=1/.test(document.cookie)]);
+  // The home page is exported by Next.js, the others are static or legacy.
+  const steps = [
+    ["/privacy/", false],
+    ["/privacy/?ga_optout=1", true],
+    ["/", true],
+    ["/bash-commands.html", true],
+    ["/articles/blog/open-learning.html", true],
+    ["/privacy/?ga_optout=0", false],
+    ["/projects/", false],
+  ];
+  for (const [path, off] of steps) {
+    const { page } = await openArticlePage(browser, path);
+    const got = await state(page);
+    assert(got[0] === off && got[1] === off, `opt-out: ${path} has analytics ${off ? "off" : "on"}`, JSON.stringify(got));
+    await page.close();
+  }
+}
+
 async function testProjectEvents(browser) {
   console.log("\nTesting project cards (/projects/)");
   const { page, pageErrors, readEvents } = await openArticlePage(browser, "/projects/index.html");
@@ -644,6 +665,8 @@ try {
   await testStandalonePages(browser);
 
   await testProjectEvents(browser);
+
+  await testOptOut(browser);
 
   await testExtras(browser);
 } finally {
