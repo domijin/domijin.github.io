@@ -4,4 +4,5 @@ green-app/.next/
 green-app/out/
 .DS_Store
 /.claude/
+/.local/
 green-app/tsconfig.tsbuildinfo

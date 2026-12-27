@@ -25,7 +25,7 @@ from pathlib import Path
 
 ASSET = re.compile(r'(?:src|href)="(/[^"]*_next/[^"]+)"')
 SKIP = {"classic", "green-app", "articles", "docs", "scripts",
-        "node_modules", ".git", "pdfs", "images", "beta", "pages", "theme",
+        "node_modules", ".git", ".local", "pdfs", "images", "beta", "pages", "theme",
         "feeds", "author", "category", "tags"}
 CHUNK = re.compile(r'"(static/chunks/[^"]+)"')
 
