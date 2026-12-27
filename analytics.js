@@ -228,6 +228,8 @@
   }
 
   function setupArticleRead() {
+    // Project cards are <article> elements too; only essays count as reads.
+    if (!collectionFromLocation()) return;
     var article = document.querySelector("main article");
     if (!article) return;
 

@@ -1,0 +1,6 @@
+# Hand-written pages outside articles/ that carry the GA4 tag and analytics.js.
+# One path per line, relative to the repo root. Read by scripts/add-ga4.py
+# (adds the tag) and scripts/check-ga4-static.mjs (checks it in a browser).
+projects/index.html
+projects/soar-finance/index.html
+psa-videos/index.html

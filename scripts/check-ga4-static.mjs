@@ -236,6 +236,49 @@ async function testExcludedPages(browser) {
   }
 }
 
+// Standalone pages: tagged for page views and link clicks, never article_read
+// (project cards are <article> elements inside <main>).
+async function testStandalonePages(browser) {
+  const paths = readFileSync(join(root, "scripts/data/analytics-standalone.txt"), "utf8")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"));
+  assert(paths.length > 0, "standalone: page list is not empty");
+  for (const rel of paths) {
+    const path = "/" + rel;
+    console.log(`\nTesting standalone page (${path})`);
+    const { page, pageErrors, blockedUrls, readEvents } = await openArticlePage(browser, path);
+    assert(
+      blockedUrls.filter((u) => u.includes("googletagmanager.com/gtag/js?id=G-MWRTXBB8DD")).length === 1,
+      `${path}: requests the Google tag exactly once`,
+      `blocked=${JSON.stringify(blockedUrls)}`
+    );
+    const configs = await page.evaluate(
+      () => (window.dataLayer || []).filter((e) => e && e[0] === "config" && e[1] === "G-MWRTXBB8DD").length
+    );
+    assert(configs === 1, `${path}: one GA4 config call, so one page view`, `got ${configs}`);
+    await page.evaluate(() => {
+      const a = document.createElement("a");
+      a.href = "mailto:domi.secret@example.com";
+      document.querySelector("main").appendChild(a);
+      a.click();
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+    await page.evaluate(() => window.__testHarness.realTick());
+    await page.evaluate(() => window.__testHarness.advance(60000));
+    const events = await readEvents();
+    assert(
+      events.filter((e) => e.name === "contact_click").length === 1,
+      `${path}: link tracking is active`,
+      JSON.stringify(events)
+    );
+    assert(!events.some((e) => e.name === "article_read"), `${path}: never emits article_read`, JSON.stringify(events));
+    assertCleanParams(events, path);
+    assert(pageErrors.length === 0, `${path}: zero page errors`, JSON.stringify(pageErrors));
+    await page.close();
+  }
+}
+
 async function testArticleSuite(browser, { label, path, expectedSlug, expectedCollection, expectedLang, expectedColophonDomain }) {
   console.log(`\nTesting ${label} (${path})`);
   const { page, pageErrors, blockedUrls, readEvents } = await openArticlePage(browser, path);
@@ -550,6 +593,8 @@ try {
 
   // Unlisted pages (scripts/data/analytics-excluded.txt) must stay untracked.
   await testExcludedPages(browser);
+
+  await testStandalonePages(browser);
 
   await testExtras(browser);
 } finally {

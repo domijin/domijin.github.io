@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Ensure Google Analytics 4 and static event tracking cover all article pages.
+"""Ensure Google Analytics 4 and static event tracking cover the static pages.
 
-Static HTML pages under articles/ are not built by Next.js. Pages lacking the
+Static HTML pages under articles/, and the standalone pages listed in
+scripts/data/analytics-standalone.txt, are not built by Next.js. Pages lacking the
 measurement ID (G-MWRTXBB8DD) receive both the gtag.js snippet and
 `<script defer src="/analytics.js"></script>` before </head>, except pages under a
 prefix listed in scripts/data/analytics-excluded.txt (unlisted pages stay
@@ -50,6 +51,20 @@ def excluded_prefixes(root: pathlib.Path):
     )
 
 
+def standalone_pages(root: pathlib.Path):
+    """Hand-written pages outside articles/ that should be tagged."""
+    listing = root / "scripts" / "data" / "analytics-standalone.txt"
+    if not listing.is_file():
+        return
+    for line in listing.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            path = root / line
+            if not path.is_file():
+                raise SystemExit(f"listed in {listing.name} but missing: {line}")
+            yield path
+
+
 def target_pages(root: pathlib.Path, excluded=()):
     articles = root / "articles"
     if articles.is_dir():
@@ -62,7 +77,7 @@ def main():
     root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     full_added, analytics_added, already_complete = [], [], []
     excluded = excluded_prefixes(root)
-    for path in target_pages(root, excluded):
+    for path in [*target_pages(root, excluded), *standalone_pages(root)]:
         text = path.read_text(encoding="utf-8")
         has_gtag = MEASUREMENT_ID in text
         has_analytics = ANALYTICS_MARKER in text
