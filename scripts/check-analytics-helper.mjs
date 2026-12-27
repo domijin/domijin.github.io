@@ -46,8 +46,8 @@ try {
     slugFromUrl,
   } = analytics;
 
-  check("taxonomy defines all 10 events", () => {
-    assert.equal(Object.keys(EVENT_PARAMS).length, 10);
+  check("taxonomy defines all 15 events", () => {
+    assert.equal(Object.keys(EVENT_PARAMS).length, 15);
     assert.ok(SAFE_VALUE instanceof RegExp);
   });
 

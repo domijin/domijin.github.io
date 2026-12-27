@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ArrowDown } from "lucide-react";
 import { letter } from "@/data/letter";
+import { trackOnce } from "@/lib/analytics";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
@@ -44,6 +45,36 @@ export default function UnfoldingLetter() {
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
       motion.removeEventListener("change", queue);
+    };
+  }, []);
+
+  useEffect(() => {
+    // Count the letter as reached once it has filled the middle of a visible
+    // window for ten seconds, so jumping past it to the map does not count.
+    let timer = 0;
+    let onScreen = false;
+    const update = () => {
+      clearTimeout(timer);
+      if (onScreen && !document.hidden) {
+        timer = window.setTimeout(
+          () => trackOnce("letter:full_letter", "letter_interact", { control: "full_letter" }),
+          10000,
+        );
+      }
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        update();
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    observer.observe(section.current!);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
     };
   }, []);
 

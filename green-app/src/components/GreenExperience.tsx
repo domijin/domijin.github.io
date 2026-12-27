@@ -668,6 +668,11 @@ export default function GreenExperience() {
   const openEssayReader = (url: string, initialLang: "en" | "zh" = "en") => {
     const canonicalUrl = stripBasePath(url, BASE_PATH);
     if (BOOK_ESSAYS_BY_URL[canonicalUrl]) {
+      track("essay_open", {
+        article_slug: slugFromUrl(canonicalUrl),
+        collection: collectionFromUrl(canonicalUrl),
+        lang: initialLang,
+      });
       setReaderLang(initialLang);
       setActiveReaderUrl(canonicalUrl);
       setEngagedEssayUrls((prev) =>

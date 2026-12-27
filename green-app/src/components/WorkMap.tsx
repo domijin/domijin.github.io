@@ -11,6 +11,7 @@ import {
   entryHref,
   searchText,
 } from "@/data/catalogue";
+import { track } from "@/lib/analytics";
 import Landscape from "./Landscape";
 
 // The map is drawn from the shared catalogue, so a page added there appears
@@ -60,7 +61,16 @@ export default function WorkMap({ zh }: { zh: boolean }) {
               key={t.id}
               aria-controls="workIndex"
               aria-pressed={active === i}
-              onClick={() => setActive(active === i ? -1 : i)}
+              onClick={() => {
+                if (active !== i) {
+                  track("work_map_interact", {
+                    action: "select_territory",
+                    node_type: "territory",
+                    node_slug: t.id,
+                  });
+                }
+                setActive(active === i ? -1 : i);
+              }}
             >
               <span>{t.num}</span>
               {t.title[zh ? "zh" : "en"]}
@@ -121,6 +131,13 @@ export default function WorkMap({ zh }: { zh: boolean }) {
                 key={m.id}
                 href={entryHref(m, zh)}
                 title={entrySummary(m, zh)}
+                onClick={() =>
+                  track("work_map_interact", {
+                    action: "open_work",
+                    node_type: m.kind,
+                    node_slug: m.id,
+                  })
+                }
                 {...(m.external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}

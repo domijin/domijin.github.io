@@ -279,6 +279,53 @@ async function testStandalonePages(browser) {
   }
 }
 
+async function testProjectEvents(browser) {
+  console.log("\nTesting project cards (/projects/)");
+  const { page, pageErrors, readEvents } = await openArticlePage(browser, "/projects/index.html");
+  const cards = await page.evaluate(() => [...document.querySelectorAll("article.project-card")].map((c) => c.id));
+  assert(cards.length === 8 && cards.every(Boolean), "projects: every card has an id", JSON.stringify(cards));
+  await page.evaluate(() => document.querySelectorAll("article.project-card a.btn-primary").forEach((a) => a.click()));
+  let events = await readEvents();
+  assert(
+    JSON.stringify(events.map((e) => [e.name, e.params.node_slug, e.params.action])) ===
+      JSON.stringify(cards.map((id) => ["project_click", id, "open"])),
+    "projects: each main button emits one project_click naming its card",
+    JSON.stringify(events)
+  );
+  const clicks = [
+    ['#space-y a[href$="/live"]', "space-y", "watch_live"],
+    ['#hackwing a[href$="/connect"]', "hackwing", "connect_agent"],
+    ['#tasteswipe a[href$="-script.md"]', "tasteswipe", "read_script"],
+    ['.jump-pills a[href="#cdt"]', "cdt", "jump"],
+    ['a[href="/projects/soar-finance/"]', "soar-finance", "open"],
+  ];
+  for (const [selector, slug, action] of clicks) {
+    const before = (await readEvents()).length;
+    await page.evaluate((s) => document.querySelector(s).click(), selector);
+    const added = (await readEvents()).slice(before);
+    assert(
+      added.length === 1 && added[0].name === "project_click" && added[0].params.node_slug === slug && added[0].params.action === action,
+      `projects: ${slug} ${action} is recorded once`,
+      JSON.stringify(added)
+    );
+  }
+  const beforeVideo = (await readEvents()).length;
+  await page.evaluate(() => {
+    const video = document.querySelector("#space-y video");
+    for (const type of ["play", "pause", "play", "ended", "ended"]) video.dispatchEvent(new Event(type));
+  });
+  events = (await readEvents()).slice(beforeVideo);
+  assert(
+    JSON.stringify(events.map((e) => [e.name, e.params.node_slug, e.params.action])) ===
+      JSON.stringify([["project_video", "space-y", "play"], ["project_video", "space-y", "complete"]]),
+    "projects: video play and completion are each recorded once",
+    JSON.stringify(events)
+  );
+  assertCleanParams(await readEvents(), "projects");
+  assert(pageErrors.length === 0, "projects: zero page errors", JSON.stringify(pageErrors));
+  await page.close();
+}
+
 async function testArticleSuite(browser, { label, path, expectedSlug, expectedCollection, expectedLang, expectedColophonDomain }) {
   console.log(`\nTesting ${label} (${path})`);
   const { page, pageErrors, blockedUrls, readEvents } = await openArticlePage(browser, path);
@@ -595,6 +642,8 @@ try {
   await testExcludedPages(browser);
 
   await testStandalonePages(browser);
+
+  await testProjectEvents(browser);
 
   await testExtras(browser);
 } finally {

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Play, Pause, RotateCcw, VolumeX } from "lucide-react";
 import dynamic from "next/dynamic";
 import { reading } from "@/data/voiceNote";
+import { trackOnce } from "@/lib/analytics";
 import TwoStars from "./TwoStars";
 import Landscape from "./Landscape";
 import UnfoldingLetter from "./UnfoldingLetter";
@@ -55,6 +56,7 @@ export default function Opening() {
     const atEnd = done || a.ended || a.currentTime >= length - 1;
     if (muted) {
       // Tap to hear: unmute and start the audio clock.
+      trackOnce("letter:listen", "letter_interact", { control: "listen", lang: zh ? "zh" : "en" });
       setMuted(false);
       setError(false);
       if (atEnd) seek(0);
@@ -183,6 +185,7 @@ export default function Opening() {
               setPlaying(false);
               setTime(e.currentTarget.duration);
               if (muted) return; // silent autoplay: don't yank the reader down
+              trackOnce("letter:listen_end", "letter_interact", { control: "listen_end", lang: zh ? "zh" : "en" });
               if (document.hidden || document.querySelector(".twoStars :active")) return;
               const full = document.getElementById("full-letter");
               full?.focus({ preventScroll: true });

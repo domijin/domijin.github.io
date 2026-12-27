@@ -499,7 +499,12 @@ try {
         scroller.dispatchEvent(new Event("scroll"));
       }
     });
-    await sleep(100);
+    // The page handles scrolling on the next frame, which can be slow under
+    // software WebGL, so wait for the event rather than a fixed delay.
+    for (let i = 0; i < 50; i++) {
+      await sleep(100);
+      if ((await getDataLayerEvents(page)).some((e) => e.name === "article_read")) break;
+    }
 
     readEvents = (await getDataLayerEvents(page)).filter((e) => e.name === "article_read");
     const ar = readEvents[0];

@@ -4,3 +4,5 @@
 projects/index.html
 projects/soar-finance/index.html
 psa-videos/index.html
+privacy/index.html
+terms/index.html

@@ -160,7 +160,7 @@ try {
   {
     const page = await createIsolatedPage(browser);
     await page.goto(`${BASE_URL}/`, { waitUntil: "domcontentloaded", timeout: 30000 });
-    await page.waitForSelector('a[href="mailto:contact@domij.info"]', { timeout: 15000 });
+    await page.waitForSelector('#inquiries a[href="mailto:contact@domij.info"]', { timeout: 15000 });
     await page.waitForSelector('a[href="https://github.com/domijin"]', { timeout: 15000 });
     await page.waitForSelector('a[href="/llms.txt"]', { timeout: 15000 });
     // Wait briefly for client hydration & AnalyticsLinkTracker useEffect mount.
@@ -179,7 +179,7 @@ try {
       );
     });
 
-    await page.click('a[href="mailto:contact@domij.info"]');
+    await page.click('#inquiries a[href="mailto:contact@domij.info"]');
     await page.click('a[href="https://github.com/domijin"]');
     await page.click('a[href="/llms.txt"]');
     await new Promise((r) => setTimeout(r, 150));
@@ -215,7 +215,7 @@ try {
       document.body.appendChild(ghOther);
       ghOther.click();
 
-      const mailto = document.querySelector('a[href="mailto:contact@domij.info"]');
+      const mailto = document.querySelector('#inquiries a[href="mailto:contact@domij.info"]');
       mailto?.dispatchEvent(new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 2 }));
 
       const liOther = document.createElement("a");
@@ -241,7 +241,13 @@ try {
     await page.click('dialog[open] footer a[data-ga-attribution]');
     await new Promise((r) => setTimeout(r, 150));
 
-    const afterReaderAttr = (await getTrackedEvents(page)).slice(3);
+    const afterReader = (await getTrackedEvents(page)).slice(3);
+    const opens = afterReader.filter((e) => e.name === "essay_open");
+    assert.deepEqual(opens.map((e) => e.params), [
+      { article_slug: "starting-a-new-venture", collection: "substack", lang: "en" },
+    ]);
+    pass("home: opening an essay in the reader emits exact 1 essay_open");
+    const afterReaderAttr = afterReader.filter((e) => e.name !== "essay_open");
     assertNoSensitiveParamValues(afterReaderAttr, "/ (reader attribution)");
     const attrEvents = afterReaderAttr.filter((e) => e.name === "attribution_click");
     const readerProfileEvents = afterReaderAttr.filter((e) => e.name === "profile_click");
@@ -252,6 +258,48 @@ try {
     assert.equal(afterReaderAttr.length, 1, `Expected 1 total new event from reader originalUrl click, got ${afterReaderAttr.length}`);
     pass("home: in-app reader originalUrl emits exact 1 attribution_click and 0 profile_click");
 
+    await page.close();
+  }
+
+  // 1b. Opening letter and work map
+  {
+    const page = await createIsolatedPage(browser);
+    await page.goto(`${BASE_URL}/`, { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.waitForSelector(".guide button", { timeout: 15000 });
+    await new Promise((r) => setTimeout(r, 600));
+    assert.equal((await getTrackedEvents(page)).length, 0, "Expected no events before any interaction");
+    await page.evaluate(() => {
+      document.querySelector(".guide button").click();
+    });
+    await new Promise((r) => setTimeout(r, 200));
+    await page.evaluate(() => document.querySelector(".guide button").click());
+    await page.evaluate(() => document.querySelector("#full-letter").scrollIntoView({ behavior: "instant" }));
+    await new Promise((r) => setTimeout(r, 1500));
+    assert.equal(
+      (await getTrackedEvents(page)).filter((e) => e.params.control === "full_letter").length, 0,
+      "full_letter must not fire on a brief pass"
+    );
+    await new Promise((r) => setTimeout(r, 9500));
+    await page.evaluate(() => {
+      document.addEventListener("click", (e) => { if (e.target.closest?.("a[href]")) e.preventDefault(); });
+      document.querySelector(".paths button").click();
+    });
+    await new Promise((r) => setTimeout(r, 200));
+    await page.evaluate(() => {
+      document.querySelector(".paths button").click(); // deselecting is not a selection
+      document.querySelector(".workRows a").click();
+    });
+    const events = await getTrackedEvents(page);
+    assertNoSensitiveParamValues(events, "/ (opening)");
+    const letter = events.filter((e) => e.name === "letter_interact").map((e) => e.params);
+    assert.deepEqual(letter, [{ control: "listen", lang: "en" }, { control: "full_letter" }]);
+    pass("home: Listen and ten seconds on the full letter are each recorded once");
+    const map = events.filter((e) => e.name === "work_map_interact").map((e) => e.params);
+    assert.equal(map.length, 2, `Expected 2 work_map_interact events, got ${JSON.stringify(map)}`);
+    assert.deepEqual(map[0], { action: "select_territory", node_type: "territory", node_slug: "the-universe" });
+    assert.equal(map[1].action, "open_work");
+    assert.ok(map[1].node_slug && map[1].node_type);
+    pass("home: choosing a territory and opening a work are each recorded once");
     await page.close();
   }
 

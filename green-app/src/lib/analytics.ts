@@ -27,7 +27,12 @@ export type AnalyticsEventName =
   | "cluster_figure_interact"
   | "knowledge_map_interact"
   | "knowledge_model_mode"
-  | "machine_file_link_click";
+  | "machine_file_link_click"
+  | "essay_open"
+  | "letter_interact"
+  | "work_map_interact"
+  | "project_click"
+  | "project_video";
 
 export type AnalyticsParamValue = string | number | boolean;
 export type AnalyticsParams = Record<string, AnalyticsParamValue | undefined>;
@@ -44,6 +49,12 @@ export const EVENT_PARAMS: Readonly<Record<AnalyticsEventName, readonly string[]
   knowledge_map_interact: ["action", "node_type", "node_slug"],
   knowledge_model_mode: ["mode", "outcome"],
   machine_file_link_click: ["file"],
+  essay_open: ["article_slug", "collection", "lang"],
+  letter_interact: ["control", "lang"],
+  work_map_interact: ["action", "node_type", "node_slug"],
+  // Sent only by the static /analytics.js on /projects/.
+  project_click: ["node_slug", "action"],
+  project_video: ["node_slug", "action"],
 };
 
 /** Short identifier: letters, digits and `. _ - +`, at most 100 characters. */

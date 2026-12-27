@@ -10,7 +10,9 @@
     attribution_click: ["article_slug", "link_domain"],
     profile_click: ["destination", "placement"],
     contact_click: ["placement"],
-    machine_file_link_click: ["file"]
+    machine_file_link_click: ["file"],
+    project_click: ["node_slug", "action"],
+    project_video: ["node_slug", "action"]
   };
 
   var COLLECTIONS = {
@@ -166,6 +168,28 @@
       : null;
   }
 
+  // Project cards on /projects/: the card id names the project, and a link can
+  // name its own project or action with data-ga-project / data-ga-action.
+  function getProjectSlug(el) {
+    var named = el.closest("[data-ga-project]");
+    if (named) return named.getAttribute("data-ga-project");
+    var card = el.closest("article.project-card[id]");
+    return card ? card.id : null;
+  }
+
+  function setupProjectVideos() {
+    var videos = document.querySelectorAll("article.project-card[id] video");
+    Array.prototype.forEach.call(videos, function (video) {
+      var slug = getProjectSlug(video);
+      video.addEventListener("play", function () {
+        track("project_video", { node_slug: slug, action: "play" });
+      }, { once: true });
+      video.addEventListener("ended", function () {
+        track("project_video", { node_slug: slug, action: "complete" });
+      }, { once: true });
+    });
+  }
+
   function onLinkEvent(event) {
     try {
       if (event.type === "auxclick" && event.button !== 1) return;
@@ -185,6 +209,15 @@
 
       if (url.protocol === "mailto:") {
         track("contact_click", { placement: getPlacement(link) });
+        return;
+      }
+
+      var project = getProjectSlug(link);
+      if (project) {
+        track("project_click", {
+          node_slug: project,
+          action: link.getAttribute("data-ga-action") || "open"
+        });
         return;
       }
 
@@ -368,10 +401,12 @@
       document.addEventListener("DOMContentLoaded", function () {
         try {
           setupArticleRead();
+          setupProjectVideos();
         } catch (e) {}
       });
     } else {
       setupArticleRead();
+      setupProjectVideos();
     }
   } catch (e) {
     // Analytics must never break reading.
