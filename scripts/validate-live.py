@@ -322,7 +322,7 @@ def main():
     while queue:
         route, src = queue.popleft()
         if is_external_subapp(route):
-            check_route = route if route.endswith("/") else f"{route}/"
+            check_route = f"{route}/" if route == "/HackerTube" else route
             try:
                 status, _ = head_or_get(f"{BASE}{check_route}")
                 if status != 200:
