@@ -167,7 +167,7 @@
 
 <section>
 <legend>萧山中学 - 海外校友信息登记</legend>
-<form action="/insert.php" target="_blank" method="post" enctype="multipart/form-data" accept-charset="UTF-8">
+<form onsubmit="return false;" accept-charset="UTF-8">
 中文姓名：<input type="text" name="Name" placeholder="请输入中文姓名"><br>
 
 毕业年份：<input type="text" name="Year" placeholder="例：2008 (4位数字)"><br>
@@ -202,7 +202,8 @@
 <input type="text" name="Comments" size="50" placeholder="关于登记信息和网站开发的意见和建议"><br>
 
 <!-- <input type="submit" value="提交"> -->
-<button type="submit" id="myBtn" class="btnDisable" disabled></button>
+<button type="submit" id="myBtn" class="btnDisable" disabled>已停用</button>
+<span style="margin-left: 8px; color: #666;">旧登记表单后台已停用，此页仅作历史存档展示。</span>
 
 </form>
 </section>
@@ -228,34 +229,10 @@ button {
   background-color:#FCBABA;
   border:1px solid #DD3939;
   color:#232323;
-  cursor:wait;
+  cursor:not-allowed;
 }
 
 </style>
-
-<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.3.1.min.js"></script>
-
-<script>
-var sec = 10;
-var myBtn = document.getElementById('myBtn');
-window.onload = countDown;
-
-function countDown() {
-  if (sec < 10) {
-    myBtn.innerHTML = "请等待 0" + sec + " 秒";
-  } else {
-    myBtn.innerHTML = "请等待 " + sec + " 秒";
-  }
-  if (sec <= 0) {
-    $("#myBtn").removeAttr("disabled");
-    $("#myBtn").removeClass().addClass("btnEnable");
-    myBtn.innerHTML = "提交";
-    return;
-  }
-  sec -= 1;
-  window.setTimeout(countDown, 1000);
-}
-</script>
     </section>
 </article>
 

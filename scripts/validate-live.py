@@ -17,7 +17,8 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from urllib.parse import urljoin, urlparse
+import xml.etree.ElementTree as ET
+from urllib.parse import quote, urljoin, urlparse, urlunparse
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://domij.info").rstrip("/")
 TIMEOUT = 30
@@ -26,27 +27,53 @@ USER_AGENT = "domij-site-validator/1.0"
 
 LINK_RE = re.compile(r'(?:href|src)=["\']([^"\']+)["\']')
 ASSET_RE = re.compile(r'(?:src|href)=["\']((?:/_next/|/images/|/pdfs/|/css/|/js/)[^"\']+)["\']')
+SCRIPT_BODY_RE = re.compile(r"(<script\b[^>]*>).*?(</script>)", re.S | re.I)
+BAD_META_IMAGE_RE = re.compile(
+    r'<meta\b[^>]*(?:property=["\']og:image["\']|name=["\']twitter:image["\'])[^>]*content=["\']None["\']'
+    r'|<meta\b[^>]*content=["\']None["\'][^>]*(?:property=["\']og:image["\']|name=["\']twitter:image["\'])',
+    re.I,
+)
+NON_HTML_EXTS = (
+    ".pdf", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico",
+    ".mp4", ".mp3", ".wav", ".zip", ".woff", ".woff2", ".json", ".txt",
+    ".xml", ".css", ".js", ".map", ".webmanifest", ".eot", ".ttf", ".otf",
+    ".gz", ".tar",
+)
+EXTERNAL_SUBAPP_PREFIXES = ("/HackerTube/",)
 
 failures = []
 warnings = []
 checks = collections.Counter()
 
 
-def get(url, attempts=4):
-    """Fetch a URL, retrying the transient failures.
+def encode_url(url):
+    p = urlparse(url)
+    path = quote(p.path, safe="/:@!$&'()*+,;=-._~%")
+    query = quote(p.query, safe="=/?:@!$&'()*+,;-._~%")
+    return urlunparse((p.scheme, p.netloc, path, p.params, query, ""))
+
+
+def request_url(url, method="GET", attempts=4):
+    """Fetch a URL, retrying transient failures.
 
     GitHub Pages answers 503 when its CDN is cold for a path or when a burst
     of requests trips its rate limit. Both are the CDN's state, not the
     site's, and a validator that reports them as failures is worse than
     useless — it teaches you to ignore it.
     """
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    encoded = encode_url(url)
     last = None
     for attempt in range(attempts):
+        req = urllib.request.Request(
+            encoded, headers={"User-Agent": USER_AGENT}, method=method
+        )
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-                return resp.status, resp.read(), dict(resp.headers)
+                body = b"" if method == "HEAD" else resp.read()
+                return resp.status, body, dict(resp.headers)
         except urllib.error.HTTPError as e:
+            if method == "HEAD" and e.code in (405, 501):
+                return request_url(url, method="GET", attempts=attempts)
             if e.code in (502, 503, 504) and attempt < attempts - 1:
                 last = e
                 time.sleep(2 * (attempt + 1))
@@ -59,6 +86,71 @@ def get(url, attempts=4):
                 continue
             raise
     raise last
+
+
+def get(url, attempts=4):
+    return request_url(url, method="GET", attempts=attempts)
+
+
+def head_or_get(url, attempts=4):
+    status, _, headers = request_url(url, method="HEAD", attempts=attempts)
+    return status, headers
+
+
+def get_header(headers, name):
+    target = name.lower()
+    for k, v in headers.items():
+        if k.lower() == target:
+            return v
+    return ""
+
+
+def is_external_subapp(path):
+    return path == "/HackerTube" or path.startswith(EXTERNAL_SUBAPP_PREFIXES)
+
+
+def is_atom_feed(path):
+    return path.startswith("/feeds/") and path.endswith(".xml")
+
+
+def is_non_html_path(path):
+    return path.lower().endswith(NON_HTML_EXTS)
+
+
+def is_html_response(path, content_type=""):
+    if content_type:
+        return "text/html" in content_type.lower()
+    return not is_non_html_path(path)
+
+
+def extract_atom_links(route, text, base_url):
+    links = []
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as e:
+        failures.append(f"{route}: invalid Atom XML: {e}")
+        return links
+
+    feed_base = f"{base_url}{route}"
+    for child in root:
+        tag = child.tag.rsplit("}", 1)[-1]
+        if tag == "link" and child.attrib.get("href"):
+            links.append((feed_base, child.attrib["href"]))
+        elif tag == "entry":
+            entry_base = f"{base_url}/"
+            for el in child:
+                etag = el.tag.rsplit("}", 1)[-1]
+                if etag == "link" and el.attrib.get("href"):
+                    href = el.attrib["href"]
+                    links.append((feed_base, href))
+                    if el.attrib.get("rel", "alternate") == "alternate":
+                        entry_base = href
+            for el in child:
+                etag = el.tag.rsplit("}", 1)[-1]
+                if etag in ("summary", "content") and el.text:
+                    for raw in LINK_RE.findall(el.text):
+                        links.append((entry_base, raw))
+    return links
 
 
 def rel_url(url):
@@ -81,14 +173,20 @@ def main():
     for m in re.finditer(r'href="(/articles/[^"]+\.html)"', archive):
         routes.append(m.group(1))
 
+    base_parsed = urlparse(BASE)
+    allowed_hosts = {base_parsed.netloc}
+    if base_parsed.netloc in ("domij.info", "www.domij.info"):
+        allowed_hosts.update({"domij.info", "www.domij.info"})
+
     # every URL the sitemap publishes, so the legacy archive is covered too
     try:
         _, sm_body, _ = get(f"{BASE}/sitemap.xml")
         sm = sm_body.decode("utf-8", "replace")
         for m in re.finditer(r"<loc>(.*?)</loc>", sm):
             loc = m.group(1).strip()
-            if loc.startswith(BASE):
-                routes.append(loc[len(BASE):] or "/")
+            loc_u = urlparse(loc)
+            if loc_u.netloc in allowed_hosts or loc_u.netloc in ("domij.info", "www.domij.info"):
+                routes.append(loc_u.path or "/")
     except Exception:
         pass
 
@@ -96,6 +194,7 @@ def main():
     print(f"checking {len(seen_routes)} routes\n")
 
     page_bodies = {}
+    page_content_types = {}
     for route in seen_routes:
         url = f"{BASE}{route}"
         try:
@@ -108,6 +207,7 @@ def main():
             continue
         text = body.decode("utf-8", "replace")
         page_bodies[route] = text
+        page_content_types[route] = get_header(headers, "Content-Type")
         checks["routes ok"] += 1
         if status != 200:
             failures.append(f"{route}: status {status}")
@@ -216,72 +316,137 @@ def main():
 
     # --- 5. crawl every internal link -----------------------------------
     print("crawling internal links...")
-    queue = collections.deque(sorted(page_bodies))
-    visited = set()
+    queue = collections.deque((r, "<seed>") for r in sorted(page_bodies))
+    queued = set(page_bodies)
     bad_links = []
     while queue:
-        route = queue.popleft()
-        if route in visited:
-            continue
-        visited.add(route)
-        text = page_bodies.get(route)
-        if text is None:
+        route, src = queue.popleft()
+        if is_external_subapp(route):
+            check_route = route if route.endswith("/") else f"{route}/"
             try:
-                _, body, _ = get(f"{BASE}{route}")
+                status, _ = head_or_get(f"{BASE}{check_route}")
+                if status != 200:
+                    bad_links.append((src, route, f"status {status}"))
+                else:
+                    checks["subapp ok"] += 1
+            except urllib.error.HTTPError as e:
+                bad_links.append((src, route, f"HTTP {e.code}"))
+            except Exception as e:
+                bad_links.append((src, route, f"{type(e).__name__}: {e}"))
+            continue
+
+        extracted = []
+        if is_atom_feed(route):
+            text = page_bodies.get(route)
+            if text is None:
+                try:
+                    status, body, headers = get(f"{BASE}{route}")
+                    if status != 200:
+                        bad_links.append((src, route, f"status {status}"))
+                        continue
+                    text = body.decode("utf-8", "replace")
+                    page_bodies[route] = text
+                    page_content_types[route] = get_header(headers, "Content-Type")
+                    checks["feeds ok"] += 1
+                except urllib.error.HTTPError as e:
+                    bad_links.append((src, route, f"HTTP {e.code}"))
+                    continue
+                except Exception as e:
+                    bad_links.append((src, route, f"{type(e).__name__}: {e}"))
+                    continue
+            extracted = extract_atom_links(route, text, BASE)
+        elif route in page_bodies:
+            if not is_html_response(route, page_content_types.get(route, "")):
+                continue
+            html_no_scripts = SCRIPT_BODY_RE.sub(r"\1\2", page_bodies[route])
+            extracted = [(f"{BASE}{route}", raw) for raw in LINK_RE.findall(html_no_scripts)]
+        elif is_non_html_path(route):
+            try:
+                status, _ = head_or_get(f"{BASE}{route}")
+                if status != 200:
+                    bad_links.append((src, route, f"status {status}"))
+                else:
+                    checks["crawled asset ok"] += 1
+            except urllib.error.HTTPError as e:
+                bad_links.append((src, route, f"HTTP {e.code}"))
+            except Exception as e:
+                bad_links.append((src, route, f"{type(e).__name__}: {e}"))
+            continue
+        else:
+            try:
+                status, body, headers = get(f"{BASE}{route}")
+                if status != 200:
+                    bad_links.append((src, route, f"status {status}"))
+                    continue
+                ct = get_header(headers, "Content-Type")
+                checks["crawled ok"] += 1
+                if not is_html_response(route, ct):
+                    continue
                 text = body.decode("utf-8", "replace")
                 page_bodies[route] = text
-            except Exception as e:
-                bad_links.append((route, f"fetch failed: {e}"))
+                page_content_types[route] = ct
+            except urllib.error.HTTPError as e:
+                bad_links.append((src, route, f"HTTP {e.code}"))
                 continue
-        for raw in LINK_RE.findall(text):
-            raw = html.unescape(raw)
-            if raw.startswith(("mailto:", "data:", "#", "//")):
+            except Exception as e:
+                bad_links.append((src, route, f"{type(e).__name__}: {e}"))
+                continue
+            html_no_scripts = SCRIPT_BODY_RE.sub(r"\1\2", text)
+            extracted = [(f"{BASE}{route}", raw) for raw in LINK_RE.findall(html_no_scripts)]
+
+        for link_base, raw in extracted:
+            raw = html.unescape(raw).strip()
+            if not raw or raw.lower().startswith(("mailto:", "data:", "javascript:", "tel:", "#", "//")):
                 continue
             # Resolve against the page it was found on, so relative links
             # like "styles.css" inside /beta/ point at /beta/styles.css.
-            absolute = urljoin(f"{BASE}{route}", raw)
+            absolute = urljoin(link_base, raw)
             u = urlparse(absolute)
-            if u.scheme:
-                continue
-            if u.netloc and u.netloc not in ("domij.info", "www.domij.info"):
+            if u.scheme not in ("http", "https") or u.netloc not in allowed_hosts:
                 continue
             target = u.path or "/"
             if target.startswith("/_next/"):
                 continue
-            if target not in visited:
-                queue.append(target)
+            if target not in queued:
+                queued.add(target)
+                queue.append((target, route))
 
-    # fetch the crawled set
-    for route in sorted(set(queue) | set(visited)):
-        if route in page_bodies:
+    # verify no crawled or seeded HTML page has og:image/twitter:image="None"
+    for route, text in sorted(page_bodies.items()):
+        if not is_html_response(route, page_content_types.get(route, "")):
             continue
-        try:
-            status, body, _ = get(f"{BASE}{route}")
-            page_bodies[route] = body.decode("utf-8", "replace")
-            checks["crawled ok"] += 1
-        except urllib.error.HTTPError as e:
-            bad_links.append((route, f"HTTP {e.code}"))
-        except Exception as e:
-            bad_links.append((route, f"{type(e).__name__}"))
+        if BAD_META_IMAGE_RE.search(text):
+            failures.append(f"{route}: og:image or twitter:image has content='None'")
+        elif "og:image" in text or "twitter:image" in text:
+            checks["meta image ok"] += 1
 
     # --- 6. every referenced asset exists --------------------------------
     missing_assets = []
+    asset_cache = {}
     for route, text in page_bodies.items():
-        if not route.endswith((".html", "/")):
+        if not is_html_response(route, page_content_types.get(route, "")):
             continue
         for asset in set(ASSET_RE.findall(text)):
-            try:
-                status, _, _ = get(f"{BASE}{asset}")
-            except urllib.error.HTTPError as e:
-                missing_assets.append((route, asset, e.code))
-                continue
-            except Exception as e:
-                missing_assets.append((route, asset, str(e)))
-                continue
-            if status != 200:
-                missing_assets.append((route, asset, status))
+            if asset in asset_cache:
+                status_or_err = asset_cache[asset]
+            else:
+                try:
+                    status, _ = head_or_get(f"{BASE}{asset}")
+                    status_or_err = status
+                except urllib.error.HTTPError as e:
+                    status_or_err = e.code
+                except Exception as e:
+                    status_or_err = str(e)
+                asset_cache[asset] = status_or_err
+            if status_or_err != 200:
+                missing_assets.append((route, asset, status_or_err))
             else:
                 checks["assets ok"] += 1
+
+    for src, target, why in bad_links:
+        failures.append(f"broken internal link: {src} -> {target} ({why})")
+    for route, asset, code in missing_assets:
+        failures.append(f"missing asset: {route} -> {asset} ({code})")
 
     # --- report -----------------------------------------------------------
     print("\nchecks passed:")
@@ -297,8 +462,8 @@ def main():
 
     if bad_links:
         print(f"\nbroken internal links ({len(bad_links)}):")
-        for route, why in bad_links[:30]:
-            print(f"  {route}  {why}")
+        for src, target, why in bad_links[:30]:
+            print(f"  {src} -> {target}  ({why})")
     else:
         print("broken internal links: 0")
 

@@ -14,6 +14,9 @@ const siteUrl = basePath === "" ? "https://domij.info/" : `https://domij.info${b
 export const metadata: Metadata = {
   title: "Domi Jin | Research, projects and notes",
   description: profileDescription,
+  icons: {
+    icon: `${basePath}/images/favicon.ico`,
+  },
   authors: [{ name: "Domi Jin (Dongming Jin)", url: "https://domij.info" }],
   keywords: [
     "Domi Jin",
