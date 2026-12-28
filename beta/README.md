@@ -24,7 +24,7 @@ Alternative options:
 2. Netlify Forms: add `data-netlify="true"` to the form and deploy on Netlify instead of GitHub Pages.
 3. Custom backend: replace the `action` URL with your own endpoint.
 
-This static page does not store signup data locally beyond normal form submission.
+This static page does not store signup data locally beyond normal form submission. It carries the site’s Google Analytics tag, which its privacy wording discloses in both languages.
 
 ## Deploy to GitHub Pages
 

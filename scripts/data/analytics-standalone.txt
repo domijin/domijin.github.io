@@ -6,3 +6,6 @@ projects/soar-finance/index.html
 psa-videos/index.html
 privacy/index.html
 terms/index.html
+beta/index.html
+beta/privacy.html
+docs/reading-the-landscape.html

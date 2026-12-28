@@ -13,7 +13,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" / media="print" onload="this.media='all'">
     <link rel="stylesheet" href="styles.css" />
     <link rel="canonical" href="https://domij.info/beta/index.html" />
-  </head>
+    <!-- Google tag (gtag.js) -->
+  <script src="/ga-optout.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MWRTXBB8DD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MWRTXBB8DD');
+  </script>
+  <script defer src="/analytics.js"></script>
+</head>
   <body>
     <a class="skip-link" href="#signup" data-i18n="skip">Skip to signup</a>
 
@@ -121,7 +131,7 @@
           <p data-i18n="signup_body">Keep this short. If approved, more setup can happen through the assistant itself.</p>
           <div class="privacy-box">
             <h3 data-i18n="privacy_title">Privacy and consent</h3>
-            <p data-i18n="privacy_body">Your signup information is used to review access, onboard you, request feedback, and improve the beta. Do not submit highly sensitive details here. This static page does not store data locally beyond form submission.</p>
+            <p data-i18n="privacy_body">Your signup information is used to review access, onboard you, request feedback, and improve the beta. Do not submit highly sensitive details here. Google Analytics counts visits to this page and sets cookies to do so; it does not receive what you type in the form.</p>
           </div>
         </div>
 

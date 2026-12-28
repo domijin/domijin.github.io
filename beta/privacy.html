@@ -9,7 +9,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" / media="print" onload="this.media='all'">
     <link rel="stylesheet" href="styles.css" />
     <link rel="canonical" href="https://domij.info/beta/privacy.html" />
-  </head>
+    <!-- Google tag (gtag.js) -->
+  <script src="/ga-optout.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MWRTXBB8DD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MWRTXBB8DD');
+  </script>
+  <script defer src="/analytics.js"></script>
+</head>
   <body>
     <header class="site-header">
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Message AI Beta</span></a>
@@ -21,6 +31,7 @@
       <p>This beta collects the information you submit in the signup form so access can be reviewed manually, approved users can be onboarded, and the service can improve through feedback.</p>
       <p>Do not submit highly sensitive information in the signup form. If approved, only share information with the assistant that you are comfortable using in an experimental beta.</p>
       <p>Signup information may be used to contact you through iMessage, phone, or email about onboarding, feedback, support, and beta improvement. Access is not automatic and may take up to 12 hours.</p>
+      <p>These pages use Google Analytics to count visits and see which links people use. It sets cookies, and does not receive what you type in the signup form. The <a href="/privacy/">site privacy policy</a> explains what is collected, and lets you <a href="/privacy/?ga_optout=1">turn analytics off in this browser</a>.</p>
       <p>This service is experimental. It is not a replacement for 911, emergency services, medical professionals, legal professionals, financial advisors, or human caregivers.</p>
       <p>Contact: <a href="mailto:Contact@domij.info">Contact@domij.info</a></p>
     </main>
