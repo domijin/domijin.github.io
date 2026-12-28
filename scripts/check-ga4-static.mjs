@@ -304,7 +304,7 @@ async function testProjectEvents(browser) {
   console.log("\nTesting project cards (/projects/)");
   const { page, pageErrors, readEvents } = await openArticlePage(browser, "/projects/index.html");
   const cards = await page.evaluate(() => [...document.querySelectorAll("article.project-card")].map((c) => c.id));
-  assert(cards.length === 8 && cards.every(Boolean), "projects: every card has an id", JSON.stringify(cards));
+  assert(cards.length === 9 && cards.every(Boolean), "projects: every card has an id", JSON.stringify(cards));
   await page.evaluate(() => document.querySelectorAll("article.project-card a.btn-primary").forEach((a) => a.click()));
   let events = await readEvents();
   assert(

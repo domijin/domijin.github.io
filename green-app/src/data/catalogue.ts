@@ -693,6 +693,22 @@ const otherEntries: CatalogueEntry[] = [
     discoverability: { ...ALL },
   }),
   entry({
+    id: "changetoc",
+    url: "https://changetoc.org/",
+    external: true,
+    title: "ChangeToC: what should “I agree” mean?",
+    titleZh: "ChangeToC：点下「我同意」，究竟意味着什么？",
+    kind: "project",
+    stage: "proposal",
+    territory: "human-agency",
+    summary:
+      "An early, open initiative asking how people, communities and AI agents could make digital consent meaningful. It starts with the Phoenix Review Lab, a notebook for learning to review terms of service as the ToS;DR community does, open to anyone with a Google account. The lab only reads ToS;DR's public data, and ChangeToC is independent of ToS;DR.",
+    summaryZh:
+      "一项刚刚起步的开放倡议：个人、社区与 AI 智能体，怎样才能让数字时代的「同意」真正有意义。第一步是 Phoenix Review Lab，一本练习笔记，用来学习像 ToS;DR 社区那样审阅服务条款，任何人都可以用 Google 账号登录使用。它只读取 ToS;DR 的公开数据；ChangeToC 与 ToS;DR 相互独立。",
+    keywords: "ChangeToC terms and conditions terms of service digital consent agreements ToS;DR tosdr Phoenix Review Lab annotation agents",
+    discoverability: { ...ALL },
+  }),
+  entry({
     id: "imessage-beta",
     url: "/beta/",
     title: "Life Hack: iMessage as a Router to the Internet (beta)",
@@ -832,16 +848,16 @@ const otherEntries: CatalogueEntry[] = [
   entry({
     id: "projects-portfolio",
     url: "/projects/",
-    title: "Product portfolio: six live projects and two medical-research projects",
-    titleZh: "产品集锦：六个在线项目与两个医学研究项目",
+    title: "Product portfolio: six live projects, two medical-research projects and an open initiative",
+    titleZh: "产品集锦：六个在线项目、两个医学研究项目与一项开放倡议",
     kind: "project",
     stage: "live-service",
     territory: "working-together",
     summary:
-      "A portfolio page for six live projects — HackWing, MeetWing, Domi Market Desk, Second Try, TasteSwipe and Space Y Sim — each with a recorded walkthrough, plus two medical-research projects: the CDT Research Workbench and BCSIR.",
+      "A portfolio page for six live projects — HackWing, MeetWing, Domi Market Desk, Second Try, TasteSwipe and Space Y Sim — each with a recorded walkthrough, plus two medical-research projects, the CDT Research Workbench and BCSIR, and ChangeToC, an open initiative on digital consent.",
     summaryZh:
-      "六个在线项目的集锦页——HackWing、MeetWing、Domi Market Desk、Second Try、TasteSwipe 与 Space Y Sim——每个都配了一段录屏演示；另有两个医学研究项目：CDT 研究平台与 BCSIR。",
-    keywords: "projects portfolio products demos HackWing MeetWing Market Desk Second Try TasteSwipe Space Y Sim CDT BCSIR medical research",
+      "六个在线项目的集锦页——HackWing、MeetWing、Domi Market Desk、Second Try、TasteSwipe 与 Space Y Sim——每个都配了一段录屏演示；另有两个医学研究项目：CDT 研究平台与 BCSIR，以及关于数字同意的开放倡议 ChangeToC。",
+    keywords: "projects portfolio products demos HackWing MeetWing Market Desk Second Try TasteSwipe Space Y Sim CDT BCSIR medical research ChangeToC",
     // Kept out of the index and the sitemap, but listed and reachable.
     discoverability: kept(),
   }),

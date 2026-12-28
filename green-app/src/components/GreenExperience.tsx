@@ -2172,6 +2172,9 @@ export default function GreenExperience() {
                 <p>
                   When I wrote <em>Reclaiming Play as a Life Skill</em>, several older readers gently told me they disliked the word “play” because it sounded childish. That conversation reshaped how I build: what people want at every age is <strong>dignified self-reliance, low-stakes curiosity, and a partner that respects their judgment</strong>—whether in <code className="text-sm font-mono text-[#0369a1]">Open Learning Lab</code>, <code className="text-sm font-mono text-[#0369a1]">baby-AI</code>, or <code className="text-sm font-mono text-[#0369a1]">iMessage AI Router</code>.
                 </p>
+                <p>
+                  The same question follows me to the “I agree” button. We accept terms we haven’t read and can’t negotiate, so whose judgment is being respected there? <a href="https://changetoc.org/" target="_blank" rel="noopener noreferrer" className="text-[#0369a1] underline underline-offset-4">ChangeToC</a> is my attempt to work on that in the open. I’m starting small: I’ve set up <a href="https://phoenix.changetoc.org/" target="_blank" rel="noopener noreferrer" className="text-[#0369a1] underline underline-offset-4">a small review lab</a>, open to anyone, to learn, one clause at a time, how the <a href="https://tosdr.org/" target="_blank" rel="noopener noreferrer" className="text-[#0369a1] underline underline-offset-4">ToS;DR</a> community reads terms of service, so that I can contribute reviews of my own.
+                </p>
               </div>
             </div>
 

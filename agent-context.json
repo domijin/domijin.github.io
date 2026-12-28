@@ -897,7 +897,7 @@
           "en": "When does a tool give me more room to choose?",
           "zh": "工具在什么时候能让我有更多选择？"
         },
-        "entryCount": 14
+        "entryCount": 15
       },
       {
         "id": "working-together",
@@ -1626,6 +1626,24 @@
         }
       },
       {
+        "id": "changetoc",
+        "url": "https://changetoc.org/",
+        "title": "ChangeToC: what should “I agree” mean?",
+        "titleZh": "ChangeToC：点下「我同意」，究竟意味着什么？",
+        "kind": "project",
+        "stage": "proposal",
+        "territory": "human-agency",
+        "external": true,
+        "discoverability": {
+          "map": true,
+          "archive": true,
+          "sitemap": true,
+          "llms": true,
+          "agent": true,
+          "index": true
+        }
+      },
+      {
         "id": "imessage-beta",
         "url": "https://domij.info/beta/",
         "title": "Life Hack: iMessage as a Router to the Internet (beta)",
@@ -1783,8 +1801,8 @@
       {
         "id": "projects-portfolio",
         "url": "https://domij.info/projects/",
-        "title": "Product portfolio: six live projects and two medical-research projects",
-        "titleZh": "产品集锦：六个在线项目与两个医学研究项目",
+        "title": "Product portfolio: six live projects, two medical-research projects and an open initiative",
+        "titleZh": "产品集锦：六个在线项目、两个医学研究项目与一项开放倡议",
         "kind": "project",
         "stage": "live-service",
         "territory": "working-together",

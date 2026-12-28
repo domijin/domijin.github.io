@@ -246,6 +246,7 @@ When does a tool give me more room to choose?
 - [Another team building Skynet, in the name of Jarvis — AMA](https://domij.info/articles/medium/another-team-building-skynet-in-the-name-of-jarvis-ama-163389dc5285.html) — Writing; Published essay; 2024-11
 - [Why TikTok is so popular](https://domij.info/articles/medium/why-tiktok-is-so-popular-6fcc7b678bc7.html) — Writing; Published essay; 2024-11
 - [Hello, new world.](https://domij.info/letter/) — Writing; Published essay
+- [ChangeToC: what should “I agree” mean? / ChangeToC：点下「我同意」，究竟意味着什么？](https://changetoc.org/) — Project; Proposal
 - [Life Hack: iMessage as a Router to the Internet (beta) / iMessage 作为通往互联网的路由器（测试版）](https://domij.info/beta/) — Live app; Field beta
 - [Kin Domi, Inc.](https://kindomi.net/) — Project; Live service
 - [MindWave X](https://mindwave.business/) — Project; Live service
@@ -267,7 +268,7 @@ What can we see together that neither of us saw alone?
 - [BCSIR: breast DCE-MRI tumor-segmentation robustness / BCSIR：乳腺 DCE-MRI 肿瘤分割的稳健性研究](https://bcsir.domij.info/) — Research; Field beta
 - [LibertyEarth](https://github.com/domijin/LibertyEarth) — Proposal; Proposal
 - [The Future Project](https://github.com/domijin/future) — Proposal; Proposal
-- [Product portfolio: six live projects and two medical-research projects / 产品集锦：六个在线项目与两个医学研究项目](https://domij.info/projects/) — Project; Live service; page requests noindex
+- [Product portfolio: six live projects, two medical-research projects and an open initiative / 产品集锦：六个在线项目、两个医学研究项目与一项开放倡议](https://domij.info/projects/) — Project; Live service; page requests noindex
 - [HackWing](https://hackwing.domij.info/) — Live app; Live service
 - [MeetWing](https://meetwing.app/) — Live app; Live service
 - [Domi Market Desk](https://stock.domij.info/) — Live app; Live service
